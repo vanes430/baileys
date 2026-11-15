@@ -18102,6 +18102,8 @@ $root.proto = (function() {
                     case 85:
                     case 86:
                     case 87:
+                    case 88:
+                    case 89:
                         break;
                     }
             }
@@ -18489,6 +18491,14 @@ $root.proto = (function() {
                     case 87:
                         message.capabilities[i] = 87;
                         break;
+                    case "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED":
+                    case 88:
+                        message.capabilities[i] = 88;
+                        break;
+                    case "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH":
+                    case 89:
+                        message.capabilities[i] = 89;
+                        break;
                     }
             }
             return message;
@@ -18639,6 +18649,8 @@ $root.proto = (function() {
          * @property {number} AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED=85 AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED value
          * @property {number} AI_INTERJECTIONS_ENABLED=86 AI_INTERJECTIONS_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ENABLED=87 AI_RICH_RESPONSE_READ_ALOUD_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_ITEM_LISTS_ENABLED=88 AI_RICH_RESPONSE_ITEM_LISTS_ENABLED value
+         * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH=89 RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -18730,6 +18742,8 @@ $root.proto = (function() {
             values[valuesById[85] = "AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED"] = 85;
             values[valuesById[86] = "AI_INTERJECTIONS_ENABLED"] = 86;
             values[valuesById[87] = "AI_RICH_RESPONSE_READ_ALOUD_ENABLED"] = 87;
+            values[valuesById[88] = "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED"] = 88;
+            values[valuesById[89] = "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH"] = 89;
             return values;
         })();
 
@@ -27350,6 +27364,7 @@ $root.proto = (function() {
                 case 57:
                 case 58:
                 case 59:
+                case 60:
                     break;
                 }
             }
@@ -27589,6 +27604,10 @@ $root.proto = (function() {
             case "SHARE":
             case 59:
                 message.botEntryPointOrigin = 59;
+                break;
+            case "BIRTHDAY_BANNER":
+            case 60:
+                message.botEntryPointOrigin = 60;
                 break;
             }
             if (object.forwardScore != null)
@@ -29639,6 +29658,7 @@ $root.proto = (function() {
      * @property {number} CONTACTS_TAB=57 CONTACTS_TAB value
      * @property {number} NEW_3P_AGENT_CREATION=58 NEW_3P_AGENT_CREATION value
      * @property {number} SHARE=59 SHARE value
+     * @property {number} BIRTHDAY_BANNER=60 BIRTHDAY_BANNER value
      */
     proto.BotMetricsEntryPoint = (function() {
         var valuesById = {}, values = Object.create(valuesById);
@@ -29693,6 +29713,7 @@ $root.proto = (function() {
         values[valuesById[57] = "CONTACTS_TAB"] = 57;
         values[valuesById[58] = "NEW_3P_AGENT_CREATION"] = 58;
         values[valuesById[59] = "SHARE"] = 59;
+        values[valuesById[60] = "BIRTHDAY_BANNER"] = 60;
         return values;
     })();
 
@@ -29969,6 +29990,7 @@ $root.proto = (function() {
                 case 57:
                 case 58:
                 case 59:
+                case 60:
                     break;
                 }
             }
@@ -30218,6 +30240,10 @@ $root.proto = (function() {
             case "SHARE":
             case 59:
                 message.destinationEntryPoint = 59;
+                break;
+            case "BIRTHDAY_BANNER":
+            case 60:
+                message.destinationEntryPoint = 60;
                 break;
             }
             switch (object.threadOrigin) {
@@ -54706,6 +54732,8 @@ $root.proto = (function() {
          * @property {string|null} [partnerDeepLinkToken] ContextInfo partnerDeepLinkToken
          * @property {number|null} [sourceExperienceId] ContextInfo sourceExperienceId
          * @property {Array.<number>|null} [sourceExperienceIds] ContextInfo sourceExperienceIds
+         * @property {Uint8Array|null} [foaMutualsSignature] ContextInfo foaMutualsSignature
+         * @property {number|null} [forwardReachScore] ContextInfo forwardReachScore
          */
 
         /**
@@ -55272,6 +55300,22 @@ $root.proto = (function() {
          */
         ContextInfo.prototype.sourceExperienceIds = $util.emptyArray;
 
+        /**
+         * ContextInfo foaMutualsSignature.
+         * @member {Uint8Array|null|undefined} foaMutualsSignature
+         * @memberof proto.ContextInfo
+         * @instance
+         */
+        ContextInfo.prototype.foaMutualsSignature = null;
+
+        /**
+         * ContextInfo forwardReachScore.
+         * @member {number|null|undefined} forwardReachScore
+         * @memberof proto.ContextInfo
+         * @instance
+         */
+        ContextInfo.prototype.forwardReachScore = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -55653,6 +55697,18 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ContextInfo.prototype, "_foaMutualsSignature", {
+            get: $util.oneOfGetter($oneOfFields = ["foaMutualsSignature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ContextInfo.prototype, "_forwardReachScore", {
+            get: $util.oneOfGetter($oneOfFields = ["forwardReachScore"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new ContextInfo instance using the specified properties.
          * @function create
@@ -55828,6 +55884,10 @@ $root.proto = (function() {
                     writer.uint32(message.sourceExperienceIds[i]);
                 writer.ldelim();
             }
+            if (message.foaMutualsSignature != null && Object.hasOwnProperty.call(message, "foaMutualsSignature"))
+                writer.uint32(/* id 86, wireType 2 =*/690).bytes(message.foaMutualsSignature);
+            if (message.forwardReachScore != null && Object.hasOwnProperty.call(message, "forwardReachScore"))
+                writer.uint32(/* id 87, wireType 5 =*/701).fixed32(message.forwardReachScore);
             return writer;
         };
 
@@ -56180,6 +56240,14 @@ $root.proto = (function() {
                             reader.len = end;
                         } else
                             message.sourceExperienceIds.push(reader.uint32());
+                        break;
+                    }
+                case 86: {
+                        message.foaMutualsSignature = reader.bytes();
+                        break;
+                    }
+                case 87: {
+                        message.forwardReachScore = reader.fixed32();
                         break;
                     }
                 default:
@@ -56702,6 +56770,16 @@ $root.proto = (function() {
                     if (!$util.isInteger(message.sourceExperienceIds[i]))
                         return "sourceExperienceIds: integer[] expected";
             }
+            if (message.foaMutualsSignature != null && Object.hasOwnProperty.call(message, "foaMutualsSignature")) {
+                properties._foaMutualsSignature = 1;
+                if (!(message.foaMutualsSignature && typeof message.foaMutualsSignature.length === "number" || $util.isString(message.foaMutualsSignature)))
+                    return "foaMutualsSignature: buffer expected";
+            }
+            if (message.forwardReachScore != null && Object.hasOwnProperty.call(message, "forwardReachScore")) {
+                properties._forwardReachScore = 1;
+                if (!$util.isInteger(message.forwardReachScore))
+                    return "forwardReachScore: integer expected";
+            }
             return null;
         };
 
@@ -57156,6 +57234,13 @@ $root.proto = (function() {
                 for (var i = 0; i < object.sourceExperienceIds.length; ++i)
                     message.sourceExperienceIds[i] = object.sourceExperienceIds[i] >>> 0;
             }
+            if (object.foaMutualsSignature != null)
+                if (typeof object.foaMutualsSignature === "string")
+                    $util.base64.decode(object.foaMutualsSignature, message.foaMutualsSignature = $util.newBuffer($util.base64.length(object.foaMutualsSignature)), 0);
+                else if (object.foaMutualsSignature.length >= 0)
+                    message.foaMutualsSignature = object.foaMutualsSignature;
+            if (object.forwardReachScore != null)
+                message.forwardReachScore = object.forwardReachScore >>> 0;
             return message;
         };
 
@@ -57527,6 +57612,16 @@ $root.proto = (function() {
                 object.sourceExperienceIds = [];
                 for (var j = 0; j < message.sourceExperienceIds.length; ++j)
                     object.sourceExperienceIds[j] = message.sourceExperienceIds[j];
+            }
+            if (message.foaMutualsSignature != null && Object.hasOwnProperty.call(message, "foaMutualsSignature")) {
+                object.foaMutualsSignature = options.bytes === String ? $util.base64.encode(message.foaMutualsSignature, 0, message.foaMutualsSignature.length) : options.bytes === Array ? Array.prototype.slice.call(message.foaMutualsSignature) : message.foaMutualsSignature;
+                if (options.oneofs)
+                    object._foaMutualsSignature = "foaMutualsSignature";
+            }
+            if (message.forwardReachScore != null && Object.hasOwnProperty.call(message, "forwardReachScore")) {
+                object.forwardReachScore = message.forwardReachScore;
+                if (options.oneofs)
+                    object._forwardReachScore = "forwardReachScore";
             }
             return object;
         };
@@ -64817,6 +64912,9 @@ $root.proto = (function() {
          * @property {proto.IACP2Setting|null} [acp2Setting] Conversation acp2Setting
          * @property {boolean|null} [acp2HistoryWithheld] Conversation acp2HistoryWithheld
          * @property {Array.<proto.IGroupRootKey>|null} [groupRootKeys] Conversation groupRootKeys
+         * @property {boolean|null} [isWorkGroup] Conversation isWorkGroup
+         * @property {number|null} [nonE2EeType] Conversation nonE2EeType
+         * @property {proto.NonE2EEAttestation.AccountType|null} [contactAccountEncryptionAttestationType] Conversation contactAccountEncryptionAttestationType
          */
 
         /**
@@ -65365,6 +65463,30 @@ $root.proto = (function() {
          */
         Conversation.prototype.groupRootKeys = $util.emptyArray;
 
+        /**
+         * Conversation isWorkGroup.
+         * @member {boolean|null|undefined} isWorkGroup
+         * @memberof proto.Conversation
+         * @instance
+         */
+        Conversation.prototype.isWorkGroup = null;
+
+        /**
+         * Conversation nonE2EeType.
+         * @member {number|null|undefined} nonE2EeType
+         * @memberof proto.Conversation
+         * @instance
+         */
+        Conversation.prototype.nonE2EeType = null;
+
+        /**
+         * Conversation contactAccountEncryptionAttestationType.
+         * @member {proto.NonE2EEAttestation.AccountType|null|undefined} contactAccountEncryptionAttestationType
+         * @memberof proto.Conversation
+         * @instance
+         */
+        Conversation.prototype.contactAccountEncryptionAttestationType = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -65746,6 +65868,24 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_isWorkGroup", {
+            get: $util.oneOfGetter($oneOfFields = ["isWorkGroup"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_nonE2EeType", {
+            get: $util.oneOfGetter($oneOfFields = ["nonE2EeType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_contactAccountEncryptionAttestationType", {
+            get: $util.oneOfGetter($oneOfFields = ["contactAccountEncryptionAttestationType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Conversation instance using the specified properties.
          * @function create
@@ -65909,6 +66049,12 @@ $root.proto = (function() {
             if (message.groupRootKeys != null && message.groupRootKeys.length)
                 for (var i = 0; i < message.groupRootKeys.length; ++i)
                     $root.proto.GroupRootKey.encode(message.groupRootKeys[i], writer.uint32(/* id 66, wireType 2 =*/530).fork(), q + 1).ldelim();
+            if (message.isWorkGroup != null && Object.hasOwnProperty.call(message, "isWorkGroup"))
+                writer.uint32(/* id 67, wireType 0 =*/536).bool(message.isWorkGroup);
+            if (message.nonE2EeType != null && Object.hasOwnProperty.call(message, "nonE2EeType"))
+                writer.uint32(/* id 68, wireType 0 =*/544).int32(message.nonE2EeType);
+            if (message.contactAccountEncryptionAttestationType != null && Object.hasOwnProperty.call(message, "contactAccountEncryptionAttestationType"))
+                writer.uint32(/* id 69, wireType 0 =*/552).int32(message.contactAccountEncryptionAttestationType);
             return writer;
         };
 
@@ -66227,6 +66373,18 @@ $root.proto = (function() {
                         if (!(message.groupRootKeys && message.groupRootKeys.length))
                             message.groupRootKeys = [];
                         message.groupRootKeys.push($root.proto.GroupRootKey.decode(reader, reader.uint32(), undefined, long + 1));
+                        break;
+                    }
+                case 67: {
+                        message.isWorkGroup = reader.bool();
+                        break;
+                    }
+                case 68: {
+                        message.nonE2EeType = reader.int32();
+                        break;
+                    }
+                case 69: {
+                        message.contactAccountEncryptionAttestationType = reader.int32();
                         break;
                     }
                 default:
@@ -66661,6 +66819,27 @@ $root.proto = (function() {
                         return "groupRootKeys." + error;
                 }
             }
+            if (message.isWorkGroup != null && Object.hasOwnProperty.call(message, "isWorkGroup")) {
+                properties._isWorkGroup = 1;
+                if (typeof message.isWorkGroup !== "boolean")
+                    return "isWorkGroup: boolean expected";
+            }
+            if (message.nonE2EeType != null && Object.hasOwnProperty.call(message, "nonE2EeType")) {
+                properties._nonE2EeType = 1;
+                if (!$util.isInteger(message.nonE2EeType))
+                    return "nonE2EeType: integer expected";
+            }
+            if (message.contactAccountEncryptionAttestationType != null && Object.hasOwnProperty.call(message, "contactAccountEncryptionAttestationType")) {
+                properties._contactAccountEncryptionAttestationType = 1;
+                switch (message.contactAccountEncryptionAttestationType) {
+                default:
+                    return "contactAccountEncryptionAttestationType: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            }
             return null;
         };
 
@@ -67020,6 +67199,30 @@ $root.proto = (function() {
                         throw TypeError(".proto.Conversation.groupRootKeys: object expected");
                     message.groupRootKeys[i] = $root.proto.GroupRootKey.fromObject(object.groupRootKeys[i], long + 1);
                 }
+            }
+            if (object.isWorkGroup != null)
+                message.isWorkGroup = Boolean(object.isWorkGroup);
+            if (object.nonE2EeType != null)
+                message.nonE2EeType = object.nonE2EeType | 0;
+            switch (object.contactAccountEncryptionAttestationType) {
+            default:
+                if (typeof object.contactAccountEncryptionAttestationType === "number") {
+                    message.contactAccountEncryptionAttestationType = object.contactAccountEncryptionAttestationType;
+                    break;
+                }
+                break;
+            case "E2EE":
+            case 0:
+                message.contactAccountEncryptionAttestationType = 0;
+                break;
+            case "HYBRID_E2EE":
+            case 1:
+                message.contactAccountEncryptionAttestationType = 1;
+                break;
+            case "NON_E2EE":
+            case 2:
+                message.contactAccountEncryptionAttestationType = 2;
+                break;
             }
             return message;
         };
@@ -67420,6 +67623,21 @@ $root.proto = (function() {
                 object.groupRootKeys = [];
                 for (var j = 0; j < message.groupRootKeys.length; ++j)
                     object.groupRootKeys[j] = $root.proto.GroupRootKey.toObject(message.groupRootKeys[j], options, q + 1);
+            }
+            if (message.isWorkGroup != null && Object.hasOwnProperty.call(message, "isWorkGroup")) {
+                object.isWorkGroup = message.isWorkGroup;
+                if (options.oneofs)
+                    object._isWorkGroup = "isWorkGroup";
+            }
+            if (message.nonE2EeType != null && Object.hasOwnProperty.call(message, "nonE2EeType")) {
+                object.nonE2EeType = message.nonE2EeType;
+                if (options.oneofs)
+                    object._nonE2EeType = "nonE2EeType";
+            }
+            if (message.contactAccountEncryptionAttestationType != null && Object.hasOwnProperty.call(message, "contactAccountEncryptionAttestationType")) {
+                object.contactAccountEncryptionAttestationType = options.enums === String ? $root.proto.NonE2EEAttestation.AccountType[message.contactAccountEncryptionAttestationType] === undefined ? message.contactAccountEncryptionAttestationType : $root.proto.NonE2EEAttestation.AccountType[message.contactAccountEncryptionAttestationType] : message.contactAccountEncryptionAttestationType;
+                if (options.oneofs)
+                    object._contactAccountEncryptionAttestationType = "contactAccountEncryptionAttestationType";
             }
             return object;
         };
@@ -72686,6 +72904,7 @@ $root.proto = (function() {
          * @property {proto.DeviceProps.PlatformType|null} [platformType] DeviceProps platformType
          * @property {boolean|null} [requireFullSync] DeviceProps requireFullSync
          * @property {proto.DeviceProps.IHistorySyncConfig|null} [historySyncConfig] DeviceProps historySyncConfig
+         * @property {string|null} [deviceName] DeviceProps deviceName
          */
 
         /**
@@ -72743,6 +72962,14 @@ $root.proto = (function() {
          */
         DeviceProps.prototype.historySyncConfig = null;
 
+        /**
+         * DeviceProps deviceName.
+         * @member {string|null|undefined} deviceName
+         * @memberof proto.DeviceProps
+         * @instance
+         */
+        DeviceProps.prototype.deviceName = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -72773,6 +73000,12 @@ $root.proto = (function() {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(DeviceProps.prototype, "_historySyncConfig", {
             get: $util.oneOfGetter($oneOfFields = ["historySyncConfig"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceProps.prototype, "_deviceName", {
+            get: $util.oneOfGetter($oneOfFields = ["deviceName"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -72814,6 +73047,8 @@ $root.proto = (function() {
                 writer.uint32(/* id 4, wireType 0 =*/32).bool(message.requireFullSync);
             if (message.historySyncConfig != null && Object.hasOwnProperty.call(message, "historySyncConfig"))
                 $root.proto.DeviceProps.HistorySyncConfig.encode(message.historySyncConfig, writer.uint32(/* id 5, wireType 2 =*/42).fork(), q + 1).ldelim();
+            if (message.deviceName != null && Object.hasOwnProperty.call(message, "deviceName"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.deviceName);
             return writer;
         };
 
@@ -72882,6 +73117,10 @@ $root.proto = (function() {
                     }
                 case 5: {
                         message.historySyncConfig = $root.proto.DeviceProps.HistorySyncConfig.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 6: {
+                        message.deviceName = reader.string();
                         break;
                     }
                 default:
@@ -72993,6 +73232,11 @@ $root.proto = (function() {
                     if (error)
                         return "historySyncConfig." + error;
                 }
+            }
+            if (message.deviceName != null && Object.hasOwnProperty.call(message, "deviceName")) {
+                properties._deviceName = 1;
+                if (!$util.isString(message.deviceName))
+                    return "deviceName: string expected";
             }
             return null;
         };
@@ -73161,6 +73405,8 @@ $root.proto = (function() {
                     throw TypeError(".proto.DeviceProps.historySyncConfig: object expected");
                 message.historySyncConfig = $root.proto.DeviceProps.HistorySyncConfig.fromObject(object.historySyncConfig, long + 1);
             }
+            if (object.deviceName != null)
+                message.deviceName = String(object.deviceName);
             return message;
         };
 
@@ -73205,6 +73451,11 @@ $root.proto = (function() {
                 object.historySyncConfig = $root.proto.DeviceProps.HistorySyncConfig.toObject(message.historySyncConfig, options, q + 1);
                 if (options.oneofs)
                     object._historySyncConfig = "historySyncConfig";
+            }
+            if (message.deviceName != null && Object.hasOwnProperty.call(message, "deviceName")) {
+                object.deviceName = message.deviceName;
+                if (options.oneofs)
+                    object._deviceName = "deviceName";
             }
             return object;
         };
@@ -77462,6 +77713,10 @@ $root.proto = (function() {
          * @memberof proto
          * @interface IEventInviteAdditionalMetadata
          * @property {boolean|null} [isUpdated] EventInviteAdditionalMetadata isUpdated
+         * @property {proto.EventInviteAdditionalMetadata.AccessStatus|null} [selfAccessStatus] EventInviteAdditionalMetadata selfAccessStatus
+         * @property {proto.EventInviteAdditionalMetadata.RsvpStatus|null} [selfRsvpStatus] EventInviteAdditionalMetadata selfRsvpStatus
+         * @property {number|null} [selfAdditionalGuestCount] EventInviteAdditionalMetadata selfAdditionalGuestCount
+         * @property {number|Long|null} [selfInviteeLastUpdatedTsUsec] EventInviteAdditionalMetadata selfInviteeLastUpdatedTsUsec
          */
 
         /**
@@ -77487,12 +77742,68 @@ $root.proto = (function() {
          */
         EventInviteAdditionalMetadata.prototype.isUpdated = null;
 
+        /**
+         * EventInviteAdditionalMetadata selfAccessStatus.
+         * @member {proto.EventInviteAdditionalMetadata.AccessStatus|null|undefined} selfAccessStatus
+         * @memberof proto.EventInviteAdditionalMetadata
+         * @instance
+         */
+        EventInviteAdditionalMetadata.prototype.selfAccessStatus = null;
+
+        /**
+         * EventInviteAdditionalMetadata selfRsvpStatus.
+         * @member {proto.EventInviteAdditionalMetadata.RsvpStatus|null|undefined} selfRsvpStatus
+         * @memberof proto.EventInviteAdditionalMetadata
+         * @instance
+         */
+        EventInviteAdditionalMetadata.prototype.selfRsvpStatus = null;
+
+        /**
+         * EventInviteAdditionalMetadata selfAdditionalGuestCount.
+         * @member {number|null|undefined} selfAdditionalGuestCount
+         * @memberof proto.EventInviteAdditionalMetadata
+         * @instance
+         */
+        EventInviteAdditionalMetadata.prototype.selfAdditionalGuestCount = null;
+
+        /**
+         * EventInviteAdditionalMetadata selfInviteeLastUpdatedTsUsec.
+         * @member {number|Long|null|undefined} selfInviteeLastUpdatedTsUsec
+         * @memberof proto.EventInviteAdditionalMetadata
+         * @instance
+         */
+        EventInviteAdditionalMetadata.prototype.selfInviteeLastUpdatedTsUsec = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_isUpdated", {
             get: $util.oneOfGetter($oneOfFields = ["isUpdated"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_selfAccessStatus", {
+            get: $util.oneOfGetter($oneOfFields = ["selfAccessStatus"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_selfRsvpStatus", {
+            get: $util.oneOfGetter($oneOfFields = ["selfRsvpStatus"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_selfAdditionalGuestCount", {
+            get: $util.oneOfGetter($oneOfFields = ["selfAdditionalGuestCount"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_selfInviteeLastUpdatedTsUsec", {
+            get: $util.oneOfGetter($oneOfFields = ["selfInviteeLastUpdatedTsUsec"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -77526,6 +77837,14 @@ $root.proto = (function() {
                 throw Error("max depth exceeded");
             if (message.isUpdated != null && Object.hasOwnProperty.call(message, "isUpdated"))
                 writer.uint32(/* id 1, wireType 0 =*/8).bool(message.isUpdated);
+            if (message.selfAccessStatus != null && Object.hasOwnProperty.call(message, "selfAccessStatus"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.selfAccessStatus);
+            if (message.selfRsvpStatus != null && Object.hasOwnProperty.call(message, "selfRsvpStatus"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.selfRsvpStatus);
+            if (message.selfAdditionalGuestCount != null && Object.hasOwnProperty.call(message, "selfAdditionalGuestCount"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.selfAdditionalGuestCount);
+            if (message.selfInviteeLastUpdatedTsUsec != null && Object.hasOwnProperty.call(message, "selfInviteeLastUpdatedTsUsec"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.selfInviteeLastUpdatedTsUsec);
             return writer;
         };
 
@@ -77580,6 +77899,22 @@ $root.proto = (function() {
                         message.isUpdated = reader.bool();
                         break;
                     }
+                case 2: {
+                        message.selfAccessStatus = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.selfRsvpStatus = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.selfAdditionalGuestCount = reader.uint32();
+                        break;
+                    }
+                case 5: {
+                        message.selfInviteeLastUpdatedTsUsec = reader.int64();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7, long);
                     break;
@@ -77630,6 +77965,42 @@ $root.proto = (function() {
                 if (typeof message.isUpdated !== "boolean")
                     return "isUpdated: boolean expected";
             }
+            if (message.selfAccessStatus != null && Object.hasOwnProperty.call(message, "selfAccessStatus")) {
+                properties._selfAccessStatus = 1;
+                switch (message.selfAccessStatus) {
+                default:
+                    return "selfAccessStatus: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                }
+            }
+            if (message.selfRsvpStatus != null && Object.hasOwnProperty.call(message, "selfRsvpStatus")) {
+                properties._selfRsvpStatus = 1;
+                switch (message.selfRsvpStatus) {
+                default:
+                    return "selfRsvpStatus: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                }
+            }
+            if (message.selfAdditionalGuestCount != null && Object.hasOwnProperty.call(message, "selfAdditionalGuestCount")) {
+                properties._selfAdditionalGuestCount = 1;
+                if (!$util.isInteger(message.selfAdditionalGuestCount))
+                    return "selfAdditionalGuestCount: integer expected";
+            }
+            if (message.selfInviteeLastUpdatedTsUsec != null && Object.hasOwnProperty.call(message, "selfInviteeLastUpdatedTsUsec")) {
+                properties._selfInviteeLastUpdatedTsUsec = 1;
+                if (!$util.isInteger(message.selfInviteeLastUpdatedTsUsec) && !(message.selfInviteeLastUpdatedTsUsec && $util.isInteger(message.selfInviteeLastUpdatedTsUsec.low) && $util.isInteger(message.selfInviteeLastUpdatedTsUsec.high)))
+                    return "selfInviteeLastUpdatedTsUsec: integer|Long expected";
+            }
             return null;
         };
 
@@ -77653,6 +78024,73 @@ $root.proto = (function() {
             var message = new $root.proto.EventInviteAdditionalMetadata();
             if (object.isUpdated != null)
                 message.isUpdated = Boolean(object.isUpdated);
+            switch (object.selfAccessStatus) {
+            default:
+                if (typeof object.selfAccessStatus === "number") {
+                    message.selfAccessStatus = object.selfAccessStatus;
+                    break;
+                }
+                break;
+            case "ACCESS_STATUS_UNKNOWN":
+            case 0:
+                message.selfAccessStatus = 0;
+                break;
+            case "HAS_ACCESS":
+            case 1:
+                message.selfAccessStatus = 1;
+                break;
+            case "LEFT_EVENT":
+            case 2:
+                message.selfAccessStatus = 2;
+                break;
+            case "REMOVED_FROM_INVITE_LIST":
+            case 3:
+                message.selfAccessStatus = 3;
+                break;
+            case "UNAVAILABLE":
+            case 4:
+                message.selfAccessStatus = 4;
+                break;
+            }
+            switch (object.selfRsvpStatus) {
+            default:
+                if (typeof object.selfRsvpStatus === "number") {
+                    message.selfRsvpStatus = object.selfRsvpStatus;
+                    break;
+                }
+                break;
+            case "RSVP_STATUS_UNKNOWN":
+            case 0:
+                message.selfRsvpStatus = 0;
+                break;
+            case "GOING":
+            case 1:
+                message.selfRsvpStatus = 1;
+                break;
+            case "NOT_GOING":
+            case 2:
+                message.selfRsvpStatus = 2;
+                break;
+            case "MAYBE":
+            case 3:
+                message.selfRsvpStatus = 3;
+                break;
+            case "NO_RESPONSE":
+            case 4:
+                message.selfRsvpStatus = 4;
+                break;
+            }
+            if (object.selfAdditionalGuestCount != null)
+                message.selfAdditionalGuestCount = object.selfAdditionalGuestCount >>> 0;
+            if (object.selfInviteeLastUpdatedTsUsec != null)
+                if ($util.Long)
+                    message.selfInviteeLastUpdatedTsUsec = $util.Long.fromValue(object.selfInviteeLastUpdatedTsUsec, false);
+                else if (typeof object.selfInviteeLastUpdatedTsUsec === "string")
+                    message.selfInviteeLastUpdatedTsUsec = parseInt(object.selfInviteeLastUpdatedTsUsec, 10);
+                else if (typeof object.selfInviteeLastUpdatedTsUsec === "number")
+                    message.selfInviteeLastUpdatedTsUsec = object.selfInviteeLastUpdatedTsUsec;
+                else if (typeof object.selfInviteeLastUpdatedTsUsec === "object")
+                    message.selfInviteeLastUpdatedTsUsec = new $util.LongBits(object.selfInviteeLastUpdatedTsUsec.low >>> 0, object.selfInviteeLastUpdatedTsUsec.high >>> 0).toNumber();
             return message;
         };
 
@@ -77677,6 +78115,31 @@ $root.proto = (function() {
                 object.isUpdated = message.isUpdated;
                 if (options.oneofs)
                     object._isUpdated = "isUpdated";
+            }
+            if (message.selfAccessStatus != null && Object.hasOwnProperty.call(message, "selfAccessStatus")) {
+                object.selfAccessStatus = options.enums === String ? $root.proto.EventInviteAdditionalMetadata.AccessStatus[message.selfAccessStatus] === undefined ? message.selfAccessStatus : $root.proto.EventInviteAdditionalMetadata.AccessStatus[message.selfAccessStatus] : message.selfAccessStatus;
+                if (options.oneofs)
+                    object._selfAccessStatus = "selfAccessStatus";
+            }
+            if (message.selfRsvpStatus != null && Object.hasOwnProperty.call(message, "selfRsvpStatus")) {
+                object.selfRsvpStatus = options.enums === String ? $root.proto.EventInviteAdditionalMetadata.RsvpStatus[message.selfRsvpStatus] === undefined ? message.selfRsvpStatus : $root.proto.EventInviteAdditionalMetadata.RsvpStatus[message.selfRsvpStatus] : message.selfRsvpStatus;
+                if (options.oneofs)
+                    object._selfRsvpStatus = "selfRsvpStatus";
+            }
+            if (message.selfAdditionalGuestCount != null && Object.hasOwnProperty.call(message, "selfAdditionalGuestCount")) {
+                object.selfAdditionalGuestCount = message.selfAdditionalGuestCount;
+                if (options.oneofs)
+                    object._selfAdditionalGuestCount = "selfAdditionalGuestCount";
+            }
+            if (message.selfInviteeLastUpdatedTsUsec != null && Object.hasOwnProperty.call(message, "selfInviteeLastUpdatedTsUsec")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.selfInviteeLastUpdatedTsUsec = typeof message.selfInviteeLastUpdatedTsUsec === "number" ? BigInt(message.selfInviteeLastUpdatedTsUsec) : $util.Long.fromBits(message.selfInviteeLastUpdatedTsUsec.low >>> 0, message.selfInviteeLastUpdatedTsUsec.high >>> 0, false).toBigInt();
+                else if (typeof message.selfInviteeLastUpdatedTsUsec === "number")
+                    object.selfInviteeLastUpdatedTsUsec = options.longs === String ? String(message.selfInviteeLastUpdatedTsUsec) : message.selfInviteeLastUpdatedTsUsec;
+                else
+                    object.selfInviteeLastUpdatedTsUsec = options.longs === String ? $util.Long.prototype.toString.call(message.selfInviteeLastUpdatedTsUsec) : options.longs === Number ? new $util.LongBits(message.selfInviteeLastUpdatedTsUsec.low >>> 0, message.selfInviteeLastUpdatedTsUsec.high >>> 0).toNumber() : message.selfInviteeLastUpdatedTsUsec;
+                if (options.oneofs)
+                    object._selfInviteeLastUpdatedTsUsec = "selfInviteeLastUpdatedTsUsec";
             }
             return object;
         };
@@ -77706,6 +78169,46 @@ $root.proto = (function() {
             }
             return typeUrlPrefix + "/proto.EventInviteAdditionalMetadata";
         };
+
+        /**
+         * AccessStatus enum.
+         * @name proto.EventInviteAdditionalMetadata.AccessStatus
+         * @enum {number}
+         * @property {number} ACCESS_STATUS_UNKNOWN=0 ACCESS_STATUS_UNKNOWN value
+         * @property {number} HAS_ACCESS=1 HAS_ACCESS value
+         * @property {number} LEFT_EVENT=2 LEFT_EVENT value
+         * @property {number} REMOVED_FROM_INVITE_LIST=3 REMOVED_FROM_INVITE_LIST value
+         * @property {number} UNAVAILABLE=4 UNAVAILABLE value
+         */
+        EventInviteAdditionalMetadata.AccessStatus = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "ACCESS_STATUS_UNKNOWN"] = 0;
+            values[valuesById[1] = "HAS_ACCESS"] = 1;
+            values[valuesById[2] = "LEFT_EVENT"] = 2;
+            values[valuesById[3] = "REMOVED_FROM_INVITE_LIST"] = 3;
+            values[valuesById[4] = "UNAVAILABLE"] = 4;
+            return values;
+        })();
+
+        /**
+         * RsvpStatus enum.
+         * @name proto.EventInviteAdditionalMetadata.RsvpStatus
+         * @enum {number}
+         * @property {number} RSVP_STATUS_UNKNOWN=0 RSVP_STATUS_UNKNOWN value
+         * @property {number} GOING=1 GOING value
+         * @property {number} NOT_GOING=2 NOT_GOING value
+         * @property {number} MAYBE=3 MAYBE value
+         * @property {number} NO_RESPONSE=4 NO_RESPONSE value
+         */
+        EventInviteAdditionalMetadata.RsvpStatus = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "RSVP_STATUS_UNKNOWN"] = 0;
+            values[valuesById[1] = "GOING"] = 1;
+            values[valuesById[2] = "NOT_GOING"] = 2;
+            values[valuesById[3] = "MAYBE"] = 3;
+            values[valuesById[4] = "NO_RESPONSE"] = 4;
+            return values;
+        })();
 
         return EventInviteAdditionalMetadata;
     })();
@@ -96569,6 +97072,8 @@ $root.proto = (function() {
          * @property {proto.Message.IFutureProofMessage|null} [botGroupParticipantMessage] Message botGroupParticipantMessage
          * @property {proto.Message.IRequestLocationUpdateMessage|null} [requestLocationUpdateMessage] Message requestLocationUpdateMessage
          * @property {proto.Message.IVpcRequestMessage|null} [vpcRequestMessage] Message vpcRequestMessage
+         * @property {proto.Message.IVideoMessage|null} [instantVideoMessage] Message instantVideoMessage
+         * @property {proto.Message.IPaymentDetailsMessage|null} [paymentDetailsMessage] Message paymentDetailsMessage
          */
 
         /**
@@ -97530,6 +98035,22 @@ $root.proto = (function() {
          */
         Message.prototype.vpcRequestMessage = null;
 
+        /**
+         * Message instantVideoMessage.
+         * @member {proto.Message.IVideoMessage|null|undefined} instantVideoMessage
+         * @memberof proto.Message
+         * @instance
+         */
+        Message.prototype.instantVideoMessage = null;
+
+        /**
+         * Message paymentDetailsMessage.
+         * @member {proto.Message.IPaymentDetailsMessage|null|undefined} paymentDetailsMessage
+         * @memberof proto.Message
+         * @instance
+         */
+        Message.prototype.paymentDetailsMessage = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -98241,6 +98762,18 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_instantVideoMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["instantVideoMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_paymentDetailsMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["paymentDetailsMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Message instance using the specified properties.
          * @function create
@@ -98505,6 +99038,10 @@ $root.proto = (function() {
                 $root.proto.Message.RequestLocationUpdateMessage.encode(message.requestLocationUpdateMessage, writer.uint32(/* id 138, wireType 2 =*/1106).fork(), q + 1).ldelim();
             if (message.vpcRequestMessage != null && Object.hasOwnProperty.call(message, "vpcRequestMessage"))
                 $root.proto.Message.VpcRequestMessage.encode(message.vpcRequestMessage, writer.uint32(/* id 139, wireType 2 =*/1114).fork(), q + 1).ldelim();
+            if (message.instantVideoMessage != null && Object.hasOwnProperty.call(message, "instantVideoMessage"))
+                $root.proto.Message.VideoMessage.encode(message.instantVideoMessage, writer.uint32(/* id 140, wireType 2 =*/1122).fork(), q + 1).ldelim();
+            if (message.paymentDetailsMessage != null && Object.hasOwnProperty.call(message, "paymentDetailsMessage"))
+                $root.proto.Message.PaymentDetailsMessage.encode(message.paymentDetailsMessage, writer.uint32(/* id 141, wireType 2 =*/1130).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -99025,6 +99562,14 @@ $root.proto = (function() {
                     }
                 case 139: {
                         message.vpcRequestMessage = $root.proto.Message.VpcRequestMessage.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 140: {
+                        message.instantVideoMessage = $root.proto.Message.VideoMessage.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 141: {
+                        message.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -100013,6 +100558,22 @@ $root.proto = (function() {
                         return "vpcRequestMessage." + error;
                 }
             }
+            if (message.instantVideoMessage != null && Object.hasOwnProperty.call(message, "instantVideoMessage")) {
+                properties._instantVideoMessage = 1;
+                {
+                    var error = $root.proto.Message.VideoMessage.verify(message.instantVideoMessage, long + 1);
+                    if (error)
+                        return "instantVideoMessage." + error;
+                }
+            }
+            if (message.paymentDetailsMessage != null && Object.hasOwnProperty.call(message, "paymentDetailsMessage")) {
+                properties._paymentDetailsMessage = 1;
+                {
+                    var error = $root.proto.Message.PaymentDetailsMessage.verify(message.paymentDetailsMessage, long + 1);
+                    if (error)
+                        return "paymentDetailsMessage." + error;
+                }
+            }
             return null;
         };
 
@@ -100620,6 +101181,16 @@ $root.proto = (function() {
                 if (!$util.isObject(object.vpcRequestMessage))
                     throw TypeError(".proto.Message.vpcRequestMessage: object expected");
                 message.vpcRequestMessage = $root.proto.Message.VpcRequestMessage.fromObject(object.vpcRequestMessage, long + 1);
+            }
+            if (object.instantVideoMessage != null) {
+                if (!$util.isObject(object.instantVideoMessage))
+                    throw TypeError(".proto.Message.instantVideoMessage: object expected");
+                message.instantVideoMessage = $root.proto.Message.VideoMessage.fromObject(object.instantVideoMessage, long + 1);
+            }
+            if (object.paymentDetailsMessage != null) {
+                if (!$util.isObject(object.paymentDetailsMessage))
+                    throw TypeError(".proto.Message.paymentDetailsMessage: object expected");
+                message.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.fromObject(object.paymentDetailsMessage, long + 1);
             }
             return message;
         };
@@ -101230,6 +101801,16 @@ $root.proto = (function() {
                 object.vpcRequestMessage = $root.proto.Message.VpcRequestMessage.toObject(message.vpcRequestMessage, options, q + 1);
                 if (options.oneofs)
                     object._vpcRequestMessage = "vpcRequestMessage";
+            }
+            if (message.instantVideoMessage != null && Object.hasOwnProperty.call(message, "instantVideoMessage")) {
+                object.instantVideoMessage = $root.proto.Message.VideoMessage.toObject(message.instantVideoMessage, options, q + 1);
+                if (options.oneofs)
+                    object._instantVideoMessage = "instantVideoMessage";
+            }
+            if (message.paymentDetailsMessage != null && Object.hasOwnProperty.call(message, "paymentDetailsMessage")) {
+                object.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.toObject(message.paymentDetailsMessage, options, q + 1);
+                if (options.oneofs)
+                    object._paymentDetailsMessage = "paymentDetailsMessage";
             }
             return object;
         };
@@ -114459,6 +115040,7 @@ $root.proto = (function() {
              * @property {number|null} [thumbnailWidth] DocumentMessage thumbnailWidth
              * @property {string|null} [caption] DocumentMessage caption
              * @property {string|null} [accessibilityLabel] DocumentMessage accessibilityLabel
+             * @property {string|null} [qrUrl] DocumentMessage qrUrl
              */
 
             /**
@@ -114644,6 +115226,14 @@ $root.proto = (function() {
              */
             DocumentMessage.prototype.accessibilityLabel = null;
 
+            /**
+             * DocumentMessage qrUrl.
+             * @member {string|null|undefined} qrUrl
+             * @memberof proto.Message.DocumentMessage
+             * @instance
+             */
+            DocumentMessage.prototype.qrUrl = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -114773,6 +115363,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(DocumentMessage.prototype, "_qrUrl", {
+                get: $util.oneOfGetter($oneOfFields = ["qrUrl"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new DocumentMessage instance using the specified properties.
              * @function create
@@ -114843,6 +115439,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 20, wireType 2 =*/162).string(message.caption);
                 if (message.accessibilityLabel != null && Object.hasOwnProperty.call(message, "accessibilityLabel"))
                     writer.uint32(/* id 21, wireType 2 =*/170).string(message.accessibilityLabel);
+                if (message.qrUrl != null && Object.hasOwnProperty.call(message, "qrUrl"))
+                    writer.uint32(/* id 23, wireType 2 =*/186).string(message.qrUrl);
                 return writer;
             };
 
@@ -114975,6 +115573,10 @@ $root.proto = (function() {
                         }
                     case 21: {
                             message.accessibilityLabel = reader.string();
+                            break;
+                        }
+                    case 23: {
+                            message.qrUrl = reader.string();
                             break;
                         }
                     default:
@@ -115130,6 +115732,11 @@ $root.proto = (function() {
                     if (!$util.isString(message.accessibilityLabel))
                         return "accessibilityLabel: string expected";
                 }
+                if (message.qrUrl != null && Object.hasOwnProperty.call(message, "qrUrl")) {
+                    properties._qrUrl = 1;
+                    if (!$util.isString(message.qrUrl))
+                        return "qrUrl: string expected";
+                }
                 return null;
             };
 
@@ -115228,6 +115835,8 @@ $root.proto = (function() {
                     message.caption = String(object.caption);
                 if (object.accessibilityLabel != null)
                     message.accessibilityLabel = String(object.accessibilityLabel);
+                if (object.qrUrl != null)
+                    message.qrUrl = String(object.qrUrl);
                 return message;
             };
 
@@ -115362,6 +115971,11 @@ $root.proto = (function() {
                     object.accessibilityLabel = message.accessibilityLabel;
                     if (options.oneofs)
                         object._accessibilityLabel = "accessibilityLabel";
+                }
+                if (message.qrUrl != null && Object.hasOwnProperty.call(message, "qrUrl")) {
+                    object.qrUrl = message.qrUrl;
+                    if (options.oneofs)
+                        object._qrUrl = "qrUrl";
                 }
                 return object;
             };
@@ -132349,6 +132963,7 @@ $root.proto = (function() {
              * @property {string|null} [videoContentUrl] LinkPreviewMetadata videoContentUrl
              * @property {proto.IEmbeddedMusic|null} [musicMetadata] LinkPreviewMetadata musicMetadata
              * @property {string|null} [videoContentCaption] LinkPreviewMetadata videoContentCaption
+             * @property {string|null} [videoId] LinkPreviewMetadata videoId
              */
 
             /**
@@ -132438,6 +133053,14 @@ $root.proto = (function() {
              */
             LinkPreviewMetadata.prototype.videoContentCaption = null;
 
+            /**
+             * LinkPreviewMetadata videoId.
+             * @member {string|null|undefined} videoId
+             * @memberof proto.Message.LinkPreviewMetadata
+             * @instance
+             */
+            LinkPreviewMetadata.prototype.videoId = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -132495,6 +133118,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(LinkPreviewMetadata.prototype, "_videoId", {
+                get: $util.oneOfGetter($oneOfFields = ["videoId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new LinkPreviewMetadata instance using the specified properties.
              * @function create
@@ -132541,6 +133170,8 @@ $root.proto = (function() {
                     $root.proto.EmbeddedMusic.encode(message.musicMetadata, writer.uint32(/* id 8, wireType 2 =*/66).fork(), q + 1).ldelim();
                 if (message.videoContentCaption != null && Object.hasOwnProperty.call(message, "videoContentCaption"))
                     writer.uint32(/* id 9, wireType 2 =*/74).string(message.videoContentCaption);
+                if (message.videoId != null && Object.hasOwnProperty.call(message, "videoId"))
+                    writer.uint32(/* id 10, wireType 2 =*/82).string(message.videoId);
                 return writer;
             };
 
@@ -132625,6 +133256,10 @@ $root.proto = (function() {
                         }
                     case 9: {
                             message.videoContentCaption = reader.string();
+                            break;
+                        }
+                    case 10: {
+                            message.videoId = reader.string();
                             break;
                         }
                     default:
@@ -132735,6 +133370,11 @@ $root.proto = (function() {
                     if (!$util.isString(message.videoContentCaption))
                         return "videoContentCaption: string expected";
                 }
+                if (message.videoId != null && Object.hasOwnProperty.call(message, "videoId")) {
+                    properties._videoId = 1;
+                    if (!$util.isString(message.videoId))
+                        return "videoId: string expected";
+                }
                 return null;
             };
 
@@ -132813,6 +133453,8 @@ $root.proto = (function() {
                 }
                 if (object.videoContentCaption != null)
                     message.videoContentCaption = String(object.videoContentCaption);
+                if (object.videoId != null)
+                    message.videoId = String(object.videoId);
                 return message;
             };
 
@@ -132877,6 +133519,11 @@ $root.proto = (function() {
                     object.videoContentCaption = message.videoContentCaption;
                     if (options.oneofs)
                         object._videoContentCaption = "videoContentCaption";
+                }
+                if (message.videoId != null && Object.hasOwnProperty.call(message, "videoId")) {
+                    object.videoId = message.videoId;
+                    if (options.oneofs)
+                        object._videoId = "videoId";
                 }
                 return object;
             };
@@ -142478,6 +143125,582 @@ $root.proto = (function() {
             })();
 
             return OrderMessage;
+        })();
+
+        Message.PaymentDetailsMessage = (function() {
+
+            /**
+             * Properties of a PaymentDetailsMessage.
+             * @memberof proto.Message
+             * @interface IPaymentDetailsMessage
+             * @property {proto.Message.PaymentDetailsMessage.ServiceType|null} [serviceType] PaymentDetailsMessage serviceType
+             * @property {proto.IMoney|null} [amount] PaymentDetailsMessage amount
+             * @property {string|null} [payeeName] PaymentDetailsMessage payeeName
+             * @property {string|null} [payerName] PaymentDetailsMessage payerName
+             * @property {number|Long|null} [transactionTimestampMs] PaymentDetailsMessage transactionTimestampMs
+             * @property {string|null} [transactionId] PaymentDetailsMessage transactionId
+             * @property {proto.Message.PaymentDetailsMessage.Status|null} [status] PaymentDetailsMessage status
+             * @property {proto.IContextInfo|null} [contextInfo] PaymentDetailsMessage contextInfo
+             */
+
+            /**
+             * Constructs a new PaymentDetailsMessage.
+             * @memberof proto.Message
+             * @classdesc Represents a PaymentDetailsMessage.
+             * @implements IPaymentDetailsMessage
+             * @constructor
+             * @param {proto.Message.IPaymentDetailsMessage=} [properties] Properties to set
+             */
+            function PaymentDetailsMessage(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * PaymentDetailsMessage serviceType.
+             * @member {proto.Message.PaymentDetailsMessage.ServiceType|null|undefined} serviceType
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             */
+            PaymentDetailsMessage.prototype.serviceType = null;
+
+            /**
+             * PaymentDetailsMessage amount.
+             * @member {proto.IMoney|null|undefined} amount
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             */
+            PaymentDetailsMessage.prototype.amount = null;
+
+            /**
+             * PaymentDetailsMessage payeeName.
+             * @member {string|null|undefined} payeeName
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             */
+            PaymentDetailsMessage.prototype.payeeName = null;
+
+            /**
+             * PaymentDetailsMessage payerName.
+             * @member {string|null|undefined} payerName
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             */
+            PaymentDetailsMessage.prototype.payerName = null;
+
+            /**
+             * PaymentDetailsMessage transactionTimestampMs.
+             * @member {number|Long|null|undefined} transactionTimestampMs
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             */
+            PaymentDetailsMessage.prototype.transactionTimestampMs = null;
+
+            /**
+             * PaymentDetailsMessage transactionId.
+             * @member {string|null|undefined} transactionId
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             */
+            PaymentDetailsMessage.prototype.transactionId = null;
+
+            /**
+             * PaymentDetailsMessage status.
+             * @member {proto.Message.PaymentDetailsMessage.Status|null|undefined} status
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             */
+            PaymentDetailsMessage.prototype.status = null;
+
+            /**
+             * PaymentDetailsMessage contextInfo.
+             * @member {proto.IContextInfo|null|undefined} contextInfo
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             */
+            PaymentDetailsMessage.prototype.contextInfo = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_serviceType", {
+                get: $util.oneOfGetter($oneOfFields = ["serviceType"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_amount", {
+                get: $util.oneOfGetter($oneOfFields = ["amount"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_payeeName", {
+                get: $util.oneOfGetter($oneOfFields = ["payeeName"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_payerName", {
+                get: $util.oneOfGetter($oneOfFields = ["payerName"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_transactionTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["transactionTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_transactionId", {
+                get: $util.oneOfGetter($oneOfFields = ["transactionId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_status", {
+                get: $util.oneOfGetter($oneOfFields = ["status"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_contextInfo", {
+                get: $util.oneOfGetter($oneOfFields = ["contextInfo"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new PaymentDetailsMessage instance using the specified properties.
+             * @function create
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {proto.Message.IPaymentDetailsMessage=} [properties] Properties to set
+             * @returns {proto.Message.PaymentDetailsMessage} PaymentDetailsMessage instance
+             */
+            PaymentDetailsMessage.create = function create(properties) {
+                return new PaymentDetailsMessage(properties);
+            };
+
+            /**
+             * Encodes the specified PaymentDetailsMessage message. Does not implicitly {@link proto.Message.PaymentDetailsMessage.verify|verify} messages.
+             * @function encode
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {proto.Message.IPaymentDetailsMessage} message PaymentDetailsMessage message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            PaymentDetailsMessage.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.serviceType != null && Object.hasOwnProperty.call(message, "serviceType"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.serviceType);
+                if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
+                    $root.proto.Money.encode(message.amount, writer.uint32(/* id 2, wireType 2 =*/18).fork(), q + 1).ldelim();
+                if (message.payeeName != null && Object.hasOwnProperty.call(message, "payeeName"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.payeeName);
+                if (message.payerName != null && Object.hasOwnProperty.call(message, "payerName"))
+                    writer.uint32(/* id 4, wireType 2 =*/34).string(message.payerName);
+                if (message.transactionTimestampMs != null && Object.hasOwnProperty.call(message, "transactionTimestampMs"))
+                    writer.uint32(/* id 5, wireType 0 =*/40).int64(message.transactionTimestampMs);
+                if (message.transactionId != null && Object.hasOwnProperty.call(message, "transactionId"))
+                    writer.uint32(/* id 6, wireType 2 =*/50).string(message.transactionId);
+                if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                    writer.uint32(/* id 7, wireType 0 =*/56).int32(message.status);
+                if (message.contextInfo != null && Object.hasOwnProperty.call(message, "contextInfo"))
+                    $root.proto.ContextInfo.encode(message.contextInfo, writer.uint32(/* id 17, wireType 2 =*/138).fork(), q + 1).ldelim();
+                return writer;
+            };
+
+            /**
+             * Encodes the specified PaymentDetailsMessage message, length delimited. Does not implicitly {@link proto.Message.PaymentDetailsMessage.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {proto.Message.IPaymentDetailsMessage} message PaymentDetailsMessage message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            PaymentDetailsMessage.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+            };
+
+            /**
+             * Decodes a PaymentDetailsMessage message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.Message.PaymentDetailsMessage} PaymentDetailsMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            PaymentDetailsMessage.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.proto.Message.PaymentDetailsMessage();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.serviceType = reader.int32();
+                            break;
+                        }
+                    case 2: {
+                            message.amount = $root.proto.Money.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    case 3: {
+                            message.payeeName = reader.string();
+                            break;
+                        }
+                    case 4: {
+                            message.payerName = reader.string();
+                            break;
+                        }
+                    case 5: {
+                            message.transactionTimestampMs = reader.int64();
+                            break;
+                        }
+                    case 6: {
+                            message.transactionId = reader.string();
+                            break;
+                        }
+                    case 7: {
+                            message.status = reader.int32();
+                            break;
+                        }
+                    case 17: {
+                            message.contextInfo = $root.proto.ContextInfo.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a PaymentDetailsMessage message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.Message.PaymentDetailsMessage} PaymentDetailsMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            PaymentDetailsMessage.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a PaymentDetailsMessage message.
+             * @function verify
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            PaymentDetailsMessage.verify = function verify(message, long) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    return "maximum nesting depth exceeded";
+                var properties = {};
+                if (message.serviceType != null && Object.hasOwnProperty.call(message, "serviceType")) {
+                    properties._serviceType = 1;
+                    switch (message.serviceType) {
+                    default:
+                        return "serviceType: enum value expected";
+                    case 0:
+                    case 1:
+                        break;
+                    }
+                }
+                if (message.amount != null && Object.hasOwnProperty.call(message, "amount")) {
+                    properties._amount = 1;
+                    {
+                        var error = $root.proto.Money.verify(message.amount, long + 1);
+                        if (error)
+                            return "amount." + error;
+                    }
+                }
+                if (message.payeeName != null && Object.hasOwnProperty.call(message, "payeeName")) {
+                    properties._payeeName = 1;
+                    if (!$util.isString(message.payeeName))
+                        return "payeeName: string expected";
+                }
+                if (message.payerName != null && Object.hasOwnProperty.call(message, "payerName")) {
+                    properties._payerName = 1;
+                    if (!$util.isString(message.payerName))
+                        return "payerName: string expected";
+                }
+                if (message.transactionTimestampMs != null && Object.hasOwnProperty.call(message, "transactionTimestampMs")) {
+                    properties._transactionTimestampMs = 1;
+                    if (!$util.isInteger(message.transactionTimestampMs) && !(message.transactionTimestampMs && $util.isInteger(message.transactionTimestampMs.low) && $util.isInteger(message.transactionTimestampMs.high)))
+                        return "transactionTimestampMs: integer|Long expected";
+                }
+                if (message.transactionId != null && Object.hasOwnProperty.call(message, "transactionId")) {
+                    properties._transactionId = 1;
+                    if (!$util.isString(message.transactionId))
+                        return "transactionId: string expected";
+                }
+                if (message.status != null && Object.hasOwnProperty.call(message, "status")) {
+                    properties._status = 1;
+                    switch (message.status) {
+                    default:
+                        return "status: enum value expected";
+                    case 0:
+                    case 1:
+                        break;
+                    }
+                }
+                if (message.contextInfo != null && Object.hasOwnProperty.call(message, "contextInfo")) {
+                    properties._contextInfo = 1;
+                    {
+                        var error = $root.proto.ContextInfo.verify(message.contextInfo, long + 1);
+                        if (error)
+                            return "contextInfo." + error;
+                    }
+                }
+                return null;
+            };
+
+            /**
+             * Creates a PaymentDetailsMessage message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.Message.PaymentDetailsMessage} PaymentDetailsMessage
+             */
+            PaymentDetailsMessage.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.proto.Message.PaymentDetailsMessage)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".proto.Message.PaymentDetailsMessage: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var message = new $root.proto.Message.PaymentDetailsMessage();
+                switch (object.serviceType) {
+                default:
+                    if (typeof object.serviceType === "number") {
+                        message.serviceType = object.serviceType;
+                        break;
+                    }
+                    break;
+                case "UNKNOWN":
+                case 0:
+                    message.serviceType = 0;
+                    break;
+                case "UPI":
+                case 1:
+                    message.serviceType = 1;
+                    break;
+                }
+                if (object.amount != null) {
+                    if (!$util.isObject(object.amount))
+                        throw TypeError(".proto.Message.PaymentDetailsMessage.amount: object expected");
+                    message.amount = $root.proto.Money.fromObject(object.amount, long + 1);
+                }
+                if (object.payeeName != null)
+                    message.payeeName = String(object.payeeName);
+                if (object.payerName != null)
+                    message.payerName = String(object.payerName);
+                if (object.transactionTimestampMs != null)
+                    if ($util.Long)
+                        message.transactionTimestampMs = $util.Long.fromValue(object.transactionTimestampMs, false);
+                    else if (typeof object.transactionTimestampMs === "string")
+                        message.transactionTimestampMs = parseInt(object.transactionTimestampMs, 10);
+                    else if (typeof object.transactionTimestampMs === "number")
+                        message.transactionTimestampMs = object.transactionTimestampMs;
+                    else if (typeof object.transactionTimestampMs === "object")
+                        message.transactionTimestampMs = new $util.LongBits(object.transactionTimestampMs.low >>> 0, object.transactionTimestampMs.high >>> 0).toNumber();
+                if (object.transactionId != null)
+                    message.transactionId = String(object.transactionId);
+                switch (object.status) {
+                default:
+                    if (typeof object.status === "number") {
+                        message.status = object.status;
+                        break;
+                    }
+                    break;
+                case "STATUS_UNKNOWN":
+                case 0:
+                    message.status = 0;
+                    break;
+                case "SUCCESS":
+                case 1:
+                    message.status = 1;
+                    break;
+                }
+                if (object.contextInfo != null) {
+                    if (!$util.isObject(object.contextInfo))
+                        throw TypeError(".proto.Message.PaymentDetailsMessage.contextInfo: object expected");
+                    message.contextInfo = $root.proto.ContextInfo.fromObject(object.contextInfo, long + 1);
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a PaymentDetailsMessage message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {proto.Message.PaymentDetailsMessage} message PaymentDetailsMessage
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            PaymentDetailsMessage.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var object = {};
+                if (message.serviceType != null && Object.hasOwnProperty.call(message, "serviceType")) {
+                    object.serviceType = options.enums === String ? $root.proto.Message.PaymentDetailsMessage.ServiceType[message.serviceType] === undefined ? message.serviceType : $root.proto.Message.PaymentDetailsMessage.ServiceType[message.serviceType] : message.serviceType;
+                    if (options.oneofs)
+                        object._serviceType = "serviceType";
+                }
+                if (message.amount != null && Object.hasOwnProperty.call(message, "amount")) {
+                    object.amount = $root.proto.Money.toObject(message.amount, options, q + 1);
+                    if (options.oneofs)
+                        object._amount = "amount";
+                }
+                if (message.payeeName != null && Object.hasOwnProperty.call(message, "payeeName")) {
+                    object.payeeName = message.payeeName;
+                    if (options.oneofs)
+                        object._payeeName = "payeeName";
+                }
+                if (message.payerName != null && Object.hasOwnProperty.call(message, "payerName")) {
+                    object.payerName = message.payerName;
+                    if (options.oneofs)
+                        object._payerName = "payerName";
+                }
+                if (message.transactionTimestampMs != null && Object.hasOwnProperty.call(message, "transactionTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                        object.transactionTimestampMs = typeof message.transactionTimestampMs === "number" ? BigInt(message.transactionTimestampMs) : $util.Long.fromBits(message.transactionTimestampMs.low >>> 0, message.transactionTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof message.transactionTimestampMs === "number")
+                        object.transactionTimestampMs = options.longs === String ? String(message.transactionTimestampMs) : message.transactionTimestampMs;
+                    else
+                        object.transactionTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.transactionTimestampMs) : options.longs === Number ? new $util.LongBits(message.transactionTimestampMs.low >>> 0, message.transactionTimestampMs.high >>> 0).toNumber() : message.transactionTimestampMs;
+                    if (options.oneofs)
+                        object._transactionTimestampMs = "transactionTimestampMs";
+                }
+                if (message.transactionId != null && Object.hasOwnProperty.call(message, "transactionId")) {
+                    object.transactionId = message.transactionId;
+                    if (options.oneofs)
+                        object._transactionId = "transactionId";
+                }
+                if (message.status != null && Object.hasOwnProperty.call(message, "status")) {
+                    object.status = options.enums === String ? $root.proto.Message.PaymentDetailsMessage.Status[message.status] === undefined ? message.status : $root.proto.Message.PaymentDetailsMessage.Status[message.status] : message.status;
+                    if (options.oneofs)
+                        object._status = "status";
+                }
+                if (message.contextInfo != null && Object.hasOwnProperty.call(message, "contextInfo")) {
+                    object.contextInfo = $root.proto.ContextInfo.toObject(message.contextInfo, options, q + 1);
+                    if (options.oneofs)
+                        object._contextInfo = "contextInfo";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this PaymentDetailsMessage to JSON.
+             * @function toJSON
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            PaymentDetailsMessage.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for PaymentDetailsMessage
+             * @function getTypeUrl
+             * @memberof proto.Message.PaymentDetailsMessage
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            PaymentDetailsMessage.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.PaymentDetailsMessage";
+            };
+
+            /**
+             * ServiceType enum.
+             * @name proto.Message.PaymentDetailsMessage.ServiceType
+             * @enum {number}
+             * @property {number} UNKNOWN=0 UNKNOWN value
+             * @property {number} UPI=1 UPI value
+             */
+            PaymentDetailsMessage.ServiceType = (function() {
+                var valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "UNKNOWN"] = 0;
+                values[valuesById[1] = "UPI"] = 1;
+                return values;
+            })();
+
+            /**
+             * Status enum.
+             * @name proto.Message.PaymentDetailsMessage.Status
+             * @enum {number}
+             * @property {number} STATUS_UNKNOWN=0 STATUS_UNKNOWN value
+             * @property {number} SUCCESS=1 SUCCESS value
+             */
+            PaymentDetailsMessage.Status = (function() {
+                var valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "STATUS_UNKNOWN"] = 0;
+                values[valuesById[1] = "SUCCESS"] = 1;
+                return values;
+            })();
+
+            return PaymentDetailsMessage;
         })();
 
         Message.PaymentExtendedMetadata = (function() {
@@ -178719,8 +179942,6 @@ $root.proto = (function() {
              * @interface IVpcRequestMessage
              * @property {number|null} [payloadSchemaVersion] VpcRequestMessage payloadSchemaVersion
              * @property {string|null} [requestId] VpcRequestMessage requestId
-             * @property {string|null} [launchRef] VpcRequestMessage launchRef
-             * @property {number|Long|null} [invitationExpiresAtMs] VpcRequestMessage invitationExpiresAtMs
              * @property {proto.Message.VpcRequestMessage.ScopeHint|null} [scopeHint] VpcRequestMessage scopeHint
              */
 
@@ -178756,22 +179977,6 @@ $root.proto = (function() {
             VpcRequestMessage.prototype.requestId = null;
 
             /**
-             * VpcRequestMessage launchRef.
-             * @member {string|null|undefined} launchRef
-             * @memberof proto.Message.VpcRequestMessage
-             * @instance
-             */
-            VpcRequestMessage.prototype.launchRef = null;
-
-            /**
-             * VpcRequestMessage invitationExpiresAtMs.
-             * @member {number|Long|null|undefined} invitationExpiresAtMs
-             * @memberof proto.Message.VpcRequestMessage
-             * @instance
-             */
-            VpcRequestMessage.prototype.invitationExpiresAtMs = null;
-
-            /**
              * VpcRequestMessage scopeHint.
              * @member {proto.Message.VpcRequestMessage.ScopeHint|null|undefined} scopeHint
              * @memberof proto.Message.VpcRequestMessage
@@ -178791,18 +179996,6 @@ $root.proto = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(VpcRequestMessage.prototype, "_requestId", {
                 get: $util.oneOfGetter($oneOfFields = ["requestId"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            // Virtual OneOf for proto3 optional field
-            Object.defineProperty(VpcRequestMessage.prototype, "_launchRef", {
-                get: $util.oneOfGetter($oneOfFields = ["launchRef"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            // Virtual OneOf for proto3 optional field
-            Object.defineProperty(VpcRequestMessage.prototype, "_invitationExpiresAtMs", {
-                get: $util.oneOfGetter($oneOfFields = ["invitationExpiresAtMs"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -178844,12 +180037,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.payloadSchemaVersion);
                 if (message.requestId != null && Object.hasOwnProperty.call(message, "requestId"))
                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.requestId);
-                if (message.launchRef != null && Object.hasOwnProperty.call(message, "launchRef"))
-                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.launchRef);
-                if (message.invitationExpiresAtMs != null && Object.hasOwnProperty.call(message, "invitationExpiresAtMs"))
-                    writer.uint32(/* id 4, wireType 0 =*/32).int64(message.invitationExpiresAtMs);
                 if (message.scopeHint != null && Object.hasOwnProperty.call(message, "scopeHint"))
-                    writer.uint32(/* id 5, wireType 0 =*/40).int32(message.scopeHint);
+                    writer.uint32(/* id 3, wireType 0 =*/24).int32(message.scopeHint);
                 return writer;
             };
 
@@ -178909,14 +180098,6 @@ $root.proto = (function() {
                             break;
                         }
                     case 3: {
-                            message.launchRef = reader.string();
-                            break;
-                        }
-                    case 4: {
-                            message.invitationExpiresAtMs = reader.int64();
-                            break;
-                        }
-                    case 5: {
                             message.scopeHint = reader.int32();
                             break;
                         }
@@ -178975,16 +180156,6 @@ $root.proto = (function() {
                     if (!$util.isString(message.requestId))
                         return "requestId: string expected";
                 }
-                if (message.launchRef != null && Object.hasOwnProperty.call(message, "launchRef")) {
-                    properties._launchRef = 1;
-                    if (!$util.isString(message.launchRef))
-                        return "launchRef: string expected";
-                }
-                if (message.invitationExpiresAtMs != null && Object.hasOwnProperty.call(message, "invitationExpiresAtMs")) {
-                    properties._invitationExpiresAtMs = 1;
-                    if (!$util.isInteger(message.invitationExpiresAtMs) && !(message.invitationExpiresAtMs && $util.isInteger(message.invitationExpiresAtMs.low) && $util.isInteger(message.invitationExpiresAtMs.high)))
-                        return "invitationExpiresAtMs: integer|Long expected";
-                }
                 if (message.scopeHint != null && Object.hasOwnProperty.call(message, "scopeHint")) {
                     properties._scopeHint = 1;
                     switch (message.scopeHint) {
@@ -179024,17 +180195,6 @@ $root.proto = (function() {
                     message.payloadSchemaVersion = object.payloadSchemaVersion >>> 0;
                 if (object.requestId != null)
                     message.requestId = String(object.requestId);
-                if (object.launchRef != null)
-                    message.launchRef = String(object.launchRef);
-                if (object.invitationExpiresAtMs != null)
-                    if ($util.Long)
-                        message.invitationExpiresAtMs = $util.Long.fromValue(object.invitationExpiresAtMs, false);
-                    else if (typeof object.invitationExpiresAtMs === "string")
-                        message.invitationExpiresAtMs = parseInt(object.invitationExpiresAtMs, 10);
-                    else if (typeof object.invitationExpiresAtMs === "number")
-                        message.invitationExpiresAtMs = object.invitationExpiresAtMs;
-                    else if (typeof object.invitationExpiresAtMs === "object")
-                        message.invitationExpiresAtMs = new $util.LongBits(object.invitationExpiresAtMs.low >>> 0, object.invitationExpiresAtMs.high >>> 0).toNumber();
                 switch (object.scopeHint) {
                 default:
                     if (typeof object.scopeHint === "number") {
@@ -179096,21 +180256,6 @@ $root.proto = (function() {
                     object.requestId = message.requestId;
                     if (options.oneofs)
                         object._requestId = "requestId";
-                }
-                if (message.launchRef != null && Object.hasOwnProperty.call(message, "launchRef")) {
-                    object.launchRef = message.launchRef;
-                    if (options.oneofs)
-                        object._launchRef = "launchRef";
-                }
-                if (message.invitationExpiresAtMs != null && Object.hasOwnProperty.call(message, "invitationExpiresAtMs")) {
-                    if (typeof BigInt !== "undefined" && options.longs === BigInt)
-                        object.invitationExpiresAtMs = typeof message.invitationExpiresAtMs === "number" ? BigInt(message.invitationExpiresAtMs) : $util.Long.fromBits(message.invitationExpiresAtMs.low >>> 0, message.invitationExpiresAtMs.high >>> 0, false).toBigInt();
-                    else if (typeof message.invitationExpiresAtMs === "number")
-                        object.invitationExpiresAtMs = options.longs === String ? String(message.invitationExpiresAtMs) : message.invitationExpiresAtMs;
-                    else
-                        object.invitationExpiresAtMs = options.longs === String ? $util.Long.prototype.toString.call(message.invitationExpiresAtMs) : options.longs === Number ? new $util.LongBits(message.invitationExpiresAtMs.low >>> 0, message.invitationExpiresAtMs.high >>> 0).toNumber() : message.invitationExpiresAtMs;
-                    if (options.oneofs)
-                        object._invitationExpiresAtMs = "invitationExpiresAtMs";
                 }
                 if (message.scopeHint != null && Object.hasOwnProperty.call(message, "scopeHint")) {
                     object.scopeHint = options.enums === String ? $root.proto.Message.VpcRequestMessage.ScopeHint[message.scopeHint] === undefined ? message.scopeHint : $root.proto.Message.VpcRequestMessage.ScopeHint[message.scopeHint] : message.scopeHint;
@@ -196234,6 +197379,8 @@ $root.proto = (function() {
          * @property {boolean|null} [pollInvalidated] PollAdditionalMetadata pollInvalidated
          * @property {Array.<proto.PollAdditionalMetadata.IPollNameHashHistoryEntry>|null} [pollNameHashHistory] PollAdditionalMetadata pollNameHashHistory
          * @property {Array.<proto.Message.PollCreationMessage.IOption>|null} [originalOptions] PollAdditionalMetadata originalOptions
+         * @property {Array.<proto.PollAdditionalMetadata.IPollOptionReplayEntry>|null} [pollOptionReplayEntries] PollAdditionalMetadata pollOptionReplayEntries
+         * @property {proto.PollAdditionalMetadata.IPollOptionReplayBase|null} [pollOptionReplayBase] PollAdditionalMetadata pollOptionReplayBase
          */
 
         /**
@@ -196247,6 +197394,7 @@ $root.proto = (function() {
         function PollAdditionalMetadata(properties) {
             this.pollNameHashHistory = [];
             this.originalOptions = [];
+            this.pollOptionReplayEntries = [];
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null && keys[i] !== "__proto__")
@@ -196277,12 +197425,34 @@ $root.proto = (function() {
          */
         PollAdditionalMetadata.prototype.originalOptions = $util.emptyArray;
 
+        /**
+         * PollAdditionalMetadata pollOptionReplayEntries.
+         * @member {Array.<proto.PollAdditionalMetadata.IPollOptionReplayEntry>} pollOptionReplayEntries
+         * @memberof proto.PollAdditionalMetadata
+         * @instance
+         */
+        PollAdditionalMetadata.prototype.pollOptionReplayEntries = $util.emptyArray;
+
+        /**
+         * PollAdditionalMetadata pollOptionReplayBase.
+         * @member {proto.PollAdditionalMetadata.IPollOptionReplayBase|null|undefined} pollOptionReplayBase
+         * @memberof proto.PollAdditionalMetadata
+         * @instance
+         */
+        PollAdditionalMetadata.prototype.pollOptionReplayBase = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(PollAdditionalMetadata.prototype, "_pollInvalidated", {
             get: $util.oneOfGetter($oneOfFields = ["pollInvalidated"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PollAdditionalMetadata.prototype, "_pollOptionReplayBase", {
+            get: $util.oneOfGetter($oneOfFields = ["pollOptionReplayBase"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -196322,6 +197492,11 @@ $root.proto = (function() {
             if (message.originalOptions != null && message.originalOptions.length)
                 for (var i = 0; i < message.originalOptions.length; ++i)
                     $root.proto.Message.PollCreationMessage.Option.encode(message.originalOptions[i], writer.uint32(/* id 3, wireType 2 =*/26).fork(), q + 1).ldelim();
+            if (message.pollOptionReplayEntries != null && message.pollOptionReplayEntries.length)
+                for (var i = 0; i < message.pollOptionReplayEntries.length; ++i)
+                    $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.encode(message.pollOptionReplayEntries[i], writer.uint32(/* id 4, wireType 2 =*/34).fork(), q + 1).ldelim();
+            if (message.pollOptionReplayBase != null && Object.hasOwnProperty.call(message, "pollOptionReplayBase"))
+                $root.proto.PollAdditionalMetadata.PollOptionReplayBase.encode(message.pollOptionReplayBase, writer.uint32(/* id 5, wireType 2 =*/42).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -196386,6 +197561,16 @@ $root.proto = (function() {
                         if (!(message.originalOptions && message.originalOptions.length))
                             message.originalOptions = [];
                         message.originalOptions.push($root.proto.Message.PollCreationMessage.Option.decode(reader, reader.uint32(), undefined, long + 1));
+                        break;
+                    }
+                case 4: {
+                        if (!(message.pollOptionReplayEntries && message.pollOptionReplayEntries.length))
+                            message.pollOptionReplayEntries = [];
+                        message.pollOptionReplayEntries.push($root.proto.PollAdditionalMetadata.PollOptionReplayEntry.decode(reader, reader.uint32(), undefined, long + 1));
+                        break;
+                    }
+                case 5: {
+                        message.pollOptionReplayBase = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -196456,6 +197641,23 @@ $root.proto = (function() {
                         return "originalOptions." + error;
                 }
             }
+            if (message.pollOptionReplayEntries != null && Object.hasOwnProperty.call(message, "pollOptionReplayEntries")) {
+                if (!Array.isArray(message.pollOptionReplayEntries))
+                    return "pollOptionReplayEntries: array expected";
+                for (var i = 0; i < message.pollOptionReplayEntries.length; ++i) {
+                    var error = $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.verify(message.pollOptionReplayEntries[i], long + 1);
+                    if (error)
+                        return "pollOptionReplayEntries." + error;
+                }
+            }
+            if (message.pollOptionReplayBase != null && Object.hasOwnProperty.call(message, "pollOptionReplayBase")) {
+                properties._pollOptionReplayBase = 1;
+                {
+                    var error = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.verify(message.pollOptionReplayBase, long + 1);
+                    if (error)
+                        return "pollOptionReplayBase." + error;
+                }
+            }
             return null;
         };
 
@@ -196499,6 +197701,21 @@ $root.proto = (function() {
                     message.originalOptions[i] = $root.proto.Message.PollCreationMessage.Option.fromObject(object.originalOptions[i], long + 1);
                 }
             }
+            if (object.pollOptionReplayEntries) {
+                if (!Array.isArray(object.pollOptionReplayEntries))
+                    throw TypeError(".proto.PollAdditionalMetadata.pollOptionReplayEntries: array expected");
+                message.pollOptionReplayEntries = [];
+                for (var i = 0; i < object.pollOptionReplayEntries.length; ++i) {
+                    if (!$util.isObject(object.pollOptionReplayEntries[i]))
+                        throw TypeError(".proto.PollAdditionalMetadata.pollOptionReplayEntries: object expected");
+                    message.pollOptionReplayEntries[i] = $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.fromObject(object.pollOptionReplayEntries[i], long + 1);
+                }
+            }
+            if (object.pollOptionReplayBase != null) {
+                if (!$util.isObject(object.pollOptionReplayBase))
+                    throw TypeError(".proto.PollAdditionalMetadata.pollOptionReplayBase: object expected");
+                message.pollOptionReplayBase = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.fromObject(object.pollOptionReplayBase, long + 1);
+            }
             return message;
         };
 
@@ -196522,6 +197739,7 @@ $root.proto = (function() {
             if (options.arrays || options.defaults) {
                 object.pollNameHashHistory = [];
                 object.originalOptions = [];
+                object.pollOptionReplayEntries = [];
             }
             if (message.pollInvalidated != null && Object.hasOwnProperty.call(message, "pollInvalidated")) {
                 object.pollInvalidated = message.pollInvalidated;
@@ -196537,6 +197755,16 @@ $root.proto = (function() {
                 object.originalOptions = [];
                 for (var j = 0; j < message.originalOptions.length; ++j)
                     object.originalOptions[j] = $root.proto.Message.PollCreationMessage.Option.toObject(message.originalOptions[j], options, q + 1);
+            }
+            if (message.pollOptionReplayEntries && message.pollOptionReplayEntries.length) {
+                object.pollOptionReplayEntries = [];
+                for (var j = 0; j < message.pollOptionReplayEntries.length; ++j)
+                    object.pollOptionReplayEntries[j] = $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.toObject(message.pollOptionReplayEntries[j], options, q + 1);
+            }
+            if (message.pollOptionReplayBase != null && Object.hasOwnProperty.call(message, "pollOptionReplayBase")) {
+                object.pollOptionReplayBase = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.toObject(message.pollOptionReplayBase, options, q + 1);
+                if (options.oneofs)
+                    object._pollOptionReplayBase = "pollOptionReplayBase";
             }
             return object;
         };
@@ -196856,6 +198084,1218 @@ $root.proto = (function() {
             };
 
             return PollNameHashHistoryEntry;
+        })();
+
+        PollAdditionalMetadata.PollOptionReplayBase = (function() {
+
+            /**
+             * Properties of a PollOptionReplayBase.
+             * @memberof proto.PollAdditionalMetadata
+             * @interface IPollOptionReplayBase
+             * @property {number|Long|null} [boundaryTimestampMs] PollOptionReplayBase boundaryTimestampMs
+             * @property {number|Long|null} [editTimestampMs] PollOptionReplayBase editTimestampMs
+             * @property {Array.<proto.PollAdditionalMetadata.PollOptionReplayBase.IOption>|null} [options] PollOptionReplayBase options
+             */
+
+            /**
+             * Constructs a new PollOptionReplayBase.
+             * @memberof proto.PollAdditionalMetadata
+             * @classdesc Represents a PollOptionReplayBase.
+             * @implements IPollOptionReplayBase
+             * @constructor
+             * @param {proto.PollAdditionalMetadata.IPollOptionReplayBase=} [properties] Properties to set
+             */
+            function PollOptionReplayBase(properties) {
+                this.options = [];
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * PollOptionReplayBase boundaryTimestampMs.
+             * @member {number|Long|null|undefined} boundaryTimestampMs
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @instance
+             */
+            PollOptionReplayBase.prototype.boundaryTimestampMs = null;
+
+            /**
+             * PollOptionReplayBase editTimestampMs.
+             * @member {number|Long|null|undefined} editTimestampMs
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @instance
+             */
+            PollOptionReplayBase.prototype.editTimestampMs = null;
+
+            /**
+             * PollOptionReplayBase options.
+             * @member {Array.<proto.PollAdditionalMetadata.PollOptionReplayBase.IOption>} options
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @instance
+             */
+            PollOptionReplayBase.prototype.options = $util.emptyArray;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayBase.prototype, "_boundaryTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["boundaryTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayBase.prototype, "_editTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new PollOptionReplayBase instance using the specified properties.
+             * @function create
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {proto.PollAdditionalMetadata.IPollOptionReplayBase=} [properties] Properties to set
+             * @returns {proto.PollAdditionalMetadata.PollOptionReplayBase} PollOptionReplayBase instance
+             */
+            PollOptionReplayBase.create = function create(properties) {
+                return new PollOptionReplayBase(properties);
+            };
+
+            /**
+             * Encodes the specified PollOptionReplayBase message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.verify|verify} messages.
+             * @function encode
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {proto.PollAdditionalMetadata.IPollOptionReplayBase} message PollOptionReplayBase message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            PollOptionReplayBase.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.boundaryTimestampMs != null && Object.hasOwnProperty.call(message, "boundaryTimestampMs"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int64(message.boundaryTimestampMs);
+                if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).int64(message.editTimestampMs);
+                if (message.options != null && message.options.length)
+                    for (var i = 0; i < message.options.length; ++i)
+                        $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.encode(message.options[i], writer.uint32(/* id 3, wireType 2 =*/26).fork(), q + 1).ldelim();
+                return writer;
+            };
+
+            /**
+             * Encodes the specified PollOptionReplayBase message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {proto.PollAdditionalMetadata.IPollOptionReplayBase} message PollOptionReplayBase message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            PollOptionReplayBase.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+            };
+
+            /**
+             * Decodes a PollOptionReplayBase message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.PollAdditionalMetadata.PollOptionReplayBase} PollOptionReplayBase
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            PollOptionReplayBase.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.proto.PollAdditionalMetadata.PollOptionReplayBase();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.boundaryTimestampMs = reader.int64();
+                            break;
+                        }
+                    case 2: {
+                            message.editTimestampMs = reader.int64();
+                            break;
+                        }
+                    case 3: {
+                            if (!(message.options && message.options.length))
+                                message.options = [];
+                            message.options.push($root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.decode(reader, reader.uint32(), undefined, long + 1));
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a PollOptionReplayBase message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.PollAdditionalMetadata.PollOptionReplayBase} PollOptionReplayBase
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            PollOptionReplayBase.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a PollOptionReplayBase message.
+             * @function verify
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            PollOptionReplayBase.verify = function verify(message, long) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    return "maximum nesting depth exceeded";
+                var properties = {};
+                if (message.boundaryTimestampMs != null && Object.hasOwnProperty.call(message, "boundaryTimestampMs")) {
+                    properties._boundaryTimestampMs = 1;
+                    if (!$util.isInteger(message.boundaryTimestampMs) && !(message.boundaryTimestampMs && $util.isInteger(message.boundaryTimestampMs.low) && $util.isInteger(message.boundaryTimestampMs.high)))
+                        return "boundaryTimestampMs: integer|Long expected";
+                }
+                if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs")) {
+                    properties._editTimestampMs = 1;
+                    if (!$util.isInteger(message.editTimestampMs) && !(message.editTimestampMs && $util.isInteger(message.editTimestampMs.low) && $util.isInteger(message.editTimestampMs.high)))
+                        return "editTimestampMs: integer|Long expected";
+                }
+                if (message.options != null && Object.hasOwnProperty.call(message, "options")) {
+                    if (!Array.isArray(message.options))
+                        return "options: array expected";
+                    for (var i = 0; i < message.options.length; ++i) {
+                        var error = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.verify(message.options[i], long + 1);
+                        if (error)
+                            return "options." + error;
+                    }
+                }
+                return null;
+            };
+
+            /**
+             * Creates a PollOptionReplayBase message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.PollAdditionalMetadata.PollOptionReplayBase} PollOptionReplayBase
+             */
+            PollOptionReplayBase.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.proto.PollAdditionalMetadata.PollOptionReplayBase)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var message = new $root.proto.PollAdditionalMetadata.PollOptionReplayBase();
+                if (object.boundaryTimestampMs != null)
+                    if ($util.Long)
+                        message.boundaryTimestampMs = $util.Long.fromValue(object.boundaryTimestampMs, false);
+                    else if (typeof object.boundaryTimestampMs === "string")
+                        message.boundaryTimestampMs = parseInt(object.boundaryTimestampMs, 10);
+                    else if (typeof object.boundaryTimestampMs === "number")
+                        message.boundaryTimestampMs = object.boundaryTimestampMs;
+                    else if (typeof object.boundaryTimestampMs === "object")
+                        message.boundaryTimestampMs = new $util.LongBits(object.boundaryTimestampMs.low >>> 0, object.boundaryTimestampMs.high >>> 0).toNumber();
+                if (object.editTimestampMs != null)
+                    if ($util.Long)
+                        message.editTimestampMs = $util.Long.fromValue(object.editTimestampMs, false);
+                    else if (typeof object.editTimestampMs === "string")
+                        message.editTimestampMs = parseInt(object.editTimestampMs, 10);
+                    else if (typeof object.editTimestampMs === "number")
+                        message.editTimestampMs = object.editTimestampMs;
+                    else if (typeof object.editTimestampMs === "object")
+                        message.editTimestampMs = new $util.LongBits(object.editTimestampMs.low >>> 0, object.editTimestampMs.high >>> 0).toNumber();
+                if (object.options) {
+                    if (!Array.isArray(object.options))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase.options: array expected");
+                    message.options = [];
+                    for (var i = 0; i < object.options.length; ++i) {
+                        if (!$util.isObject(object.options[i]))
+                            throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase.options: object expected");
+                        message.options[i] = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.fromObject(object.options[i], long + 1);
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a PollOptionReplayBase message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {proto.PollAdditionalMetadata.PollOptionReplayBase} message PollOptionReplayBase
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            PollOptionReplayBase.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var object = {};
+                if (options.arrays || options.defaults)
+                    object.options = [];
+                if (message.boundaryTimestampMs != null && Object.hasOwnProperty.call(message, "boundaryTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                        object.boundaryTimestampMs = typeof message.boundaryTimestampMs === "number" ? BigInt(message.boundaryTimestampMs) : $util.Long.fromBits(message.boundaryTimestampMs.low >>> 0, message.boundaryTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof message.boundaryTimestampMs === "number")
+                        object.boundaryTimestampMs = options.longs === String ? String(message.boundaryTimestampMs) : message.boundaryTimestampMs;
+                    else
+                        object.boundaryTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.boundaryTimestampMs) : options.longs === Number ? new $util.LongBits(message.boundaryTimestampMs.low >>> 0, message.boundaryTimestampMs.high >>> 0).toNumber() : message.boundaryTimestampMs;
+                    if (options.oneofs)
+                        object._boundaryTimestampMs = "boundaryTimestampMs";
+                }
+                if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                        object.editTimestampMs = typeof message.editTimestampMs === "number" ? BigInt(message.editTimestampMs) : $util.Long.fromBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof message.editTimestampMs === "number")
+                        object.editTimestampMs = options.longs === String ? String(message.editTimestampMs) : message.editTimestampMs;
+                    else
+                        object.editTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.editTimestampMs) : options.longs === Number ? new $util.LongBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0).toNumber() : message.editTimestampMs;
+                    if (options.oneofs)
+                        object._editTimestampMs = "editTimestampMs";
+                }
+                if (message.options && message.options.length) {
+                    object.options = [];
+                    for (var j = 0; j < message.options.length; ++j)
+                        object.options[j] = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.toObject(message.options[j], options, q + 1);
+                }
+                return object;
+            };
+
+            /**
+             * Converts this PollOptionReplayBase to JSON.
+             * @function toJSON
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            PollOptionReplayBase.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for PollOptionReplayBase
+             * @function getTypeUrl
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            PollOptionReplayBase.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.PollAdditionalMetadata.PollOptionReplayBase";
+            };
+
+            PollOptionReplayBase.Option = (function() {
+
+                /**
+                 * Properties of an Option.
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+                 * @interface IOption
+                 * @property {Uint8Array|null} [optionHash] Option optionHash
+                 * @property {number|Long|null} [enteredTimestampMs] Option enteredTimestampMs
+                 * @property {proto.IMessageKey|null} [addMessageKey] Option addMessageKey
+                 */
+
+                /**
+                 * Constructs a new Option.
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase
+                 * @classdesc Represents an Option.
+                 * @implements IOption
+                 * @constructor
+                 * @param {proto.PollAdditionalMetadata.PollOptionReplayBase.IOption=} [properties] Properties to set
+                 */
+                function Option(properties) {
+                    if (properties)
+                        for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                /**
+                 * Option optionHash.
+                 * @member {Uint8Array|null|undefined} optionHash
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @instance
+                 */
+                Option.prototype.optionHash = null;
+
+                /**
+                 * Option enteredTimestampMs.
+                 * @member {number|Long|null|undefined} enteredTimestampMs
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @instance
+                 */
+                Option.prototype.enteredTimestampMs = null;
+
+                /**
+                 * Option addMessageKey.
+                 * @member {proto.IMessageKey|null|undefined} addMessageKey
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @instance
+                 */
+                Option.prototype.addMessageKey = null;
+
+                // OneOf field names bound to virtual getters and setters
+                var $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Option.prototype, "_optionHash", {
+                    get: $util.oneOfGetter($oneOfFields = ["optionHash"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Option.prototype, "_enteredTimestampMs", {
+                    get: $util.oneOfGetter($oneOfFields = ["enteredTimestampMs"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Option.prototype, "_addMessageKey", {
+                    get: $util.oneOfGetter($oneOfFields = ["addMessageKey"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                /**
+                 * Creates a new Option instance using the specified properties.
+                 * @function create
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {proto.PollAdditionalMetadata.PollOptionReplayBase.IOption=} [properties] Properties to set
+                 * @returns {proto.PollAdditionalMetadata.PollOptionReplayBase.Option} Option instance
+                 */
+                Option.create = function create(properties) {
+                    return new Option(properties);
+                };
+
+                /**
+                 * Encodes the specified Option message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.Option.verify|verify} messages.
+                 * @function encode
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {proto.PollAdditionalMetadata.PollOptionReplayBase.IOption} message Option message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                Option.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.optionHash != null && Object.hasOwnProperty.call(message, "optionHash"))
+                        writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.optionHash);
+                    if (message.enteredTimestampMs != null && Object.hasOwnProperty.call(message, "enteredTimestampMs"))
+                        writer.uint32(/* id 2, wireType 0 =*/16).int64(message.enteredTimestampMs);
+                    if (message.addMessageKey != null && Object.hasOwnProperty.call(message, "addMessageKey"))
+                        $root.proto.MessageKey.encode(message.addMessageKey, writer.uint32(/* id 3, wireType 2 =*/26).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                /**
+                 * Encodes the specified Option message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.Option.verify|verify} messages.
+                 * @function encodeDelimited
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {proto.PollAdditionalMetadata.PollOptionReplayBase.IOption} message Option message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                Option.encodeDelimited = function encodeDelimited(message, writer) {
+                    return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+                };
+
+                /**
+                 * Decodes an Option message from the specified reader or buffer.
+                 * @function decode
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @param {number} [length] Message length if known beforehand
+                 * @returns {proto.PollAdditionalMetadata.PollOptionReplayBase.Option} Option
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                Option.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option();
+                    while (reader.pos < end) {
+                        var tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.optionHash = reader.bytes();
+                                break;
+                            }
+                        case 2: {
+                                message.enteredTimestampMs = reader.int64();
+                                break;
+                            }
+                        case 3: {
+                                message.addMessageKey = $root.proto.MessageKey.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                /**
+                 * Decodes an Option message from the specified reader or buffer, length delimited.
+                 * @function decodeDelimited
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @returns {proto.PollAdditionalMetadata.PollOptionReplayBase.Option} Option
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                Option.decodeDelimited = function decodeDelimited(reader) {
+                    if (!(reader instanceof $Reader))
+                        reader = new $Reader(reader);
+                    return this.decode(reader, reader.uint32());
+                };
+
+                /**
+                 * Verifies an Option message.
+                 * @function verify
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {Object.<string,*>} message Plain object to verify
+                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                 */
+                Option.verify = function verify(message, long) {
+                    if (typeof message !== "object" || message === null)
+                        return "object expected";
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        return "maximum nesting depth exceeded";
+                    var properties = {};
+                    if (message.optionHash != null && Object.hasOwnProperty.call(message, "optionHash")) {
+                        properties._optionHash = 1;
+                        if (!(message.optionHash && typeof message.optionHash.length === "number" || $util.isString(message.optionHash)))
+                            return "optionHash: buffer expected";
+                    }
+                    if (message.enteredTimestampMs != null && Object.hasOwnProperty.call(message, "enteredTimestampMs")) {
+                        properties._enteredTimestampMs = 1;
+                        if (!$util.isInteger(message.enteredTimestampMs) && !(message.enteredTimestampMs && $util.isInteger(message.enteredTimestampMs.low) && $util.isInteger(message.enteredTimestampMs.high)))
+                            return "enteredTimestampMs: integer|Long expected";
+                    }
+                    if (message.addMessageKey != null && Object.hasOwnProperty.call(message, "addMessageKey")) {
+                        properties._addMessageKey = 1;
+                        {
+                            var error = $root.proto.MessageKey.verify(message.addMessageKey, long + 1);
+                            if (error)
+                                return "addMessageKey." + error;
+                        }
+                    }
+                    return null;
+                };
+
+                /**
+                 * Creates an Option message from a plain object. Also converts values to their respective internal types.
+                 * @function fromObject
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {Object.<string,*>} object Plain object
+                 * @returns {proto.PollAdditionalMetadata.PollOptionReplayBase.Option} Option
+                 */
+                Option.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase.Option: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var message = new $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option();
+                    if (object.optionHash != null)
+                        if (typeof object.optionHash === "string")
+                            $util.base64.decode(object.optionHash, message.optionHash = $util.newBuffer($util.base64.length(object.optionHash)), 0);
+                        else if (object.optionHash.length >= 0)
+                            message.optionHash = object.optionHash;
+                    if (object.enteredTimestampMs != null)
+                        if ($util.Long)
+                            message.enteredTimestampMs = $util.Long.fromValue(object.enteredTimestampMs, false);
+                        else if (typeof object.enteredTimestampMs === "string")
+                            message.enteredTimestampMs = parseInt(object.enteredTimestampMs, 10);
+                        else if (typeof object.enteredTimestampMs === "number")
+                            message.enteredTimestampMs = object.enteredTimestampMs;
+                        else if (typeof object.enteredTimestampMs === "object")
+                            message.enteredTimestampMs = new $util.LongBits(object.enteredTimestampMs.low >>> 0, object.enteredTimestampMs.high >>> 0).toNumber();
+                    if (object.addMessageKey != null) {
+                        if (!$util.isObject(object.addMessageKey))
+                            throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase.Option.addMessageKey: object expected");
+                        message.addMessageKey = $root.proto.MessageKey.fromObject(object.addMessageKey, long + 1);
+                    }
+                    return message;
+                };
+
+                /**
+                 * Creates a plain object from an Option message. Also converts values to other types if specified.
+                 * @function toObject
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {proto.PollAdditionalMetadata.PollOptionReplayBase.Option} message Option
+                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                 * @returns {Object.<string,*>} Plain object
+                 */
+                Option.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    var object = {};
+                    if (message.optionHash != null && Object.hasOwnProperty.call(message, "optionHash")) {
+                        object.optionHash = options.bytes === String ? $util.base64.encode(message.optionHash, 0, message.optionHash.length) : options.bytes === Array ? Array.prototype.slice.call(message.optionHash) : message.optionHash;
+                        if (options.oneofs)
+                            object._optionHash = "optionHash";
+                    }
+                    if (message.enteredTimestampMs != null && Object.hasOwnProperty.call(message, "enteredTimestampMs")) {
+                        if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                            object.enteredTimestampMs = typeof message.enteredTimestampMs === "number" ? BigInt(message.enteredTimestampMs) : $util.Long.fromBits(message.enteredTimestampMs.low >>> 0, message.enteredTimestampMs.high >>> 0, false).toBigInt();
+                        else if (typeof message.enteredTimestampMs === "number")
+                            object.enteredTimestampMs = options.longs === String ? String(message.enteredTimestampMs) : message.enteredTimestampMs;
+                        else
+                            object.enteredTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.enteredTimestampMs) : options.longs === Number ? new $util.LongBits(message.enteredTimestampMs.low >>> 0, message.enteredTimestampMs.high >>> 0).toNumber() : message.enteredTimestampMs;
+                        if (options.oneofs)
+                            object._enteredTimestampMs = "enteredTimestampMs";
+                    }
+                    if (message.addMessageKey != null && Object.hasOwnProperty.call(message, "addMessageKey")) {
+                        object.addMessageKey = $root.proto.MessageKey.toObject(message.addMessageKey, options, q + 1);
+                        if (options.oneofs)
+                            object._addMessageKey = "addMessageKey";
+                    }
+                    return object;
+                };
+
+                /**
+                 * Converts this Option to JSON.
+                 * @function toJSON
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @instance
+                 * @returns {Object.<string,*>} JSON object
+                 */
+                Option.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                /**
+                 * Gets the default type url for Option
+                 * @function getTypeUrl
+                 * @memberof proto.PollAdditionalMetadata.PollOptionReplayBase.Option
+                 * @static
+                 * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns {string} The default type url
+                 */
+                Option.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                    if (typeUrlPrefix === undefined) {
+                        typeUrlPrefix = "type.googleapis.com";
+                    }
+                    return typeUrlPrefix + "/proto.PollAdditionalMetadata.PollOptionReplayBase.Option";
+                };
+
+                return Option;
+            })();
+
+            return PollOptionReplayBase;
+        })();
+
+        PollAdditionalMetadata.PollOptionReplayEntry = (function() {
+
+            /**
+             * Properties of a PollOptionReplayEntry.
+             * @memberof proto.PollAdditionalMetadata
+             * @interface IPollOptionReplayEntry
+             * @property {proto.PollAdditionalMetadata.PollOptionReplayEntry.Type|null} [type] PollOptionReplayEntry type
+             * @property {proto.IMessageKey|null} [messageKey] PollOptionReplayEntry messageKey
+             * @property {number|Long|null} [serverTimestampMs] PollOptionReplayEntry serverTimestampMs
+             * @property {number|Long|null} [editTimestampMs] PollOptionReplayEntry editTimestampMs
+             * @property {Array.<Uint8Array>|null} [optionHashes] PollOptionReplayEntry optionHashes
+             * @property {proto.IMessageKey|null} [revokedMessageKey] PollOptionReplayEntry revokedMessageKey
+             */
+
+            /**
+             * Constructs a new PollOptionReplayEntry.
+             * @memberof proto.PollAdditionalMetadata
+             * @classdesc Represents a PollOptionReplayEntry.
+             * @implements IPollOptionReplayEntry
+             * @constructor
+             * @param {proto.PollAdditionalMetadata.IPollOptionReplayEntry=} [properties] Properties to set
+             */
+            function PollOptionReplayEntry(properties) {
+                this.optionHashes = [];
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * PollOptionReplayEntry type.
+             * @member {proto.PollAdditionalMetadata.PollOptionReplayEntry.Type|null|undefined} type
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @instance
+             */
+            PollOptionReplayEntry.prototype.type = null;
+
+            /**
+             * PollOptionReplayEntry messageKey.
+             * @member {proto.IMessageKey|null|undefined} messageKey
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @instance
+             */
+            PollOptionReplayEntry.prototype.messageKey = null;
+
+            /**
+             * PollOptionReplayEntry serverTimestampMs.
+             * @member {number|Long|null|undefined} serverTimestampMs
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @instance
+             */
+            PollOptionReplayEntry.prototype.serverTimestampMs = null;
+
+            /**
+             * PollOptionReplayEntry editTimestampMs.
+             * @member {number|Long|null|undefined} editTimestampMs
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @instance
+             */
+            PollOptionReplayEntry.prototype.editTimestampMs = null;
+
+            /**
+             * PollOptionReplayEntry optionHashes.
+             * @member {Array.<Uint8Array>} optionHashes
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @instance
+             */
+            PollOptionReplayEntry.prototype.optionHashes = $util.emptyArray;
+
+            /**
+             * PollOptionReplayEntry revokedMessageKey.
+             * @member {proto.IMessageKey|null|undefined} revokedMessageKey
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @instance
+             */
+            PollOptionReplayEntry.prototype.revokedMessageKey = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_type", {
+                get: $util.oneOfGetter($oneOfFields = ["type"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_messageKey", {
+                get: $util.oneOfGetter($oneOfFields = ["messageKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_serverTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["serverTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_editTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_revokedMessageKey", {
+                get: $util.oneOfGetter($oneOfFields = ["revokedMessageKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new PollOptionReplayEntry instance using the specified properties.
+             * @function create
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {proto.PollAdditionalMetadata.IPollOptionReplayEntry=} [properties] Properties to set
+             * @returns {proto.PollAdditionalMetadata.PollOptionReplayEntry} PollOptionReplayEntry instance
+             */
+            PollOptionReplayEntry.create = function create(properties) {
+                return new PollOptionReplayEntry(properties);
+            };
+
+            /**
+             * Encodes the specified PollOptionReplayEntry message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayEntry.verify|verify} messages.
+             * @function encode
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {proto.PollAdditionalMetadata.IPollOptionReplayEntry} message PollOptionReplayEntry message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            PollOptionReplayEntry.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.type);
+                if (message.messageKey != null && Object.hasOwnProperty.call(message, "messageKey"))
+                    $root.proto.MessageKey.encode(message.messageKey, writer.uint32(/* id 2, wireType 2 =*/18).fork(), q + 1).ldelim();
+                if (message.serverTimestampMs != null && Object.hasOwnProperty.call(message, "serverTimestampMs"))
+                    writer.uint32(/* id 3, wireType 0 =*/24).int64(message.serverTimestampMs);
+                if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).int64(message.editTimestampMs);
+                if (message.optionHashes != null && message.optionHashes.length)
+                    for (var i = 0; i < message.optionHashes.length; ++i)
+                        writer.uint32(/* id 5, wireType 2 =*/42).bytes(message.optionHashes[i]);
+                if (message.revokedMessageKey != null && Object.hasOwnProperty.call(message, "revokedMessageKey"))
+                    $root.proto.MessageKey.encode(message.revokedMessageKey, writer.uint32(/* id 6, wireType 2 =*/50).fork(), q + 1).ldelim();
+                return writer;
+            };
+
+            /**
+             * Encodes the specified PollOptionReplayEntry message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayEntry.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {proto.PollAdditionalMetadata.IPollOptionReplayEntry} message PollOptionReplayEntry message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            PollOptionReplayEntry.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+            };
+
+            /**
+             * Decodes a PollOptionReplayEntry message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.PollAdditionalMetadata.PollOptionReplayEntry} PollOptionReplayEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            PollOptionReplayEntry.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.proto.PollAdditionalMetadata.PollOptionReplayEntry();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.type = reader.int32();
+                            break;
+                        }
+                    case 2: {
+                            message.messageKey = $root.proto.MessageKey.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    case 3: {
+                            message.serverTimestampMs = reader.int64();
+                            break;
+                        }
+                    case 4: {
+                            message.editTimestampMs = reader.int64();
+                            break;
+                        }
+                    case 5: {
+                            if (!(message.optionHashes && message.optionHashes.length))
+                                message.optionHashes = [];
+                            message.optionHashes.push(reader.bytes());
+                            break;
+                        }
+                    case 6: {
+                            message.revokedMessageKey = $root.proto.MessageKey.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a PollOptionReplayEntry message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.PollAdditionalMetadata.PollOptionReplayEntry} PollOptionReplayEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            PollOptionReplayEntry.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a PollOptionReplayEntry message.
+             * @function verify
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            PollOptionReplayEntry.verify = function verify(message, long) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    return "maximum nesting depth exceeded";
+                var properties = {};
+                if (message.type != null && Object.hasOwnProperty.call(message, "type")) {
+                    properties._type = 1;
+                    switch (message.type) {
+                    default:
+                        return "type: enum value expected";
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                        break;
+                    }
+                }
+                if (message.messageKey != null && Object.hasOwnProperty.call(message, "messageKey")) {
+                    properties._messageKey = 1;
+                    {
+                        var error = $root.proto.MessageKey.verify(message.messageKey, long + 1);
+                        if (error)
+                            return "messageKey." + error;
+                    }
+                }
+                if (message.serverTimestampMs != null && Object.hasOwnProperty.call(message, "serverTimestampMs")) {
+                    properties._serverTimestampMs = 1;
+                    if (!$util.isInteger(message.serverTimestampMs) && !(message.serverTimestampMs && $util.isInteger(message.serverTimestampMs.low) && $util.isInteger(message.serverTimestampMs.high)))
+                        return "serverTimestampMs: integer|Long expected";
+                }
+                if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs")) {
+                    properties._editTimestampMs = 1;
+                    if (!$util.isInteger(message.editTimestampMs) && !(message.editTimestampMs && $util.isInteger(message.editTimestampMs.low) && $util.isInteger(message.editTimestampMs.high)))
+                        return "editTimestampMs: integer|Long expected";
+                }
+                if (message.optionHashes != null && Object.hasOwnProperty.call(message, "optionHashes")) {
+                    if (!Array.isArray(message.optionHashes))
+                        return "optionHashes: array expected";
+                    for (var i = 0; i < message.optionHashes.length; ++i)
+                        if (!(message.optionHashes[i] && typeof message.optionHashes[i].length === "number" || $util.isString(message.optionHashes[i])))
+                            return "optionHashes: buffer[] expected";
+                }
+                if (message.revokedMessageKey != null && Object.hasOwnProperty.call(message, "revokedMessageKey")) {
+                    properties._revokedMessageKey = 1;
+                    {
+                        var error = $root.proto.MessageKey.verify(message.revokedMessageKey, long + 1);
+                        if (error)
+                            return "revokedMessageKey." + error;
+                    }
+                }
+                return null;
+            };
+
+            /**
+             * Creates a PollOptionReplayEntry message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.PollAdditionalMetadata.PollOptionReplayEntry} PollOptionReplayEntry
+             */
+            PollOptionReplayEntry.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.proto.PollAdditionalMetadata.PollOptionReplayEntry)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayEntry: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var message = new $root.proto.PollAdditionalMetadata.PollOptionReplayEntry();
+                switch (object.type) {
+                default:
+                    if (typeof object.type === "number") {
+                        message.type = object.type;
+                        break;
+                    }
+                    break;
+                case "UNKNOWN":
+                case 0:
+                    message.type = 0;
+                    break;
+                case "EDIT":
+                case 1:
+                    message.type = 1;
+                    break;
+                case "ADD":
+                case 2:
+                    message.type = 2;
+                    break;
+                case "REVOKE":
+                case 3:
+                    message.type = 3;
+                    break;
+                }
+                if (object.messageKey != null) {
+                    if (!$util.isObject(object.messageKey))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayEntry.messageKey: object expected");
+                    message.messageKey = $root.proto.MessageKey.fromObject(object.messageKey, long + 1);
+                }
+                if (object.serverTimestampMs != null)
+                    if ($util.Long)
+                        message.serverTimestampMs = $util.Long.fromValue(object.serverTimestampMs, false);
+                    else if (typeof object.serverTimestampMs === "string")
+                        message.serverTimestampMs = parseInt(object.serverTimestampMs, 10);
+                    else if (typeof object.serverTimestampMs === "number")
+                        message.serverTimestampMs = object.serverTimestampMs;
+                    else if (typeof object.serverTimestampMs === "object")
+                        message.serverTimestampMs = new $util.LongBits(object.serverTimestampMs.low >>> 0, object.serverTimestampMs.high >>> 0).toNumber();
+                if (object.editTimestampMs != null)
+                    if ($util.Long)
+                        message.editTimestampMs = $util.Long.fromValue(object.editTimestampMs, false);
+                    else if (typeof object.editTimestampMs === "string")
+                        message.editTimestampMs = parseInt(object.editTimestampMs, 10);
+                    else if (typeof object.editTimestampMs === "number")
+                        message.editTimestampMs = object.editTimestampMs;
+                    else if (typeof object.editTimestampMs === "object")
+                        message.editTimestampMs = new $util.LongBits(object.editTimestampMs.low >>> 0, object.editTimestampMs.high >>> 0).toNumber();
+                if (object.optionHashes) {
+                    if (!Array.isArray(object.optionHashes))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayEntry.optionHashes: array expected");
+                    message.optionHashes = [];
+                    for (var i = 0; i < object.optionHashes.length; ++i)
+                        if (typeof object.optionHashes[i] === "string")
+                            $util.base64.decode(object.optionHashes[i], message.optionHashes[i] = $util.newBuffer($util.base64.length(object.optionHashes[i])), 0);
+                        else if (object.optionHashes[i].length >= 0)
+                            message.optionHashes[i] = object.optionHashes[i];
+                }
+                if (object.revokedMessageKey != null) {
+                    if (!$util.isObject(object.revokedMessageKey))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayEntry.revokedMessageKey: object expected");
+                    message.revokedMessageKey = $root.proto.MessageKey.fromObject(object.revokedMessageKey, long + 1);
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a PollOptionReplayEntry message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {proto.PollAdditionalMetadata.PollOptionReplayEntry} message PollOptionReplayEntry
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            PollOptionReplayEntry.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var object = {};
+                if (options.arrays || options.defaults)
+                    object.optionHashes = [];
+                if (message.type != null && Object.hasOwnProperty.call(message, "type")) {
+                    object.type = options.enums === String ? $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.Type[message.type] === undefined ? message.type : $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.Type[message.type] : message.type;
+                    if (options.oneofs)
+                        object._type = "type";
+                }
+                if (message.messageKey != null && Object.hasOwnProperty.call(message, "messageKey")) {
+                    object.messageKey = $root.proto.MessageKey.toObject(message.messageKey, options, q + 1);
+                    if (options.oneofs)
+                        object._messageKey = "messageKey";
+                }
+                if (message.serverTimestampMs != null && Object.hasOwnProperty.call(message, "serverTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                        object.serverTimestampMs = typeof message.serverTimestampMs === "number" ? BigInt(message.serverTimestampMs) : $util.Long.fromBits(message.serverTimestampMs.low >>> 0, message.serverTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof message.serverTimestampMs === "number")
+                        object.serverTimestampMs = options.longs === String ? String(message.serverTimestampMs) : message.serverTimestampMs;
+                    else
+                        object.serverTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.serverTimestampMs) : options.longs === Number ? new $util.LongBits(message.serverTimestampMs.low >>> 0, message.serverTimestampMs.high >>> 0).toNumber() : message.serverTimestampMs;
+                    if (options.oneofs)
+                        object._serverTimestampMs = "serverTimestampMs";
+                }
+                if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                        object.editTimestampMs = typeof message.editTimestampMs === "number" ? BigInt(message.editTimestampMs) : $util.Long.fromBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof message.editTimestampMs === "number")
+                        object.editTimestampMs = options.longs === String ? String(message.editTimestampMs) : message.editTimestampMs;
+                    else
+                        object.editTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.editTimestampMs) : options.longs === Number ? new $util.LongBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0).toNumber() : message.editTimestampMs;
+                    if (options.oneofs)
+                        object._editTimestampMs = "editTimestampMs";
+                }
+                if (message.optionHashes && message.optionHashes.length) {
+                    object.optionHashes = [];
+                    for (var j = 0; j < message.optionHashes.length; ++j)
+                        object.optionHashes[j] = options.bytes === String ? $util.base64.encode(message.optionHashes[j], 0, message.optionHashes[j].length) : options.bytes === Array ? Array.prototype.slice.call(message.optionHashes[j]) : message.optionHashes[j];
+                }
+                if (message.revokedMessageKey != null && Object.hasOwnProperty.call(message, "revokedMessageKey")) {
+                    object.revokedMessageKey = $root.proto.MessageKey.toObject(message.revokedMessageKey, options, q + 1);
+                    if (options.oneofs)
+                        object._revokedMessageKey = "revokedMessageKey";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this PollOptionReplayEntry to JSON.
+             * @function toJSON
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            PollOptionReplayEntry.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for PollOptionReplayEntry
+             * @function getTypeUrl
+             * @memberof proto.PollAdditionalMetadata.PollOptionReplayEntry
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            PollOptionReplayEntry.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.PollAdditionalMetadata.PollOptionReplayEntry";
+            };
+
+            /**
+             * Type enum.
+             * @name proto.PollAdditionalMetadata.PollOptionReplayEntry.Type
+             * @enum {number}
+             * @property {number} UNKNOWN=0 UNKNOWN value
+             * @property {number} EDIT=1 EDIT value
+             * @property {number} ADD=2 ADD value
+             * @property {number} REVOKE=3 REVOKE value
+             */
+            PollOptionReplayEntry.Type = (function() {
+                var valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "UNKNOWN"] = 0;
+                values[valuesById[1] = "EDIT"] = 1;
+                values[valuesById[2] = "ADD"] = 2;
+                values[valuesById[3] = "REVOKE"] = 3;
+                return values;
+            })();
+
+            return PollOptionReplayEntry;
         })();
 
         return PollAdditionalMetadata;
@@ -262469,6 +264909,7 @@ $root.proto = (function() {
                 case 289:
                 case 290:
                 case 291:
+                case 293:
                     break;
                 }
             }
@@ -264051,6 +266492,10 @@ $root.proto = (function() {
             case 291:
                 message.messageStubType = 291;
                 break;
+            case "GROUP_CUSTOM_REACTIONS":
+            case 293:
+                message.messageStubType = 293;
+                break;
             }
             if (object.clearMedia != null)
                 message.clearMedia = Boolean(object.clearMedia);
@@ -265150,6 +267595,7 @@ $root.proto = (function() {
          * @property {number} SPLIT_PAYMENT_MARKED_AS_PAID=289 SPLIT_PAYMENT_MARKED_AS_PAID value
          * @property {number} POLL_OPTIONS_REMOVED=290 POLL_OPTIONS_REMOVED value
          * @property {number} POLL_ADDED_OPTION_REMOVED=291 POLL_ADDED_OPTION_REMOVED value
+         * @property {number} GROUP_CUSTOM_REACTIONS=293 GROUP_CUSTOM_REACTIONS value
          */
         WebMessageInfo.StubType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -265420,6 +267866,7 @@ $root.proto = (function() {
             values[valuesById[289] = "SPLIT_PAYMENT_MARKED_AS_PAID"] = 289;
             values[valuesById[290] = "POLL_OPTIONS_REMOVED"] = 290;
             values[valuesById[291] = "POLL_ADDED_OPTION_REMOVED"] = 291;
+            values[valuesById[293] = "GROUP_CUSTOM_REACTIONS"] = 293;
             return values;
         })();
 

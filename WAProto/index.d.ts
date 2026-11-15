@@ -5909,7 +5909,9 @@ export namespace proto {
             RICH_RESPONSE_SOCIAL_ENTITY_PREFETCH_SCHEDULER_ENABLED = 84,
             AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED = 85,
             AI_INTERJECTIONS_ENABLED = 86,
-            AI_RICH_RESPONSE_READ_ALOUD_ENABLED = 87
+            AI_RICH_RESPONSE_READ_ALOUD_ENABLED = 87,
+            AI_RICH_RESPONSE_ITEM_LISTS_ENABLED = 88,
+            RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH = 89
         }
     }
 
@@ -9221,7 +9223,8 @@ export namespace proto {
         NEW_CHAT_LIST = 56,
         CONTACTS_TAB = 57,
         NEW_3P_AGENT_CREATION = 58,
-        SHARE = 59
+        SHARE = 59,
+        BIRTHDAY_BANNER = 60
     }
 
     /** Properties of a BotMetricsMetadata. */
@@ -16773,6 +16776,12 @@ export namespace proto {
 
         /** ContextInfo sourceExperienceIds */
         sourceExperienceIds?: (number[]|null);
+
+        /** ContextInfo foaMutualsSignature */
+        foaMutualsSignature?: (Uint8Array|null);
+
+        /** ContextInfo forwardReachScore */
+        forwardReachScore?: (number|null);
     }
 
     /** Represents a ContextInfo. */
@@ -16987,6 +16996,12 @@ export namespace proto {
 
         /** ContextInfo sourceExperienceIds. */
         public sourceExperienceIds: number[];
+
+        /** ContextInfo foaMutualsSignature. */
+        public foaMutualsSignature?: (Uint8Array|null);
+
+        /** ContextInfo forwardReachScore. */
+        public forwardReachScore?: (number|null);
 
         /**
          * Creates a new ContextInfo instance using the specified properties.
@@ -19418,6 +19433,15 @@ export namespace proto {
 
         /** Conversation groupRootKeys */
         groupRootKeys?: (proto.IGroupRootKey[]|null);
+
+        /** Conversation isWorkGroup */
+        isWorkGroup?: (boolean|null);
+
+        /** Conversation nonE2EeType */
+        nonE2EeType?: (number|null);
+
+        /** Conversation contactAccountEncryptionAttestationType */
+        contactAccountEncryptionAttestationType?: (proto.NonE2EEAttestation.AccountType|null);
     }
 
     /** Represents a Conversation. */
@@ -19626,6 +19650,15 @@ export namespace proto {
 
         /** Conversation groupRootKeys. */
         public groupRootKeys: proto.IGroupRootKey[];
+
+        /** Conversation isWorkGroup. */
+        public isWorkGroup?: (boolean|null);
+
+        /** Conversation nonE2EeType. */
+        public nonE2EeType?: (number|null);
+
+        /** Conversation contactAccountEncryptionAttestationType. */
+        public contactAccountEncryptionAttestationType?: (proto.NonE2EEAttestation.AccountType|null);
 
         /**
          * Creates a new Conversation instance using the specified properties.
@@ -21406,6 +21439,9 @@ export namespace proto {
 
         /** DeviceProps historySyncConfig */
         historySyncConfig?: (proto.DeviceProps.IHistorySyncConfig|null);
+
+        /** DeviceProps deviceName */
+        deviceName?: (string|null);
     }
 
     /** Represents a DeviceProps. */
@@ -21431,6 +21467,9 @@ export namespace proto {
 
         /** DeviceProps historySyncConfig. */
         public historySyncConfig?: (proto.DeviceProps.IHistorySyncConfig|null);
+
+        /** DeviceProps deviceName. */
+        public deviceName?: (string|null);
 
         /**
          * Creates a new DeviceProps instance using the specified properties.
@@ -22750,6 +22789,18 @@ export namespace proto {
 
         /** EventInviteAdditionalMetadata isUpdated */
         isUpdated?: (boolean|null);
+
+        /** EventInviteAdditionalMetadata selfAccessStatus */
+        selfAccessStatus?: (proto.EventInviteAdditionalMetadata.AccessStatus|null);
+
+        /** EventInviteAdditionalMetadata selfRsvpStatus */
+        selfRsvpStatus?: (proto.EventInviteAdditionalMetadata.RsvpStatus|null);
+
+        /** EventInviteAdditionalMetadata selfAdditionalGuestCount */
+        selfAdditionalGuestCount?: (number|null);
+
+        /** EventInviteAdditionalMetadata selfInviteeLastUpdatedTsUsec */
+        selfInviteeLastUpdatedTsUsec?: (number|Long|null);
     }
 
     /** Represents an EventInviteAdditionalMetadata. */
@@ -22763,6 +22814,18 @@ export namespace proto {
 
         /** EventInviteAdditionalMetadata isUpdated. */
         public isUpdated?: (boolean|null);
+
+        /** EventInviteAdditionalMetadata selfAccessStatus. */
+        public selfAccessStatus?: (proto.EventInviteAdditionalMetadata.AccessStatus|null);
+
+        /** EventInviteAdditionalMetadata selfRsvpStatus. */
+        public selfRsvpStatus?: (proto.EventInviteAdditionalMetadata.RsvpStatus|null);
+
+        /** EventInviteAdditionalMetadata selfAdditionalGuestCount. */
+        public selfAdditionalGuestCount?: (number|null);
+
+        /** EventInviteAdditionalMetadata selfInviteeLastUpdatedTsUsec. */
+        public selfInviteeLastUpdatedTsUsec?: (number|Long|null);
 
         /**
          * Creates a new EventInviteAdditionalMetadata instance using the specified properties.
@@ -22840,6 +22903,27 @@ export namespace proto {
          * @returns The default type url
          */
         public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace EventInviteAdditionalMetadata {
+
+        /** AccessStatus enum. */
+        enum AccessStatus {
+            ACCESS_STATUS_UNKNOWN = 0,
+            HAS_ACCESS = 1,
+            LEFT_EVENT = 2,
+            REMOVED_FROM_INVITE_LIST = 3,
+            UNAVAILABLE = 4
+        }
+
+        /** RsvpStatus enum. */
+        enum RsvpStatus {
+            RSVP_STATUS_UNKNOWN = 0,
+            GOING = 1,
+            NOT_GOING = 2,
+            MAYBE = 3,
+            NO_RESPONSE = 4
+        }
     }
 
     /** Properties of an EventResponse. */
@@ -28938,6 +29022,12 @@ export namespace proto {
 
         /** Message vpcRequestMessage */
         vpcRequestMessage?: (proto.Message.IVpcRequestMessage|null);
+
+        /** Message instantVideoMessage */
+        instantVideoMessage?: (proto.Message.IVideoMessage|null);
+
+        /** Message paymentDetailsMessage */
+        paymentDetailsMessage?: (proto.Message.IPaymentDetailsMessage|null);
     }
 
     /** Represents a Message. */
@@ -29302,6 +29392,12 @@ export namespace proto {
 
         /** Message vpcRequestMessage. */
         public vpcRequestMessage?: (proto.Message.IVpcRequestMessage|null);
+
+        /** Message instantVideoMessage. */
+        public instantVideoMessage?: (proto.Message.IVideoMessage|null);
+
+        /** Message paymentDetailsMessage. */
+        public paymentDetailsMessage?: (proto.Message.IPaymentDetailsMessage|null);
 
         /**
          * Creates a new Message instance using the specified properties.
@@ -33610,6 +33706,9 @@ export namespace proto {
 
             /** DocumentMessage accessibilityLabel */
             accessibilityLabel?: (string|null);
+
+            /** DocumentMessage qrUrl */
+            qrUrl?: (string|null);
         }
 
         /** Represents a DocumentMessage. */
@@ -33683,6 +33782,9 @@ export namespace proto {
 
             /** DocumentMessage accessibilityLabel. */
             public accessibilityLabel?: (string|null);
+
+            /** DocumentMessage qrUrl. */
+            public qrUrl?: (string|null);
 
             /**
              * Creates a new DocumentMessage instance using the specified properties.
@@ -38674,6 +38776,9 @@ export namespace proto {
 
             /** LinkPreviewMetadata videoContentCaption */
             videoContentCaption?: (string|null);
+
+            /** LinkPreviewMetadata videoId */
+            videoId?: (string|null);
         }
 
         /** Represents a LinkPreviewMetadata. */
@@ -38711,6 +38816,9 @@ export namespace proto {
 
             /** LinkPreviewMetadata videoContentCaption. */
             public videoContentCaption?: (string|null);
+
+            /** LinkPreviewMetadata videoId. */
+            public videoId?: (string|null);
 
             /**
              * Creates a new LinkPreviewMetadata instance using the specified properties.
@@ -41652,6 +41760,160 @@ export namespace proto {
             /** OrderSurface enum. */
             enum OrderSurface {
                 CATALOG = 1
+            }
+        }
+
+        /** Properties of a PaymentDetailsMessage. */
+        interface IPaymentDetailsMessage {
+
+            /** PaymentDetailsMessage serviceType */
+            serviceType?: (proto.Message.PaymentDetailsMessage.ServiceType|null);
+
+            /** PaymentDetailsMessage amount */
+            amount?: (proto.IMoney|null);
+
+            /** PaymentDetailsMessage payeeName */
+            payeeName?: (string|null);
+
+            /** PaymentDetailsMessage payerName */
+            payerName?: (string|null);
+
+            /** PaymentDetailsMessage transactionTimestampMs */
+            transactionTimestampMs?: (number|Long|null);
+
+            /** PaymentDetailsMessage transactionId */
+            transactionId?: (string|null);
+
+            /** PaymentDetailsMessage status */
+            status?: (proto.Message.PaymentDetailsMessage.Status|null);
+
+            /** PaymentDetailsMessage contextInfo */
+            contextInfo?: (proto.IContextInfo|null);
+        }
+
+        /** Represents a PaymentDetailsMessage. */
+        class PaymentDetailsMessage implements IPaymentDetailsMessage {
+
+            /**
+             * Constructs a new PaymentDetailsMessage.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.Message.IPaymentDetailsMessage);
+
+            /** PaymentDetailsMessage serviceType. */
+            public serviceType?: (proto.Message.PaymentDetailsMessage.ServiceType|null);
+
+            /** PaymentDetailsMessage amount. */
+            public amount?: (proto.IMoney|null);
+
+            /** PaymentDetailsMessage payeeName. */
+            public payeeName?: (string|null);
+
+            /** PaymentDetailsMessage payerName. */
+            public payerName?: (string|null);
+
+            /** PaymentDetailsMessage transactionTimestampMs. */
+            public transactionTimestampMs?: (number|Long|null);
+
+            /** PaymentDetailsMessage transactionId. */
+            public transactionId?: (string|null);
+
+            /** PaymentDetailsMessage status. */
+            public status?: (proto.Message.PaymentDetailsMessage.Status|null);
+
+            /** PaymentDetailsMessage contextInfo. */
+            public contextInfo?: (proto.IContextInfo|null);
+
+            /**
+             * Creates a new PaymentDetailsMessage instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns PaymentDetailsMessage instance
+             */
+            public static create(properties?: proto.Message.IPaymentDetailsMessage): proto.Message.PaymentDetailsMessage;
+
+            /**
+             * Encodes the specified PaymentDetailsMessage message. Does not implicitly {@link proto.Message.PaymentDetailsMessage.verify|verify} messages.
+             * @param message PaymentDetailsMessage message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.Message.IPaymentDetailsMessage, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified PaymentDetailsMessage message, length delimited. Does not implicitly {@link proto.Message.PaymentDetailsMessage.verify|verify} messages.
+             * @param message PaymentDetailsMessage message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.Message.IPaymentDetailsMessage, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a PaymentDetailsMessage message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns PaymentDetailsMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Message.PaymentDetailsMessage;
+
+            /**
+             * Decodes a PaymentDetailsMessage message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns PaymentDetailsMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Message.PaymentDetailsMessage;
+
+            /**
+             * Verifies a PaymentDetailsMessage message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a PaymentDetailsMessage message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns PaymentDetailsMessage
+             */
+            public static fromObject(object: { [k: string]: any }): proto.Message.PaymentDetailsMessage;
+
+            /**
+             * Creates a plain object from a PaymentDetailsMessage message. Also converts values to other types if specified.
+             * @param message PaymentDetailsMessage
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.Message.PaymentDetailsMessage, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this PaymentDetailsMessage to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for PaymentDetailsMessage
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace PaymentDetailsMessage {
+
+            /** ServiceType enum. */
+            enum ServiceType {
+                UNKNOWN = 0,
+                UPI = 1
+            }
+
+            /** Status enum. */
+            enum Status {
+                STATUS_UNKNOWN = 0,
+                SUCCESS = 1
             }
         }
 
@@ -52376,12 +52638,6 @@ export namespace proto {
             /** VpcRequestMessage requestId */
             requestId?: (string|null);
 
-            /** VpcRequestMessage launchRef */
-            launchRef?: (string|null);
-
-            /** VpcRequestMessage invitationExpiresAtMs */
-            invitationExpiresAtMs?: (number|Long|null);
-
             /** VpcRequestMessage scopeHint */
             scopeHint?: (proto.Message.VpcRequestMessage.ScopeHint|null);
         }
@@ -52400,12 +52656,6 @@ export namespace proto {
 
             /** VpcRequestMessage requestId. */
             public requestId?: (string|null);
-
-            /** VpcRequestMessage launchRef. */
-            public launchRef?: (string|null);
-
-            /** VpcRequestMessage invitationExpiresAtMs. */
-            public invitationExpiresAtMs?: (number|Long|null);
 
             /** VpcRequestMessage scopeHint. */
             public scopeHint?: (proto.Message.VpcRequestMessage.ScopeHint|null);
@@ -57237,6 +57487,12 @@ export namespace proto {
 
         /** PollAdditionalMetadata originalOptions */
         originalOptions?: (proto.Message.PollCreationMessage.IOption[]|null);
+
+        /** PollAdditionalMetadata pollOptionReplayEntries */
+        pollOptionReplayEntries?: (proto.PollAdditionalMetadata.IPollOptionReplayEntry[]|null);
+
+        /** PollAdditionalMetadata pollOptionReplayBase */
+        pollOptionReplayBase?: (proto.PollAdditionalMetadata.IPollOptionReplayBase|null);
     }
 
     /** Represents a PollAdditionalMetadata. */
@@ -57256,6 +57512,12 @@ export namespace proto {
 
         /** PollAdditionalMetadata originalOptions. */
         public originalOptions: proto.Message.PollCreationMessage.IOption[];
+
+        /** PollAdditionalMetadata pollOptionReplayEntries. */
+        public pollOptionReplayEntries: proto.PollAdditionalMetadata.IPollOptionReplayEntry[];
+
+        /** PollAdditionalMetadata pollOptionReplayBase. */
+        public pollOptionReplayBase?: (proto.PollAdditionalMetadata.IPollOptionReplayBase|null);
 
         /**
          * Creates a new PollAdditionalMetadata instance using the specified properties.
@@ -57438,6 +57700,365 @@ export namespace proto {
              * @returns The default type url
              */
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a PollOptionReplayBase. */
+        interface IPollOptionReplayBase {
+
+            /** PollOptionReplayBase boundaryTimestampMs */
+            boundaryTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayBase editTimestampMs */
+            editTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayBase options */
+            options?: (proto.PollAdditionalMetadata.PollOptionReplayBase.IOption[]|null);
+        }
+
+        /** Represents a PollOptionReplayBase. */
+        class PollOptionReplayBase implements IPollOptionReplayBase {
+
+            /**
+             * Constructs a new PollOptionReplayBase.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.PollAdditionalMetadata.IPollOptionReplayBase);
+
+            /** PollOptionReplayBase boundaryTimestampMs. */
+            public boundaryTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayBase editTimestampMs. */
+            public editTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayBase options. */
+            public options: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption[];
+
+            /**
+             * Creates a new PollOptionReplayBase instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns PollOptionReplayBase instance
+             */
+            public static create(properties?: proto.PollAdditionalMetadata.IPollOptionReplayBase): proto.PollAdditionalMetadata.PollOptionReplayBase;
+
+            /**
+             * Encodes the specified PollOptionReplayBase message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.verify|verify} messages.
+             * @param message PollOptionReplayBase message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.PollAdditionalMetadata.IPollOptionReplayBase, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified PollOptionReplayBase message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.verify|verify} messages.
+             * @param message PollOptionReplayBase message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.PollAdditionalMetadata.IPollOptionReplayBase, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a PollOptionReplayBase message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns PollOptionReplayBase
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PollAdditionalMetadata.PollOptionReplayBase;
+
+            /**
+             * Decodes a PollOptionReplayBase message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns PollOptionReplayBase
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PollAdditionalMetadata.PollOptionReplayBase;
+
+            /**
+             * Verifies a PollOptionReplayBase message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a PollOptionReplayBase message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns PollOptionReplayBase
+             */
+            public static fromObject(object: { [k: string]: any }): proto.PollAdditionalMetadata.PollOptionReplayBase;
+
+            /**
+             * Creates a plain object from a PollOptionReplayBase message. Also converts values to other types if specified.
+             * @param message PollOptionReplayBase
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.PollAdditionalMetadata.PollOptionReplayBase, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this PollOptionReplayBase to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for PollOptionReplayBase
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace PollOptionReplayBase {
+
+            /** Properties of an Option. */
+            interface IOption {
+
+                /** Option optionHash */
+                optionHash?: (Uint8Array|null);
+
+                /** Option enteredTimestampMs */
+                enteredTimestampMs?: (number|Long|null);
+
+                /** Option addMessageKey */
+                addMessageKey?: (proto.IMessageKey|null);
+            }
+
+            /** Represents an Option. */
+            class Option implements IOption {
+
+                /**
+                 * Constructs a new Option.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption);
+
+                /** Option optionHash. */
+                public optionHash?: (Uint8Array|null);
+
+                /** Option enteredTimestampMs. */
+                public enteredTimestampMs?: (number|Long|null);
+
+                /** Option addMessageKey. */
+                public addMessageKey?: (proto.IMessageKey|null);
+
+                /**
+                 * Creates a new Option instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns Option instance
+                 */
+                public static create(properties?: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption): proto.PollAdditionalMetadata.PollOptionReplayBase.Option;
+
+                /**
+                 * Encodes the specified Option message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.Option.verify|verify} messages.
+                 * @param message Option message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified Option message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.Option.verify|verify} messages.
+                 * @param message Option message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes an Option message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns Option
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PollAdditionalMetadata.PollOptionReplayBase.Option;
+
+                /**
+                 * Decodes an Option message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns Option
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PollAdditionalMetadata.PollOptionReplayBase.Option;
+
+                /**
+                 * Verifies an Option message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates an Option message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns Option
+                 */
+                public static fromObject(object: { [k: string]: any }): proto.PollAdditionalMetadata.PollOptionReplayBase.Option;
+
+                /**
+                 * Creates a plain object from an Option message. Also converts values to other types if specified.
+                 * @param message Option
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: proto.PollAdditionalMetadata.PollOptionReplayBase.Option, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this Option to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for Option
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+        }
+
+        /** Properties of a PollOptionReplayEntry. */
+        interface IPollOptionReplayEntry {
+
+            /** PollOptionReplayEntry type */
+            type?: (proto.PollAdditionalMetadata.PollOptionReplayEntry.Type|null);
+
+            /** PollOptionReplayEntry messageKey */
+            messageKey?: (proto.IMessageKey|null);
+
+            /** PollOptionReplayEntry serverTimestampMs */
+            serverTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayEntry editTimestampMs */
+            editTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayEntry optionHashes */
+            optionHashes?: (Uint8Array[]|null);
+
+            /** PollOptionReplayEntry revokedMessageKey */
+            revokedMessageKey?: (proto.IMessageKey|null);
+        }
+
+        /** Represents a PollOptionReplayEntry. */
+        class PollOptionReplayEntry implements IPollOptionReplayEntry {
+
+            /**
+             * Constructs a new PollOptionReplayEntry.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.PollAdditionalMetadata.IPollOptionReplayEntry);
+
+            /** PollOptionReplayEntry type. */
+            public type?: (proto.PollAdditionalMetadata.PollOptionReplayEntry.Type|null);
+
+            /** PollOptionReplayEntry messageKey. */
+            public messageKey?: (proto.IMessageKey|null);
+
+            /** PollOptionReplayEntry serverTimestampMs. */
+            public serverTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayEntry editTimestampMs. */
+            public editTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayEntry optionHashes. */
+            public optionHashes: Uint8Array[];
+
+            /** PollOptionReplayEntry revokedMessageKey. */
+            public revokedMessageKey?: (proto.IMessageKey|null);
+
+            /**
+             * Creates a new PollOptionReplayEntry instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns PollOptionReplayEntry instance
+             */
+            public static create(properties?: proto.PollAdditionalMetadata.IPollOptionReplayEntry): proto.PollAdditionalMetadata.PollOptionReplayEntry;
+
+            /**
+             * Encodes the specified PollOptionReplayEntry message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayEntry.verify|verify} messages.
+             * @param message PollOptionReplayEntry message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.PollAdditionalMetadata.IPollOptionReplayEntry, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified PollOptionReplayEntry message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayEntry.verify|verify} messages.
+             * @param message PollOptionReplayEntry message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.PollAdditionalMetadata.IPollOptionReplayEntry, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a PollOptionReplayEntry message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns PollOptionReplayEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PollAdditionalMetadata.PollOptionReplayEntry;
+
+            /**
+             * Decodes a PollOptionReplayEntry message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns PollOptionReplayEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PollAdditionalMetadata.PollOptionReplayEntry;
+
+            /**
+             * Verifies a PollOptionReplayEntry message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a PollOptionReplayEntry message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns PollOptionReplayEntry
+             */
+            public static fromObject(object: { [k: string]: any }): proto.PollAdditionalMetadata.PollOptionReplayEntry;
+
+            /**
+             * Creates a plain object from a PollOptionReplayEntry message. Also converts values to other types if specified.
+             * @param message PollOptionReplayEntry
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.PollAdditionalMetadata.PollOptionReplayEntry, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this PollOptionReplayEntry to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for PollOptionReplayEntry
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace PollOptionReplayEntry {
+
+            /** Type enum. */
+            enum Type {
+                UNKNOWN = 0,
+                EDIT = 1,
+                ADD = 2,
+                REVOKE = 3
+            }
         }
     }
 
@@ -77923,7 +78544,8 @@ export namespace proto {
             META_AI_CONNECTOR_LINKED = 285,
             SPLIT_PAYMENT_MARKED_AS_PAID = 289,
             POLL_OPTIONS_REMOVED = 290,
-            POLL_ADDED_OPTION_REMOVED = 291
+            POLL_ADDED_OPTION_REMOVED = 291,
+            GROUP_CUSTOM_REACTIONS = 293
         }
     }
 
