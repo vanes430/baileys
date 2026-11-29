@@ -18142,7 +18142,11 @@ $root.proto = (function() {
                     case 89:
                     case 90:
                     case 91:
+                    case 92:
                     case 93:
+                    case 94:
+                    case 95:
+                    case 96:
                         break;
                     }
             }
@@ -18546,9 +18550,25 @@ $root.proto = (function() {
                     case 91:
                         message.capabilities[i] = 91;
                         break;
+                    case "HATCH_DEVICE_NODE_HOST":
+                    case 92:
+                        message.capabilities[i] = 92;
+                        break;
                     case "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED":
                     case 93:
                         message.capabilities[i] = 93;
+                        break;
+                    case "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED":
+                    case 94:
+                        message.capabilities[i] = 94;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED":
+                    case 95:
+                        message.capabilities[i] = 95;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED":
+                    case 96:
+                        message.capabilities[i] = 96;
                         break;
                     }
             }
@@ -18704,7 +18724,11 @@ $root.proto = (function() {
          * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH=89 RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH value
          * @property {number} AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED=90 AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED value
          * @property {number} AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED=91 AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED value
+         * @property {number} HATCH_DEVICE_NODE_HOST=92 HATCH_DEVICE_NODE_HOST value
          * @property {number} AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED=93 AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -18800,7 +18824,11 @@ $root.proto = (function() {
             values[valuesById[89] = "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH"] = 89;
             values[valuesById[90] = "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED"] = 90;
             values[valuesById[91] = "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED"] = 91;
+            values[valuesById[92] = "HATCH_DEVICE_NODE_HOST"] = 92;
             values[valuesById[93] = "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED"] = 93;
+            values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
+            values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
+            values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
             return values;
         })();
 
@@ -65005,6 +65033,8 @@ $root.proto = (function() {
          * @property {boolean|null} [isWorkGroup] Conversation isWorkGroup
          * @property {number|null} [nonE2EeType] Conversation nonE2EeType
          * @property {proto.NonE2EEAttestation.AccountType|null} [contactAccountEncryptionAttestationType] Conversation contactAccountEncryptionAttestationType
+         * @property {number|null} [unreadReplyToMyMessageCount] Conversation unreadReplyToMyMessageCount
+         * @property {proto.IConversationDraft|null} [draft] Conversation draft
          */
 
         /**
@@ -65577,6 +65607,22 @@ $root.proto = (function() {
          */
         Conversation.prototype.contactAccountEncryptionAttestationType = null;
 
+        /**
+         * Conversation unreadReplyToMyMessageCount.
+         * @member {number|null|undefined} unreadReplyToMyMessageCount
+         * @memberof proto.Conversation
+         * @instance
+         */
+        Conversation.prototype.unreadReplyToMyMessageCount = null;
+
+        /**
+         * Conversation draft.
+         * @member {proto.IConversationDraft|null|undefined} draft
+         * @memberof proto.Conversation
+         * @instance
+         */
+        Conversation.prototype.draft = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -65976,6 +66022,18 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_unreadReplyToMyMessageCount", {
+            get: $util.oneOfGetter($oneOfFields = ["unreadReplyToMyMessageCount"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_draft", {
+            get: $util.oneOfGetter($oneOfFields = ["draft"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Conversation instance using the specified properties.
          * @function create
@@ -66145,6 +66203,10 @@ $root.proto = (function() {
                 writer.uint32(/* id 68, wireType 0 =*/544).int32(message.nonE2EeType);
             if (message.contactAccountEncryptionAttestationType != null && Object.hasOwnProperty.call(message, "contactAccountEncryptionAttestationType"))
                 writer.uint32(/* id 69, wireType 0 =*/552).int32(message.contactAccountEncryptionAttestationType);
+            if (message.unreadReplyToMyMessageCount != null && Object.hasOwnProperty.call(message, "unreadReplyToMyMessageCount"))
+                writer.uint32(/* id 70, wireType 0 =*/560).uint32(message.unreadReplyToMyMessageCount);
+            if (message.draft != null && Object.hasOwnProperty.call(message, "draft"))
+                $root.proto.ConversationDraft.encode(message.draft, writer.uint32(/* id 71, wireType 2 =*/570).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -66475,6 +66537,14 @@ $root.proto = (function() {
                     }
                 case 69: {
                         message.contactAccountEncryptionAttestationType = reader.int32();
+                        break;
+                    }
+                case 70: {
+                        message.unreadReplyToMyMessageCount = reader.uint32();
+                        break;
+                    }
+                case 71: {
+                        message.draft = $root.proto.ConversationDraft.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -66930,6 +67000,19 @@ $root.proto = (function() {
                     break;
                 }
             }
+            if (message.unreadReplyToMyMessageCount != null && Object.hasOwnProperty.call(message, "unreadReplyToMyMessageCount")) {
+                properties._unreadReplyToMyMessageCount = 1;
+                if (!$util.isInteger(message.unreadReplyToMyMessageCount))
+                    return "unreadReplyToMyMessageCount: integer expected";
+            }
+            if (message.draft != null && Object.hasOwnProperty.call(message, "draft")) {
+                properties._draft = 1;
+                {
+                    var error = $root.proto.ConversationDraft.verify(message.draft, long + 1);
+                    if (error)
+                        return "draft." + error;
+                }
+            }
             return null;
         };
 
@@ -67313,6 +67396,13 @@ $root.proto = (function() {
             case 2:
                 message.contactAccountEncryptionAttestationType = 2;
                 break;
+            }
+            if (object.unreadReplyToMyMessageCount != null)
+                message.unreadReplyToMyMessageCount = object.unreadReplyToMyMessageCount >>> 0;
+            if (object.draft != null) {
+                if (!$util.isObject(object.draft))
+                    throw TypeError(".proto.Conversation.draft: object expected");
+                message.draft = $root.proto.ConversationDraft.fromObject(object.draft, long + 1);
             }
             return message;
         };
@@ -67729,6 +67819,16 @@ $root.proto = (function() {
                 if (options.oneofs)
                     object._contactAccountEncryptionAttestationType = "contactAccountEncryptionAttestationType";
             }
+            if (message.unreadReplyToMyMessageCount != null && Object.hasOwnProperty.call(message, "unreadReplyToMyMessageCount")) {
+                object.unreadReplyToMyMessageCount = message.unreadReplyToMyMessageCount;
+                if (options.oneofs)
+                    object._unreadReplyToMyMessageCount = "unreadReplyToMyMessageCount";
+            }
+            if (message.draft != null && Object.hasOwnProperty.call(message, "draft")) {
+                object.draft = $root.proto.ConversationDraft.toObject(message.draft, options, q + 1);
+                if (options.oneofs)
+                    object._draft = "draft";
+            }
             return object;
         };
 
@@ -67797,6 +67897,345 @@ $root.proto = (function() {
         return Conversation;
     })();
 
+    proto.ConversationDraft = (function() {
+
+        /**
+         * Properties of a ConversationDraft.
+         * @memberof proto
+         * @interface IConversationDraft
+         * @property {proto.IMessage|null} [content] ConversationDraft content
+         * @property {number|Long|null} [editTimestampMs] ConversationDraft editTimestampMs
+         * @property {number|null} [editorDeviceId] ConversationDraft editorDeviceId
+         */
+
+        /**
+         * Constructs a new ConversationDraft.
+         * @memberof proto
+         * @classdesc Represents a ConversationDraft.
+         * @implements IConversationDraft
+         * @constructor
+         * @param {proto.IConversationDraft=} [properties] Properties to set
+         */
+        function ConversationDraft(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ConversationDraft content.
+         * @member {proto.IMessage|null|undefined} content
+         * @memberof proto.ConversationDraft
+         * @instance
+         */
+        ConversationDraft.prototype.content = null;
+
+        /**
+         * ConversationDraft editTimestampMs.
+         * @member {number|Long|null|undefined} editTimestampMs
+         * @memberof proto.ConversationDraft
+         * @instance
+         */
+        ConversationDraft.prototype.editTimestampMs = null;
+
+        /**
+         * ConversationDraft editorDeviceId.
+         * @member {number|null|undefined} editorDeviceId
+         * @memberof proto.ConversationDraft
+         * @instance
+         */
+        ConversationDraft.prototype.editorDeviceId = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ConversationDraft.prototype, "_content", {
+            get: $util.oneOfGetter($oneOfFields = ["content"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ConversationDraft.prototype, "_editTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ConversationDraft.prototype, "_editorDeviceId", {
+            get: $util.oneOfGetter($oneOfFields = ["editorDeviceId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new ConversationDraft instance using the specified properties.
+         * @function create
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {proto.IConversationDraft=} [properties] Properties to set
+         * @returns {proto.ConversationDraft} ConversationDraft instance
+         */
+        ConversationDraft.create = function create(properties) {
+            return new ConversationDraft(properties);
+        };
+
+        /**
+         * Encodes the specified ConversationDraft message. Does not implicitly {@link proto.ConversationDraft.verify|verify} messages.
+         * @function encode
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {proto.IConversationDraft} message ConversationDraft message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ConversationDraft.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.content != null && Object.hasOwnProperty.call(message, "content"))
+                $root.proto.Message.encode(message.content, writer.uint32(/* id 1, wireType 2 =*/10).fork(), q + 1).ldelim();
+            if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.editTimestampMs);
+            if (message.editorDeviceId != null && Object.hasOwnProperty.call(message, "editorDeviceId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.editorDeviceId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ConversationDraft message, length delimited. Does not implicitly {@link proto.ConversationDraft.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {proto.IConversationDraft} message ConversationDraft message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ConversationDraft.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a ConversationDraft message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.ConversationDraft} ConversationDraft
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ConversationDraft.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.ConversationDraft();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.content = $root.proto.Message.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 2: {
+                        message.editTimestampMs = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.editorDeviceId = reader.uint32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ConversationDraft message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.ConversationDraft} ConversationDraft
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ConversationDraft.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ConversationDraft message.
+         * @function verify
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ConversationDraft.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            var properties = {};
+            if (message.content != null && Object.hasOwnProperty.call(message, "content")) {
+                properties._content = 1;
+                {
+                    var error = $root.proto.Message.verify(message.content, long + 1);
+                    if (error)
+                        return "content." + error;
+                }
+            }
+            if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs")) {
+                properties._editTimestampMs = 1;
+                if (!$util.isInteger(message.editTimestampMs) && !(message.editTimestampMs && $util.isInteger(message.editTimestampMs.low) && $util.isInteger(message.editTimestampMs.high)))
+                    return "editTimestampMs: integer|Long expected";
+            }
+            if (message.editorDeviceId != null && Object.hasOwnProperty.call(message, "editorDeviceId")) {
+                properties._editorDeviceId = 1;
+                if (!$util.isInteger(message.editorDeviceId))
+                    return "editorDeviceId: integer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a ConversationDraft message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.ConversationDraft} ConversationDraft
+         */
+        ConversationDraft.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.ConversationDraft)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.ConversationDraft: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var message = new $root.proto.ConversationDraft();
+            if (object.content != null) {
+                if (!$util.isObject(object.content))
+                    throw TypeError(".proto.ConversationDraft.content: object expected");
+                message.content = $root.proto.Message.fromObject(object.content, long + 1);
+            }
+            if (object.editTimestampMs != null)
+                if ($util.Long)
+                    message.editTimestampMs = $util.Long.fromValue(object.editTimestampMs, false);
+                else if (typeof object.editTimestampMs === "string")
+                    message.editTimestampMs = parseInt(object.editTimestampMs, 10);
+                else if (typeof object.editTimestampMs === "number")
+                    message.editTimestampMs = object.editTimestampMs;
+                else if (typeof object.editTimestampMs === "object")
+                    message.editTimestampMs = new $util.LongBits(object.editTimestampMs.low >>> 0, object.editTimestampMs.high >>> 0).toNumber();
+            if (object.editorDeviceId != null)
+                message.editorDeviceId = object.editorDeviceId >>> 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ConversationDraft message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {proto.ConversationDraft} message ConversationDraft
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ConversationDraft.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var object = {};
+            if (message.content != null && Object.hasOwnProperty.call(message, "content")) {
+                object.content = $root.proto.Message.toObject(message.content, options, q + 1);
+                if (options.oneofs)
+                    object._content = "content";
+            }
+            if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.editTimestampMs = typeof message.editTimestampMs === "number" ? BigInt(message.editTimestampMs) : $util.Long.fromBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof message.editTimestampMs === "number")
+                    object.editTimestampMs = options.longs === String ? String(message.editTimestampMs) : message.editTimestampMs;
+                else
+                    object.editTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.editTimestampMs) : options.longs === Number ? new $util.LongBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0).toNumber() : message.editTimestampMs;
+                if (options.oneofs)
+                    object._editTimestampMs = "editTimestampMs";
+            }
+            if (message.editorDeviceId != null && Object.hasOwnProperty.call(message, "editorDeviceId")) {
+                object.editorDeviceId = message.editorDeviceId;
+                if (options.oneofs)
+                    object._editorDeviceId = "editorDeviceId";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this ConversationDraft to JSON.
+         * @function toJSON
+         * @memberof proto.ConversationDraft
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ConversationDraft.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ConversationDraft
+         * @function getTypeUrl
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ConversationDraft.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.ConversationDraft";
+        };
+
+        return ConversationDraft;
+    })();
+
     proto.DeviceCapabilities = (function() {
 
         /**
@@ -67819,6 +68258,7 @@ $root.proto = (function() {
          * @property {proto.DeviceCapabilities.IPhoneNumberSharing|null} [phoneNumberSharing] DeviceCapabilities phoneNumberSharing
          * @property {proto.DeviceCapabilities.IRecentConversationsOnDemand|null} [recentConversationsOnDemand] DeviceCapabilities recentConversationsOnDemand
          * @property {proto.DeviceCapabilities.IAiMuseJarvisGzip|null} [aiMuseJarvisGzip] DeviceCapabilities aiMuseJarvisGzip
+         * @property {proto.DeviceCapabilities.IDraftSync|null} [draftSync] DeviceCapabilities draftSync
          */
 
         /**
@@ -67964,6 +68404,14 @@ $root.proto = (function() {
          */
         DeviceCapabilities.prototype.aiMuseJarvisGzip = null;
 
+        /**
+         * DeviceCapabilities draftSync.
+         * @member {proto.DeviceCapabilities.IDraftSync|null|undefined} draftSync
+         * @memberof proto.DeviceCapabilities
+         * @instance
+         */
+        DeviceCapabilities.prototype.draftSync = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -68063,6 +68511,12 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_draftSync", {
+            get: $util.oneOfGetter($oneOfFields = ["draftSync"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new DeviceCapabilities instance using the specified properties.
          * @function create
@@ -68123,6 +68577,8 @@ $root.proto = (function() {
                 $root.proto.DeviceCapabilities.RecentConversationsOnDemand.encode(message.recentConversationsOnDemand, writer.uint32(/* id 15, wireType 2 =*/122).fork(), q + 1).ldelim();
             if (message.aiMuseJarvisGzip != null && Object.hasOwnProperty.call(message, "aiMuseJarvisGzip"))
                 $root.proto.DeviceCapabilities.AiMuseJarvisGzip.encode(message.aiMuseJarvisGzip, writer.uint32(/* id 16, wireType 2 =*/130).fork(), q + 1).ldelim();
+            if (message.draftSync != null && Object.hasOwnProperty.call(message, "draftSync"))
+                $root.proto.DeviceCapabilities.DraftSync.encode(message.draftSync, writer.uint32(/* id 17, wireType 2 =*/138).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -68235,6 +68691,10 @@ $root.proto = (function() {
                     }
                 case 16: {
                         message.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 17: {
+                        message.draftSync = $root.proto.DeviceCapabilities.DraftSync.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -68416,6 +68876,14 @@ $root.proto = (function() {
                         return "aiMuseJarvisGzip." + error;
                 }
             }
+            if (message.draftSync != null && Object.hasOwnProperty.call(message, "draftSync")) {
+                properties._draftSync = 1;
+                {
+                    var error = $root.proto.DeviceCapabilities.DraftSync.verify(message.draftSync, long + 1);
+                    if (error)
+                        return "draftSync." + error;
+                }
+            }
             return null;
         };
 
@@ -68547,6 +69015,11 @@ $root.proto = (function() {
                     throw TypeError(".proto.DeviceCapabilities.aiMuseJarvisGzip: object expected");
                 message.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.fromObject(object.aiMuseJarvisGzip, long + 1);
             }
+            if (object.draftSync != null) {
+                if (!$util.isObject(object.draftSync))
+                    throw TypeError(".proto.DeviceCapabilities.draftSync: object expected");
+                message.draftSync = $root.proto.DeviceCapabilities.DraftSync.fromObject(object.draftSync, long + 1);
+            }
             return message;
         };
 
@@ -68646,6 +69119,11 @@ $root.proto = (function() {
                 object.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.toObject(message.aiMuseJarvisGzip, options, q + 1);
                 if (options.oneofs)
                     object._aiMuseJarvisGzip = "aiMuseJarvisGzip";
+            }
+            if (message.draftSync != null && Object.hasOwnProperty.call(message, "draftSync")) {
+                object.draftSync = $root.proto.DeviceCapabilities.DraftSync.toObject(message.draftSync, options, q + 1);
+                if (options.oneofs)
+                    object._draftSync = "draftSync";
             }
             return object;
         };
@@ -70725,6 +71203,261 @@ $root.proto = (function() {
             };
 
             return ContactRefresh;
+        })();
+
+        DeviceCapabilities.DraftSync = (function() {
+
+            /**
+             * Properties of a DraftSync.
+             * @memberof proto.DeviceCapabilities
+             * @interface IDraftSync
+             * @property {number|null} [version] DraftSync version
+             */
+
+            /**
+             * Constructs a new DraftSync.
+             * @memberof proto.DeviceCapabilities
+             * @classdesc Represents a DraftSync.
+             * @implements IDraftSync
+             * @constructor
+             * @param {proto.DeviceCapabilities.IDraftSync=} [properties] Properties to set
+             */
+            function DraftSync(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * DraftSync version.
+             * @member {number|null|undefined} version
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @instance
+             */
+            DraftSync.prototype.version = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(DraftSync.prototype, "_version", {
+                get: $util.oneOfGetter($oneOfFields = ["version"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new DraftSync instance using the specified properties.
+             * @function create
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {proto.DeviceCapabilities.IDraftSync=} [properties] Properties to set
+             * @returns {proto.DeviceCapabilities.DraftSync} DraftSync instance
+             */
+            DraftSync.create = function create(properties) {
+                return new DraftSync(properties);
+            };
+
+            /**
+             * Encodes the specified DraftSync message. Does not implicitly {@link proto.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @function encode
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {proto.DeviceCapabilities.IDraftSync} message DraftSync message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            DraftSync.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.version);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified DraftSync message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {proto.DeviceCapabilities.IDraftSync} message DraftSync message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            DraftSync.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+            };
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.DeviceCapabilities.DraftSync} DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            DraftSync.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.proto.DeviceCapabilities.DraftSync();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.version = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.DeviceCapabilities.DraftSync} DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            DraftSync.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a DraftSync message.
+             * @function verify
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            DraftSync.verify = function verify(message, long) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    return "maximum nesting depth exceeded";
+                var properties = {};
+                if (message.version != null && Object.hasOwnProperty.call(message, "version")) {
+                    properties._version = 1;
+                    if (!$util.isInteger(message.version))
+                        return "version: integer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a DraftSync message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.DeviceCapabilities.DraftSync} DraftSync
+             */
+            DraftSync.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.proto.DeviceCapabilities.DraftSync)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".proto.DeviceCapabilities.DraftSync: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var message = new $root.proto.DeviceCapabilities.DraftSync();
+                if (object.version != null)
+                    message.version = object.version >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a DraftSync message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {proto.DeviceCapabilities.DraftSync} message DraftSync
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            DraftSync.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var object = {};
+                if (message.version != null && Object.hasOwnProperty.call(message, "version")) {
+                    object.version = message.version;
+                    if (options.oneofs)
+                        object._version = "version";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this DraftSync to JSON.
+             * @function toJSON
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            DraftSync.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for DraftSync
+             * @function getTypeUrl
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            DraftSync.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.DraftSync";
+            };
+
+            return DraftSync;
         })();
 
         DeviceCapabilities.HostWriteMutationSupport = (function() {
@@ -74584,6 +75317,7 @@ $root.proto = (function() {
              * @property {boolean|null} [supportNewsletter] HistorySyncConfig supportNewsletter
              * @property {boolean|null} [supportUniversalReachChat] HistorySyncConfig supportUniversalReachChat
              * @property {boolean|null} [supportOmittedConversationMetadata] HistorySyncConfig supportOmittedConversationMetadata
+             * @property {boolean|null} [supportDraftSync] HistorySyncConfig supportDraftSync
              */
 
             /**
@@ -74818,6 +75552,14 @@ $root.proto = (function() {
              */
             HistorySyncConfig.prototype.supportOmittedConversationMetadata = null;
 
+            /**
+             * HistorySyncConfig supportDraftSync.
+             * @member {boolean|null|undefined} supportDraftSync
+             * @memberof proto.DeviceProps.HistorySyncConfig
+             * @instance
+             */
+            HistorySyncConfig.prototype.supportDraftSync = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -74977,6 +75719,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(HistorySyncConfig.prototype, "_supportDraftSync", {
+                get: $util.oneOfGetter($oneOfFields = ["supportDraftSync"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new HistorySyncConfig instance using the specified properties.
              * @function create
@@ -75060,6 +75808,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 26, wireType 0 =*/208).bool(message.supportUniversalReachChat);
                 if (message.supportOmittedConversationMetadata != null && Object.hasOwnProperty.call(message, "supportOmittedConversationMetadata"))
                     writer.uint32(/* id 28, wireType 0 =*/224).bool(message.supportOmittedConversationMetadata);
+                if (message.supportDraftSync != null && Object.hasOwnProperty.call(message, "supportDraftSync"))
+                    writer.uint32(/* id 29, wireType 0 =*/232).bool(message.supportDraftSync);
                 return writer;
             };
 
@@ -75218,6 +75968,10 @@ $root.proto = (function() {
                         }
                     case 28: {
                             message.supportOmittedConversationMetadata = reader.bool();
+                            break;
+                        }
+                    case 29: {
+                            message.supportDraftSync = reader.bool();
                             break;
                         }
                     default:
@@ -75402,6 +76156,11 @@ $root.proto = (function() {
                     if (typeof message.supportOmittedConversationMetadata !== "boolean")
                         return "supportOmittedConversationMetadata: boolean expected";
                 }
+                if (message.supportDraftSync != null && Object.hasOwnProperty.call(message, "supportDraftSync")) {
+                    properties._supportDraftSync = 1;
+                    if (typeof message.supportDraftSync !== "boolean")
+                        return "supportDraftSync: boolean expected";
+                }
                 return null;
             };
 
@@ -75482,6 +76241,8 @@ $root.proto = (function() {
                     message.supportUniversalReachChat = Boolean(object.supportUniversalReachChat);
                 if (object.supportOmittedConversationMetadata != null)
                     message.supportOmittedConversationMetadata = Boolean(object.supportOmittedConversationMetadata);
+                if (object.supportDraftSync != null)
+                    message.supportDraftSync = Boolean(object.supportDraftSync);
                 return message;
             };
 
@@ -75638,6 +76399,11 @@ $root.proto = (function() {
                     object.supportOmittedConversationMetadata = message.supportOmittedConversationMetadata;
                     if (options.oneofs)
                         object._supportOmittedConversationMetadata = "supportOmittedConversationMetadata";
+                }
+                if (message.supportDraftSync != null && Object.hasOwnProperty.call(message, "supportDraftSync")) {
+                    object.supportDraftSync = message.supportDraftSync;
+                    if (options.oneofs)
+                        object._supportDraftSync = "supportDraftSync";
                 }
                 return object;
             };
@@ -76206,6 +76972,538 @@ $root.proto = (function() {
         })();
 
         return DisappearingMode;
+    })();
+
+    proto.DraftMessageSync = (function() {
+
+        /**
+         * Properties of a DraftMessageSync.
+         * @memberof proto
+         * @interface IDraftMessageSync
+         * @property {string|null} [chatJid] DraftMessageSync chatJid
+         * @property {string|null} [altChatJid] DraftMessageSync altChatJid
+         * @property {proto.DraftMessageSync.Action|null} [action] DraftMessageSync action
+         * @property {number|Long|null} [editTimestampMs] DraftMessageSync editTimestampMs
+         * @property {proto.IMessage|null} [draft] DraftMessageSync draft
+         * @property {proto.DraftMessageSync.ClearReason|null} [clearReason] DraftMessageSync clearReason
+         */
+
+        /**
+         * Constructs a new DraftMessageSync.
+         * @memberof proto
+         * @classdesc Represents a DraftMessageSync.
+         * @implements IDraftMessageSync
+         * @constructor
+         * @param {proto.IDraftMessageSync=} [properties] Properties to set
+         */
+        function DraftMessageSync(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * DraftMessageSync chatJid.
+         * @member {string|null|undefined} chatJid
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.chatJid = null;
+
+        /**
+         * DraftMessageSync altChatJid.
+         * @member {string|null|undefined} altChatJid
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.altChatJid = null;
+
+        /**
+         * DraftMessageSync action.
+         * @member {proto.DraftMessageSync.Action|null|undefined} action
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.action = null;
+
+        /**
+         * DraftMessageSync editTimestampMs.
+         * @member {number|Long|null|undefined} editTimestampMs
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.editTimestampMs = null;
+
+        /**
+         * DraftMessageSync draft.
+         * @member {proto.IMessage|null|undefined} draft
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.draft = null;
+
+        /**
+         * DraftMessageSync clearReason.
+         * @member {proto.DraftMessageSync.ClearReason|null|undefined} clearReason
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.clearReason = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_chatJid", {
+            get: $util.oneOfGetter($oneOfFields = ["chatJid"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_altChatJid", {
+            get: $util.oneOfGetter($oneOfFields = ["altChatJid"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_action", {
+            get: $util.oneOfGetter($oneOfFields = ["action"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_editTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_draft", {
+            get: $util.oneOfGetter($oneOfFields = ["draft"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_clearReason", {
+            get: $util.oneOfGetter($oneOfFields = ["clearReason"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new DraftMessageSync instance using the specified properties.
+         * @function create
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {proto.IDraftMessageSync=} [properties] Properties to set
+         * @returns {proto.DraftMessageSync} DraftMessageSync instance
+         */
+        DraftMessageSync.create = function create(properties) {
+            return new DraftMessageSync(properties);
+        };
+
+        /**
+         * Encodes the specified DraftMessageSync message. Does not implicitly {@link proto.DraftMessageSync.verify|verify} messages.
+         * @function encode
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {proto.IDraftMessageSync} message DraftMessageSync message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DraftMessageSync.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.chatJid != null && Object.hasOwnProperty.call(message, "chatJid"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.chatJid);
+            if (message.altChatJid != null && Object.hasOwnProperty.call(message, "altChatJid"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.altChatJid);
+            if (message.action != null && Object.hasOwnProperty.call(message, "action"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.action);
+            if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.editTimestampMs);
+            if (message.draft != null && Object.hasOwnProperty.call(message, "draft"))
+                $root.proto.Message.encode(message.draft, writer.uint32(/* id 5, wireType 2 =*/42).fork(), q + 1).ldelim();
+            if (message.clearReason != null && Object.hasOwnProperty.call(message, "clearReason"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.clearReason);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified DraftMessageSync message, length delimited. Does not implicitly {@link proto.DraftMessageSync.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {proto.IDraftMessageSync} message DraftMessageSync message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DraftMessageSync.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.DraftMessageSync} DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DraftMessageSync.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.DraftMessageSync();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.chatJid = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.altChatJid = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.action = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.editTimestampMs = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.draft = $root.proto.Message.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 6: {
+                        message.clearReason = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.DraftMessageSync} DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DraftMessageSync.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a DraftMessageSync message.
+         * @function verify
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        DraftMessageSync.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            var properties = {};
+            if (message.chatJid != null && Object.hasOwnProperty.call(message, "chatJid")) {
+                properties._chatJid = 1;
+                if (!$util.isString(message.chatJid))
+                    return "chatJid: string expected";
+            }
+            if (message.altChatJid != null && Object.hasOwnProperty.call(message, "altChatJid")) {
+                properties._altChatJid = 1;
+                if (!$util.isString(message.altChatJid))
+                    return "altChatJid: string expected";
+            }
+            if (message.action != null && Object.hasOwnProperty.call(message, "action")) {
+                properties._action = 1;
+                switch (message.action) {
+                default:
+                    return "action: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            }
+            if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs")) {
+                properties._editTimestampMs = 1;
+                if (!$util.isInteger(message.editTimestampMs) && !(message.editTimestampMs && $util.isInteger(message.editTimestampMs.low) && $util.isInteger(message.editTimestampMs.high)))
+                    return "editTimestampMs: integer|Long expected";
+            }
+            if (message.draft != null && Object.hasOwnProperty.call(message, "draft")) {
+                properties._draft = 1;
+                {
+                    var error = $root.proto.Message.verify(message.draft, long + 1);
+                    if (error)
+                        return "draft." + error;
+                }
+            }
+            if (message.clearReason != null && Object.hasOwnProperty.call(message, "clearReason")) {
+                properties._clearReason = 1;
+                switch (message.clearReason) {
+                default:
+                    return "clearReason: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a DraftMessageSync message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.DraftMessageSync} DraftMessageSync
+         */
+        DraftMessageSync.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.DraftMessageSync)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.DraftMessageSync: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var message = new $root.proto.DraftMessageSync();
+            if (object.chatJid != null)
+                message.chatJid = String(object.chatJid);
+            if (object.altChatJid != null)
+                message.altChatJid = String(object.altChatJid);
+            switch (object.action) {
+            default:
+                if (typeof object.action === "number") {
+                    message.action = object.action;
+                    break;
+                }
+                break;
+            case "ACTION_UNKNOWN":
+            case 0:
+                message.action = 0;
+                break;
+            case "SET":
+            case 1:
+                message.action = 1;
+                break;
+            case "CLEAR":
+            case 2:
+                message.action = 2;
+                break;
+            }
+            if (object.editTimestampMs != null)
+                if ($util.Long)
+                    message.editTimestampMs = $util.Long.fromValue(object.editTimestampMs, false);
+                else if (typeof object.editTimestampMs === "string")
+                    message.editTimestampMs = parseInt(object.editTimestampMs, 10);
+                else if (typeof object.editTimestampMs === "number")
+                    message.editTimestampMs = object.editTimestampMs;
+                else if (typeof object.editTimestampMs === "object")
+                    message.editTimestampMs = new $util.LongBits(object.editTimestampMs.low >>> 0, object.editTimestampMs.high >>> 0).toNumber();
+            if (object.draft != null) {
+                if (!$util.isObject(object.draft))
+                    throw TypeError(".proto.DraftMessageSync.draft: object expected");
+                message.draft = $root.proto.Message.fromObject(object.draft, long + 1);
+            }
+            switch (object.clearReason) {
+            default:
+                if (typeof object.clearReason === "number") {
+                    message.clearReason = object.clearReason;
+                    break;
+                }
+                break;
+            case "CLEAR_REASON_UNKNOWN":
+            case 0:
+                message.clearReason = 0;
+                break;
+            case "USER_CLEARED":
+            case 1:
+                message.clearReason = 1;
+                break;
+            case "SENT":
+            case 2:
+                message.clearReason = 2;
+                break;
+            case "CHAT_LOCKED":
+            case 3:
+                message.clearReason = 3;
+                break;
+            case "REPLACED_BY_NON_TEXT":
+            case 4:
+                message.clearReason = 4;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a DraftMessageSync message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {proto.DraftMessageSync} message DraftMessageSync
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        DraftMessageSync.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var object = {};
+            if (message.chatJid != null && Object.hasOwnProperty.call(message, "chatJid")) {
+                object.chatJid = message.chatJid;
+                if (options.oneofs)
+                    object._chatJid = "chatJid";
+            }
+            if (message.altChatJid != null && Object.hasOwnProperty.call(message, "altChatJid")) {
+                object.altChatJid = message.altChatJid;
+                if (options.oneofs)
+                    object._altChatJid = "altChatJid";
+            }
+            if (message.action != null && Object.hasOwnProperty.call(message, "action")) {
+                object.action = options.enums === String ? $root.proto.DraftMessageSync.Action[message.action] === undefined ? message.action : $root.proto.DraftMessageSync.Action[message.action] : message.action;
+                if (options.oneofs)
+                    object._action = "action";
+            }
+            if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.editTimestampMs = typeof message.editTimestampMs === "number" ? BigInt(message.editTimestampMs) : $util.Long.fromBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof message.editTimestampMs === "number")
+                    object.editTimestampMs = options.longs === String ? String(message.editTimestampMs) : message.editTimestampMs;
+                else
+                    object.editTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.editTimestampMs) : options.longs === Number ? new $util.LongBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0).toNumber() : message.editTimestampMs;
+                if (options.oneofs)
+                    object._editTimestampMs = "editTimestampMs";
+            }
+            if (message.draft != null && Object.hasOwnProperty.call(message, "draft")) {
+                object.draft = $root.proto.Message.toObject(message.draft, options, q + 1);
+                if (options.oneofs)
+                    object._draft = "draft";
+            }
+            if (message.clearReason != null && Object.hasOwnProperty.call(message, "clearReason")) {
+                object.clearReason = options.enums === String ? $root.proto.DraftMessageSync.ClearReason[message.clearReason] === undefined ? message.clearReason : $root.proto.DraftMessageSync.ClearReason[message.clearReason] : message.clearReason;
+                if (options.oneofs)
+                    object._clearReason = "clearReason";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this DraftMessageSync to JSON.
+         * @function toJSON
+         * @memberof proto.DraftMessageSync
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        DraftMessageSync.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for DraftMessageSync
+         * @function getTypeUrl
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        DraftMessageSync.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.DraftMessageSync";
+        };
+
+        /**
+         * Action enum.
+         * @name proto.DraftMessageSync.Action
+         * @enum {number}
+         * @property {number} ACTION_UNKNOWN=0 ACTION_UNKNOWN value
+         * @property {number} SET=1 SET value
+         * @property {number} CLEAR=2 CLEAR value
+         */
+        DraftMessageSync.Action = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "ACTION_UNKNOWN"] = 0;
+            values[valuesById[1] = "SET"] = 1;
+            values[valuesById[2] = "CLEAR"] = 2;
+            return values;
+        })();
+
+        /**
+         * ClearReason enum.
+         * @name proto.DraftMessageSync.ClearReason
+         * @enum {number}
+         * @property {number} CLEAR_REASON_UNKNOWN=0 CLEAR_REASON_UNKNOWN value
+         * @property {number} USER_CLEARED=1 USER_CLEARED value
+         * @property {number} SENT=2 SENT value
+         * @property {number} CHAT_LOCKED=3 CHAT_LOCKED value
+         * @property {number} REPLACED_BY_NON_TEXT=4 REPLACED_BY_NON_TEXT value
+         */
+        DraftMessageSync.ClearReason = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "CLEAR_REASON_UNKNOWN"] = 0;
+            values[valuesById[1] = "USER_CLEARED"] = 1;
+            values[valuesById[2] = "SENT"] = 2;
+            values[valuesById[3] = "CHAT_LOCKED"] = 3;
+            values[valuesById[4] = "REPLACED_BY_NON_TEXT"] = 4;
+            return values;
+        })();
+
+        return DraftMessageSync;
     })();
 
     proto.EmbeddedContent = (function() {
@@ -163627,6 +164925,7 @@ $root.proto = (function() {
              * @property {proto.IMembershipFormKeyFingerprintVerification|null} [membershipFormKeyFingerprintVerification] ProtocolMessage membershipFormKeyFingerprintVerification
              * @property {proto.IGroupRootKeyShare|null} [groupRootKeyShare] ProtocolMessage groupRootKeyShare
              * @property {proto.Message.ProtocolMessage.MessageEditDisplayType|null} [messageEditDisplayType] ProtocolMessage messageEditDisplayType
+             * @property {proto.IDraftMessageSync|null} [draftMessageSync] ProtocolMessage draftMessageSync
              */
 
             /**
@@ -163949,6 +165248,14 @@ $root.proto = (function() {
              */
             ProtocolMessage.prototype.messageEditDisplayType = null;
 
+            /**
+             * ProtocolMessage draftMessageSync.
+             * @member {proto.IDraftMessageSync|null|undefined} draftMessageSync
+             * @memberof proto.Message.ProtocolMessage
+             * @instance
+             */
+            ProtocolMessage.prototype.draftMessageSync = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -164174,6 +165481,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_draftMessageSync", {
+                get: $util.oneOfGetter($oneOfFields = ["draftMessageSync"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new ProtocolMessage instance using the specified properties.
              * @function create
@@ -164279,6 +165592,8 @@ $root.proto = (function() {
                     $root.proto.GroupRootKeyShare.encode(message.groupRootKeyShare, writer.uint32(/* id 41, wireType 2 =*/330).fork(), q + 1).ldelim();
                 if (message.messageEditDisplayType != null && Object.hasOwnProperty.call(message, "messageEditDisplayType"))
                     writer.uint32(/* id 42, wireType 0 =*/336).int32(message.messageEditDisplayType);
+                if (message.draftMessageSync != null && Object.hasOwnProperty.call(message, "draftMessageSync"))
+                    $root.proto.DraftMessageSync.encode(message.draftMessageSync, writer.uint32(/* id 43, wireType 2 =*/346).fork(), q + 1).ldelim();
                 return writer;
             };
 
@@ -164483,6 +165798,10 @@ $root.proto = (function() {
                             message.messageEditDisplayType = reader.int32();
                             break;
                         }
+                    case 43: {
+                            message.draftMessageSync = $root.proto.DraftMessageSync.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7, long);
                         break;
@@ -164579,6 +165898,7 @@ $root.proto = (function() {
                     case 42:
                     case 43:
                     case 44:
+                    case 45:
                         break;
                     }
                 }
@@ -164853,6 +166173,14 @@ $root.proto = (function() {
                         break;
                     }
                 }
+                if (message.draftMessageSync != null && Object.hasOwnProperty.call(message, "draftMessageSync")) {
+                    properties._draftMessageSync = 1;
+                    {
+                        var error = $root.proto.DraftMessageSync.verify(message.draftMessageSync, long + 1);
+                        if (error)
+                            return "draftMessageSync." + error;
+                    }
+                }
                 return null;
             };
 
@@ -165037,6 +166365,10 @@ $root.proto = (function() {
                 case "GROUP_ROOT_KEY_SHARE":
                 case 44:
                     message.type = 44;
+                    break;
+                case "DRAFT_MESSAGE_SYNC":
+                case 45:
+                    message.type = 45;
                     break;
                 }
                 if (object.ephemeralExpiration != null)
@@ -165230,6 +166562,11 @@ $root.proto = (function() {
                 case 1:
                     message.messageEditDisplayType = 1;
                     break;
+                }
+                if (object.draftMessageSync != null) {
+                    if (!$util.isObject(object.draftMessageSync))
+                        throw TypeError(".proto.Message.ProtocolMessage.draftMessageSync: object expected");
+                    message.draftMessageSync = $root.proto.DraftMessageSync.fromObject(object.draftMessageSync, long + 1);
                 }
                 return message;
             };
@@ -165453,6 +166790,11 @@ $root.proto = (function() {
                     if (options.oneofs)
                         object._messageEditDisplayType = "messageEditDisplayType";
                 }
+                if (message.draftMessageSync != null && Object.hasOwnProperty.call(message, "draftMessageSync")) {
+                    object.draftMessageSync = $root.proto.DraftMessageSync.toObject(message.draftMessageSync, options, q + 1);
+                    if (options.oneofs)
+                        object._draftMessageSync = "draftMessageSync";
+                }
                 return object;
             };
 
@@ -165538,6 +166880,7 @@ $root.proto = (function() {
              * @property {number} GROUP_ROOT_KEY_REQUEST=42 GROUP_ROOT_KEY_REQUEST value
              * @property {number} MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION=43 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION value
              * @property {number} GROUP_ROOT_KEY_SHARE=44 GROUP_ROOT_KEY_SHARE value
+             * @property {number} DRAFT_MESSAGE_SYNC=45 DRAFT_MESSAGE_SYNC value
              */
             ProtocolMessage.Type = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
@@ -165579,6 +166922,7 @@ $root.proto = (function() {
                 values[valuesById[42] = "GROUP_ROOT_KEY_REQUEST"] = 42;
                 values[valuesById[43] = "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION"] = 43;
                 values[valuesById[44] = "GROUP_ROOT_KEY_SHARE"] = 44;
+                values[valuesById[45] = "DRAFT_MESSAGE_SYNC"] = 45;
                 return values;
             })();
 
@@ -180798,8 +182142,8 @@ $root.proto = (function() {
              * @memberof proto.Message
              * @interface IVpcRequestMessage
              * @property {number|null} [payloadSchemaVersion] VpcRequestMessage payloadSchemaVersion
-             * @property {string|null} [requestId] VpcRequestMessage requestId
              * @property {proto.Message.VpcRequestMessage.ScopeHint|null} [scopeHint] VpcRequestMessage scopeHint
+             * @property {Uint8Array|null} [token] VpcRequestMessage token
              */
 
             /**
@@ -180826,20 +182170,20 @@ $root.proto = (function() {
             VpcRequestMessage.prototype.payloadSchemaVersion = null;
 
             /**
-             * VpcRequestMessage requestId.
-             * @member {string|null|undefined} requestId
-             * @memberof proto.Message.VpcRequestMessage
-             * @instance
-             */
-            VpcRequestMessage.prototype.requestId = null;
-
-            /**
              * VpcRequestMessage scopeHint.
              * @member {proto.Message.VpcRequestMessage.ScopeHint|null|undefined} scopeHint
              * @memberof proto.Message.VpcRequestMessage
              * @instance
              */
             VpcRequestMessage.prototype.scopeHint = null;
+
+            /**
+             * VpcRequestMessage token.
+             * @member {Uint8Array|null|undefined} token
+             * @memberof proto.Message.VpcRequestMessage
+             * @instance
+             */
+            VpcRequestMessage.prototype.token = null;
 
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
@@ -180851,14 +182195,14 @@ $root.proto = (function() {
             });
 
             // Virtual OneOf for proto3 optional field
-            Object.defineProperty(VpcRequestMessage.prototype, "_requestId", {
-                get: $util.oneOfGetter($oneOfFields = ["requestId"]),
+            Object.defineProperty(VpcRequestMessage.prototype, "_scopeHint", {
+                get: $util.oneOfGetter($oneOfFields = ["scopeHint"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
             // Virtual OneOf for proto3 optional field
-            Object.defineProperty(VpcRequestMessage.prototype, "_scopeHint", {
-                get: $util.oneOfGetter($oneOfFields = ["scopeHint"]),
+            Object.defineProperty(VpcRequestMessage.prototype, "_token", {
+                get: $util.oneOfGetter($oneOfFields = ["token"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -180892,10 +182236,10 @@ $root.proto = (function() {
                     throw Error("max depth exceeded");
                 if (message.payloadSchemaVersion != null && Object.hasOwnProperty.call(message, "payloadSchemaVersion"))
                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.payloadSchemaVersion);
-                if (message.requestId != null && Object.hasOwnProperty.call(message, "requestId"))
-                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.requestId);
                 if (message.scopeHint != null && Object.hasOwnProperty.call(message, "scopeHint"))
                     writer.uint32(/* id 3, wireType 0 =*/24).int32(message.scopeHint);
+                if (message.token != null && Object.hasOwnProperty.call(message, "token"))
+                    writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.token);
                 return writer;
             };
 
@@ -180950,12 +182294,12 @@ $root.proto = (function() {
                             message.payloadSchemaVersion = reader.uint32();
                             break;
                         }
-                    case 2: {
-                            message.requestId = reader.string();
-                            break;
-                        }
                     case 3: {
                             message.scopeHint = reader.int32();
+                            break;
+                        }
+                    case 4: {
+                            message.token = reader.bytes();
                             break;
                         }
                     default:
@@ -181008,11 +182352,6 @@ $root.proto = (function() {
                     if (!$util.isInteger(message.payloadSchemaVersion))
                         return "payloadSchemaVersion: integer expected";
                 }
-                if (message.requestId != null && Object.hasOwnProperty.call(message, "requestId")) {
-                    properties._requestId = 1;
-                    if (!$util.isString(message.requestId))
-                        return "requestId: string expected";
-                }
                 if (message.scopeHint != null && Object.hasOwnProperty.call(message, "scopeHint")) {
                     properties._scopeHint = 1;
                     switch (message.scopeHint) {
@@ -181026,6 +182365,11 @@ $root.proto = (function() {
                     case 5:
                         break;
                     }
+                }
+                if (message.token != null && Object.hasOwnProperty.call(message, "token")) {
+                    properties._token = 1;
+                    if (!(message.token && typeof message.token.length === "number" || $util.isString(message.token)))
+                        return "token: buffer expected";
                 }
                 return null;
             };
@@ -181050,8 +182394,6 @@ $root.proto = (function() {
                 var message = new $root.proto.Message.VpcRequestMessage();
                 if (object.payloadSchemaVersion != null)
                     message.payloadSchemaVersion = object.payloadSchemaVersion >>> 0;
-                if (object.requestId != null)
-                    message.requestId = String(object.requestId);
                 switch (object.scopeHint) {
                 default:
                     if (typeof object.scopeHint === "number") {
@@ -181084,6 +182426,11 @@ $root.proto = (function() {
                     message.scopeHint = 5;
                     break;
                 }
+                if (object.token != null)
+                    if (typeof object.token === "string")
+                        $util.base64.decode(object.token, message.token = $util.newBuffer($util.base64.length(object.token)), 0);
+                    else if (object.token.length >= 0)
+                        message.token = object.token;
                 return message;
             };
 
@@ -181109,15 +182456,15 @@ $root.proto = (function() {
                     if (options.oneofs)
                         object._payloadSchemaVersion = "payloadSchemaVersion";
                 }
-                if (message.requestId != null && Object.hasOwnProperty.call(message, "requestId")) {
-                    object.requestId = message.requestId;
-                    if (options.oneofs)
-                        object._requestId = "requestId";
-                }
                 if (message.scopeHint != null && Object.hasOwnProperty.call(message, "scopeHint")) {
                     object.scopeHint = options.enums === String ? $root.proto.Message.VpcRequestMessage.ScopeHint[message.scopeHint] === undefined ? message.scopeHint : $root.proto.Message.VpcRequestMessage.ScopeHint[message.scopeHint] : message.scopeHint;
                     if (options.oneofs)
                         object._scopeHint = "scopeHint";
+                }
+                if (message.token != null && Object.hasOwnProperty.call(message, "token")) {
+                    object.token = options.bytes === String ? $util.base64.encode(message.token, 0, message.token.length) : options.bytes === Array ? Array.prototype.slice.call(message.token) : message.token;
+                    if (options.oneofs)
+                        object._token = "token";
                 }
                 return object;
             };

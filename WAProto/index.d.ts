@@ -5920,7 +5920,11 @@ export namespace proto {
             RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH = 89,
             AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED = 90,
             AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED = 91,
-            AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93
+            HATCH_DEVICE_NODE_HOST = 92,
+            AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93,
+            AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
+            AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
         }
     }
 
@@ -19457,6 +19461,12 @@ export namespace proto {
 
         /** Conversation contactAccountEncryptionAttestationType */
         contactAccountEncryptionAttestationType?: (proto.NonE2EEAttestation.AccountType|null);
+
+        /** Conversation unreadReplyToMyMessageCount */
+        unreadReplyToMyMessageCount?: (number|null);
+
+        /** Conversation draft */
+        draft?: (proto.IConversationDraft|null);
     }
 
     /** Represents a Conversation. */
@@ -19675,6 +19685,12 @@ export namespace proto {
         /** Conversation contactAccountEncryptionAttestationType. */
         public contactAccountEncryptionAttestationType?: (proto.NonE2EEAttestation.AccountType|null);
 
+        /** Conversation unreadReplyToMyMessageCount. */
+        public unreadReplyToMyMessageCount?: (number|null);
+
+        /** Conversation draft. */
+        public draft?: (proto.IConversationDraft|null);
+
         /**
          * Creates a new Conversation instance using the specified properties.
          * @param [properties] Properties to set
@@ -19772,6 +19788,115 @@ export namespace proto {
         }
     }
 
+    /** Properties of a ConversationDraft. */
+    interface IConversationDraft {
+
+        /** ConversationDraft content */
+        content?: (proto.IMessage|null);
+
+        /** ConversationDraft editTimestampMs */
+        editTimestampMs?: (number|Long|null);
+
+        /** ConversationDraft editorDeviceId */
+        editorDeviceId?: (number|null);
+    }
+
+    /** Represents a ConversationDraft. */
+    class ConversationDraft implements IConversationDraft {
+
+        /**
+         * Constructs a new ConversationDraft.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IConversationDraft);
+
+        /** ConversationDraft content. */
+        public content?: (proto.IMessage|null);
+
+        /** ConversationDraft editTimestampMs. */
+        public editTimestampMs?: (number|Long|null);
+
+        /** ConversationDraft editorDeviceId. */
+        public editorDeviceId?: (number|null);
+
+        /**
+         * Creates a new ConversationDraft instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ConversationDraft instance
+         */
+        public static create(properties?: proto.IConversationDraft): proto.ConversationDraft;
+
+        /**
+         * Encodes the specified ConversationDraft message. Does not implicitly {@link proto.ConversationDraft.verify|verify} messages.
+         * @param message ConversationDraft message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IConversationDraft, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ConversationDraft message, length delimited. Does not implicitly {@link proto.ConversationDraft.verify|verify} messages.
+         * @param message ConversationDraft message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IConversationDraft, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ConversationDraft message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns ConversationDraft
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ConversationDraft;
+
+        /**
+         * Decodes a ConversationDraft message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns ConversationDraft
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ConversationDraft;
+
+        /**
+         * Verifies a ConversationDraft message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ConversationDraft message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ConversationDraft
+         */
+        public static fromObject(object: { [k: string]: any }): proto.ConversationDraft;
+
+        /**
+         * Creates a plain object from a ConversationDraft message. Also converts values to other types if specified.
+         * @param message ConversationDraft
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.ConversationDraft, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ConversationDraft to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for ConversationDraft
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** Properties of a DeviceCapabilities. */
     interface IDeviceCapabilities {
 
@@ -19822,6 +19947,9 @@ export namespace proto {
 
         /** DeviceCapabilities aiMuseJarvisGzip */
         aiMuseJarvisGzip?: (proto.DeviceCapabilities.IAiMuseJarvisGzip|null);
+
+        /** DeviceCapabilities draftSync */
+        draftSync?: (proto.DeviceCapabilities.IDraftSync|null);
     }
 
     /** Represents a DeviceCapabilities. */
@@ -19880,6 +20008,9 @@ export namespace proto {
 
         /** DeviceCapabilities aiMuseJarvisGzip. */
         public aiMuseJarvisGzip?: (proto.DeviceCapabilities.IAiMuseJarvisGzip|null);
+
+        /** DeviceCapabilities draftSync. */
+        public draftSync?: (proto.DeviceCapabilities.IDraftSync|null);
 
         /**
          * Creates a new DeviceCapabilities instance using the specified properties.
@@ -20687,6 +20818,103 @@ export namespace proto {
 
             /**
              * Gets the default type url for ContactRefresh
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a DraftSync. */
+        interface IDraftSync {
+
+            /** DraftSync version */
+            version?: (number|null);
+        }
+
+        /** Represents a DraftSync. */
+        class DraftSync implements IDraftSync {
+
+            /**
+             * Constructs a new DraftSync.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.DeviceCapabilities.IDraftSync);
+
+            /** DraftSync version. */
+            public version?: (number|null);
+
+            /**
+             * Creates a new DraftSync instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns DraftSync instance
+             */
+            public static create(properties?: proto.DeviceCapabilities.IDraftSync): proto.DeviceCapabilities.DraftSync;
+
+            /**
+             * Encodes the specified DraftSync message. Does not implicitly {@link proto.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @param message DraftSync message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.DeviceCapabilities.IDraftSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified DraftSync message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @param message DraftSync message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.DeviceCapabilities.IDraftSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DeviceCapabilities.DraftSync;
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DeviceCapabilities.DraftSync;
+
+            /**
+             * Verifies a DraftSync message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a DraftSync message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns DraftSync
+             */
+            public static fromObject(object: { [k: string]: any }): proto.DeviceCapabilities.DraftSync;
+
+            /**
+             * Creates a plain object from a DraftSync message. Also converts values to other types if specified.
+             * @param message DraftSync
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.DeviceCapabilities.DraftSync, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this DraftSync to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for DraftSync
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
@@ -21976,6 +22204,9 @@ export namespace proto {
 
             /** HistorySyncConfig supportOmittedConversationMetadata */
             supportOmittedConversationMetadata?: (boolean|null);
+
+            /** HistorySyncConfig supportDraftSync */
+            supportDraftSync?: (boolean|null);
         }
 
         /** Represents a HistorySyncConfig. */
@@ -22067,6 +22298,9 @@ export namespace proto {
 
             /** HistorySyncConfig supportOmittedConversationMetadata. */
             public supportOmittedConversationMetadata?: (boolean|null);
+
+            /** HistorySyncConfig supportDraftSync. */
+            public supportDraftSync?: (boolean|null);
 
             /**
              * Creates a new HistorySyncConfig instance using the specified properties.
@@ -22315,6 +22549,152 @@ export namespace proto {
             BULK_CHANGE = 3,
             BIZ_SUPPORTS_FB_HOSTING = 4,
             UNKNOWN_GROUPS = 5
+        }
+    }
+
+    /** Properties of a DraftMessageSync. */
+    interface IDraftMessageSync {
+
+        /** DraftMessageSync chatJid */
+        chatJid?: (string|null);
+
+        /** DraftMessageSync altChatJid */
+        altChatJid?: (string|null);
+
+        /** DraftMessageSync action */
+        action?: (proto.DraftMessageSync.Action|null);
+
+        /** DraftMessageSync editTimestampMs */
+        editTimestampMs?: (number|Long|null);
+
+        /** DraftMessageSync draft */
+        draft?: (proto.IMessage|null);
+
+        /** DraftMessageSync clearReason */
+        clearReason?: (proto.DraftMessageSync.ClearReason|null);
+    }
+
+    /** Represents a DraftMessageSync. */
+    class DraftMessageSync implements IDraftMessageSync {
+
+        /**
+         * Constructs a new DraftMessageSync.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IDraftMessageSync);
+
+        /** DraftMessageSync chatJid. */
+        public chatJid?: (string|null);
+
+        /** DraftMessageSync altChatJid. */
+        public altChatJid?: (string|null);
+
+        /** DraftMessageSync action. */
+        public action?: (proto.DraftMessageSync.Action|null);
+
+        /** DraftMessageSync editTimestampMs. */
+        public editTimestampMs?: (number|Long|null);
+
+        /** DraftMessageSync draft. */
+        public draft?: (proto.IMessage|null);
+
+        /** DraftMessageSync clearReason. */
+        public clearReason?: (proto.DraftMessageSync.ClearReason|null);
+
+        /**
+         * Creates a new DraftMessageSync instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns DraftMessageSync instance
+         */
+        public static create(properties?: proto.IDraftMessageSync): proto.DraftMessageSync;
+
+        /**
+         * Encodes the specified DraftMessageSync message. Does not implicitly {@link proto.DraftMessageSync.verify|verify} messages.
+         * @param message DraftMessageSync message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IDraftMessageSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified DraftMessageSync message, length delimited. Does not implicitly {@link proto.DraftMessageSync.verify|verify} messages.
+         * @param message DraftMessageSync message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IDraftMessageSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DraftMessageSync;
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DraftMessageSync;
+
+        /**
+         * Verifies a DraftMessageSync message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a DraftMessageSync message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns DraftMessageSync
+         */
+        public static fromObject(object: { [k: string]: any }): proto.DraftMessageSync;
+
+        /**
+         * Creates a plain object from a DraftMessageSync message. Also converts values to other types if specified.
+         * @param message DraftMessageSync
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.DraftMessageSync, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this DraftMessageSync to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for DraftMessageSync
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace DraftMessageSync {
+
+        /** Action enum. */
+        enum Action {
+            ACTION_UNKNOWN = 0,
+            SET = 1,
+            CLEAR = 2
+        }
+
+        /** ClearReason enum. */
+        enum ClearReason {
+            CLEAR_REASON_UNKNOWN = 0,
+            USER_CLEARED = 1,
+            SENT = 2,
+            CHAT_LOCKED = 3,
+            REPLACED_BY_NON_TEXT = 4
         }
     }
 
@@ -48150,6 +48530,9 @@ export namespace proto {
 
             /** ProtocolMessage messageEditDisplayType */
             messageEditDisplayType?: (proto.Message.ProtocolMessage.MessageEditDisplayType|null);
+
+            /** ProtocolMessage draftMessageSync */
+            draftMessageSync?: (proto.IDraftMessageSync|null);
         }
 
         /** Represents a ProtocolMessage. */
@@ -48274,6 +48657,9 @@ export namespace proto {
 
             /** ProtocolMessage messageEditDisplayType. */
             public messageEditDisplayType?: (proto.Message.ProtocolMessage.MessageEditDisplayType|null);
+
+            /** ProtocolMessage draftMessageSync. */
+            public draftMessageSync?: (proto.IDraftMessageSync|null);
 
             /**
              * Creates a new ProtocolMessage instance using the specified properties.
@@ -48400,7 +48786,8 @@ export namespace proto {
                 SHARED_DEVICE_CONTACT_HASH_KEY_REQUEST = 41,
                 GROUP_ROOT_KEY_REQUEST = 42,
                 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43,
-                GROUP_ROOT_KEY_SHARE = 44
+                GROUP_ROOT_KEY_SHARE = 44,
+                DRAFT_MESSAGE_SYNC = 45
             }
         }
 
@@ -52886,11 +53273,11 @@ export namespace proto {
             /** VpcRequestMessage payloadSchemaVersion */
             payloadSchemaVersion?: (number|null);
 
-            /** VpcRequestMessage requestId */
-            requestId?: (string|null);
-
             /** VpcRequestMessage scopeHint */
             scopeHint?: (proto.Message.VpcRequestMessage.ScopeHint|null);
+
+            /** VpcRequestMessage token */
+            token?: (Uint8Array|null);
         }
 
         /** Represents a VpcRequestMessage. */
@@ -52905,11 +53292,11 @@ export namespace proto {
             /** VpcRequestMessage payloadSchemaVersion. */
             public payloadSchemaVersion?: (number|null);
 
-            /** VpcRequestMessage requestId. */
-            public requestId?: (string|null);
-
             /** VpcRequestMessage scopeHint. */
             public scopeHint?: (proto.Message.VpcRequestMessage.ScopeHint|null);
+
+            /** VpcRequestMessage token. */
+            public token?: (Uint8Array|null);
 
             /**
              * Creates a new VpcRequestMessage instance using the specified properties.
