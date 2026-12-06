@@ -18147,6 +18147,7 @@ $root.proto = (function() {
                     case 94:
                     case 95:
                     case 96:
+                    case 97:
                         break;
                     }
             }
@@ -18570,6 +18571,10 @@ $root.proto = (function() {
                     case 96:
                         message.capabilities[i] = 96;
                         break;
+                    case "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING":
+                    case 97:
+                        message.capabilities[i] = 97;
+                        break;
                     }
             }
             return message;
@@ -18729,6 +18734,7 @@ $root.proto = (function() {
          * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
+         * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING=97 RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -18829,6 +18835,7 @@ $root.proto = (function() {
             values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
             values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
             values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
+            values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
             return values;
         })();
 
@@ -54477,6 +54484,972 @@ $root.proto = (function() {
         return CompanionEphemeralIdentity;
     })();
 
+    proto.CompanionRecoverySession = (function() {
+
+        /**
+         * Properties of a CompanionRecoverySession.
+         * @memberof proto
+         * @interface ICompanionRecoverySession
+         * @property {Uint8Array|null} [recoverySessionPubKey] CompanionRecoverySession recoverySessionPubKey
+         * @property {number|Long|null} [timestamp] CompanionRecoverySession timestamp
+         * @property {Uint8Array|null} [primaryRecoveryPubKey] CompanionRecoverySession primaryRecoveryPubKey
+         * @property {Uint8Array|null} [primaryIdentityPubKey] CompanionRecoverySession primaryIdentityPubKey
+         * @property {Uint8Array|null} [originalCompanionIdentityPubKey] CompanionRecoverySession originalCompanionIdentityPubKey
+         */
+
+        /**
+         * Constructs a new CompanionRecoverySession.
+         * @memberof proto
+         * @classdesc Represents a CompanionRecoverySession.
+         * @implements ICompanionRecoverySession
+         * @constructor
+         * @param {proto.ICompanionRecoverySession=} [properties] Properties to set
+         */
+        function CompanionRecoverySession(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CompanionRecoverySession recoverySessionPubKey.
+         * @member {Uint8Array|null|undefined} recoverySessionPubKey
+         * @memberof proto.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.recoverySessionPubKey = null;
+
+        /**
+         * CompanionRecoverySession timestamp.
+         * @member {number|Long|null|undefined} timestamp
+         * @memberof proto.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.timestamp = null;
+
+        /**
+         * CompanionRecoverySession primaryRecoveryPubKey.
+         * @member {Uint8Array|null|undefined} primaryRecoveryPubKey
+         * @memberof proto.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.primaryRecoveryPubKey = null;
+
+        /**
+         * CompanionRecoverySession primaryIdentityPubKey.
+         * @member {Uint8Array|null|undefined} primaryIdentityPubKey
+         * @memberof proto.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.primaryIdentityPubKey = null;
+
+        /**
+         * CompanionRecoverySession originalCompanionIdentityPubKey.
+         * @member {Uint8Array|null|undefined} originalCompanionIdentityPubKey
+         * @memberof proto.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.originalCompanionIdentityPubKey = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_recoverySessionPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["recoverySessionPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_timestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["timestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_primaryRecoveryPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_primaryIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_originalCompanionIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["originalCompanionIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new CompanionRecoverySession instance using the specified properties.
+         * @function create
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {proto.ICompanionRecoverySession=} [properties] Properties to set
+         * @returns {proto.CompanionRecoverySession} CompanionRecoverySession instance
+         */
+        CompanionRecoverySession.create = function create(properties) {
+            return new CompanionRecoverySession(properties);
+        };
+
+        /**
+         * Encodes the specified CompanionRecoverySession message. Does not implicitly {@link proto.CompanionRecoverySession.verify|verify} messages.
+         * @function encode
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {proto.ICompanionRecoverySession} message CompanionRecoverySession message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CompanionRecoverySession.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.recoverySessionPubKey != null && Object.hasOwnProperty.call(message, "recoverySessionPubKey"))
+                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.recoverySessionPubKey);
+            if (message.timestamp != null && Object.hasOwnProperty.call(message, "timestamp"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.timestamp);
+            if (message.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryPubKey"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.primaryRecoveryPubKey);
+            if (message.primaryIdentityPubKey != null && Object.hasOwnProperty.call(message, "primaryIdentityPubKey"))
+                writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.primaryIdentityPubKey);
+            if (message.originalCompanionIdentityPubKey != null && Object.hasOwnProperty.call(message, "originalCompanionIdentityPubKey"))
+                writer.uint32(/* id 5, wireType 2 =*/42).bytes(message.originalCompanionIdentityPubKey);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CompanionRecoverySession message, length delimited. Does not implicitly {@link proto.CompanionRecoverySession.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {proto.ICompanionRecoverySession} message CompanionRecoverySession message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CompanionRecoverySession.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a CompanionRecoverySession message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.CompanionRecoverySession} CompanionRecoverySession
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CompanionRecoverySession.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.CompanionRecoverySession();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.recoverySessionPubKey = reader.bytes();
+                        break;
+                    }
+                case 2: {
+                        message.timestamp = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.primaryRecoveryPubKey = reader.bytes();
+                        break;
+                    }
+                case 4: {
+                        message.primaryIdentityPubKey = reader.bytes();
+                        break;
+                    }
+                case 5: {
+                        message.originalCompanionIdentityPubKey = reader.bytes();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CompanionRecoverySession message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.CompanionRecoverySession} CompanionRecoverySession
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CompanionRecoverySession.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CompanionRecoverySession message.
+         * @function verify
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CompanionRecoverySession.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            var properties = {};
+            if (message.recoverySessionPubKey != null && Object.hasOwnProperty.call(message, "recoverySessionPubKey")) {
+                properties._recoverySessionPubKey = 1;
+                if (!(message.recoverySessionPubKey && typeof message.recoverySessionPubKey.length === "number" || $util.isString(message.recoverySessionPubKey)))
+                    return "recoverySessionPubKey: buffer expected";
+            }
+            if (message.timestamp != null && Object.hasOwnProperty.call(message, "timestamp")) {
+                properties._timestamp = 1;
+                if (!$util.isInteger(message.timestamp) && !(message.timestamp && $util.isInteger(message.timestamp.low) && $util.isInteger(message.timestamp.high)))
+                    return "timestamp: integer|Long expected";
+            }
+            if (message.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryPubKey")) {
+                properties._primaryRecoveryPubKey = 1;
+                if (!(message.primaryRecoveryPubKey && typeof message.primaryRecoveryPubKey.length === "number" || $util.isString(message.primaryRecoveryPubKey)))
+                    return "primaryRecoveryPubKey: buffer expected";
+            }
+            if (message.primaryIdentityPubKey != null && Object.hasOwnProperty.call(message, "primaryIdentityPubKey")) {
+                properties._primaryIdentityPubKey = 1;
+                if (!(message.primaryIdentityPubKey && typeof message.primaryIdentityPubKey.length === "number" || $util.isString(message.primaryIdentityPubKey)))
+                    return "primaryIdentityPubKey: buffer expected";
+            }
+            if (message.originalCompanionIdentityPubKey != null && Object.hasOwnProperty.call(message, "originalCompanionIdentityPubKey")) {
+                properties._originalCompanionIdentityPubKey = 1;
+                if (!(message.originalCompanionIdentityPubKey && typeof message.originalCompanionIdentityPubKey.length === "number" || $util.isString(message.originalCompanionIdentityPubKey)))
+                    return "originalCompanionIdentityPubKey: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CompanionRecoverySession message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.CompanionRecoverySession} CompanionRecoverySession
+         */
+        CompanionRecoverySession.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.CompanionRecoverySession)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.CompanionRecoverySession: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var message = new $root.proto.CompanionRecoverySession();
+            if (object.recoverySessionPubKey != null)
+                if (typeof object.recoverySessionPubKey === "string")
+                    $util.base64.decode(object.recoverySessionPubKey, message.recoverySessionPubKey = $util.newBuffer($util.base64.length(object.recoverySessionPubKey)), 0);
+                else if (object.recoverySessionPubKey.length >= 0)
+                    message.recoverySessionPubKey = object.recoverySessionPubKey;
+            if (object.timestamp != null)
+                if ($util.Long)
+                    message.timestamp = $util.Long.fromValue(object.timestamp, false);
+                else if (typeof object.timestamp === "string")
+                    message.timestamp = parseInt(object.timestamp, 10);
+                else if (typeof object.timestamp === "number")
+                    message.timestamp = object.timestamp;
+                else if (typeof object.timestamp === "object")
+                    message.timestamp = new $util.LongBits(object.timestamp.low >>> 0, object.timestamp.high >>> 0).toNumber();
+            if (object.primaryRecoveryPubKey != null)
+                if (typeof object.primaryRecoveryPubKey === "string")
+                    $util.base64.decode(object.primaryRecoveryPubKey, message.primaryRecoveryPubKey = $util.newBuffer($util.base64.length(object.primaryRecoveryPubKey)), 0);
+                else if (object.primaryRecoveryPubKey.length >= 0)
+                    message.primaryRecoveryPubKey = object.primaryRecoveryPubKey;
+            if (object.primaryIdentityPubKey != null)
+                if (typeof object.primaryIdentityPubKey === "string")
+                    $util.base64.decode(object.primaryIdentityPubKey, message.primaryIdentityPubKey = $util.newBuffer($util.base64.length(object.primaryIdentityPubKey)), 0);
+                else if (object.primaryIdentityPubKey.length >= 0)
+                    message.primaryIdentityPubKey = object.primaryIdentityPubKey;
+            if (object.originalCompanionIdentityPubKey != null)
+                if (typeof object.originalCompanionIdentityPubKey === "string")
+                    $util.base64.decode(object.originalCompanionIdentityPubKey, message.originalCompanionIdentityPubKey = $util.newBuffer($util.base64.length(object.originalCompanionIdentityPubKey)), 0);
+                else if (object.originalCompanionIdentityPubKey.length >= 0)
+                    message.originalCompanionIdentityPubKey = object.originalCompanionIdentityPubKey;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CompanionRecoverySession message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {proto.CompanionRecoverySession} message CompanionRecoverySession
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CompanionRecoverySession.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var object = {};
+            if (message.recoverySessionPubKey != null && Object.hasOwnProperty.call(message, "recoverySessionPubKey")) {
+                object.recoverySessionPubKey = options.bytes === String ? $util.base64.encode(message.recoverySessionPubKey, 0, message.recoverySessionPubKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.recoverySessionPubKey) : message.recoverySessionPubKey;
+                if (options.oneofs)
+                    object._recoverySessionPubKey = "recoverySessionPubKey";
+            }
+            if (message.timestamp != null && Object.hasOwnProperty.call(message, "timestamp")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.timestamp = typeof message.timestamp === "number" ? BigInt(message.timestamp) : $util.Long.fromBits(message.timestamp.low >>> 0, message.timestamp.high >>> 0, false).toBigInt();
+                else if (typeof message.timestamp === "number")
+                    object.timestamp = options.longs === String ? String(message.timestamp) : message.timestamp;
+                else
+                    object.timestamp = options.longs === String ? $util.Long.prototype.toString.call(message.timestamp) : options.longs === Number ? new $util.LongBits(message.timestamp.low >>> 0, message.timestamp.high >>> 0).toNumber() : message.timestamp;
+                if (options.oneofs)
+                    object._timestamp = "timestamp";
+            }
+            if (message.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryPubKey")) {
+                object.primaryRecoveryPubKey = options.bytes === String ? $util.base64.encode(message.primaryRecoveryPubKey, 0, message.primaryRecoveryPubKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.primaryRecoveryPubKey) : message.primaryRecoveryPubKey;
+                if (options.oneofs)
+                    object._primaryRecoveryPubKey = "primaryRecoveryPubKey";
+            }
+            if (message.primaryIdentityPubKey != null && Object.hasOwnProperty.call(message, "primaryIdentityPubKey")) {
+                object.primaryIdentityPubKey = options.bytes === String ? $util.base64.encode(message.primaryIdentityPubKey, 0, message.primaryIdentityPubKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.primaryIdentityPubKey) : message.primaryIdentityPubKey;
+                if (options.oneofs)
+                    object._primaryIdentityPubKey = "primaryIdentityPubKey";
+            }
+            if (message.originalCompanionIdentityPubKey != null && Object.hasOwnProperty.call(message, "originalCompanionIdentityPubKey")) {
+                object.originalCompanionIdentityPubKey = options.bytes === String ? $util.base64.encode(message.originalCompanionIdentityPubKey, 0, message.originalCompanionIdentityPubKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.originalCompanionIdentityPubKey) : message.originalCompanionIdentityPubKey;
+                if (options.oneofs)
+                    object._originalCompanionIdentityPubKey = "originalCompanionIdentityPubKey";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this CompanionRecoverySession to JSON.
+         * @function toJSON
+         * @memberof proto.CompanionRecoverySession
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CompanionRecoverySession.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CompanionRecoverySession
+         * @function getTypeUrl
+         * @memberof proto.CompanionRecoverySession
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CompanionRecoverySession.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.CompanionRecoverySession";
+        };
+
+        return CompanionRecoverySession;
+    })();
+
+    proto.CompanionRecoverySessionSigned = (function() {
+
+        /**
+         * Properties of a CompanionRecoverySessionSigned.
+         * @memberof proto
+         * @interface ICompanionRecoverySessionSigned
+         * @property {Uint8Array|null} [companionRecoverySession] CompanionRecoverySessionSigned companionRecoverySession
+         * @property {Uint8Array|null} [sessionSignature] CompanionRecoverySessionSigned sessionSignature
+         * @property {Uint8Array|null} [delegationSignature] CompanionRecoverySessionSigned delegationSignature
+         * @property {Uint8Array|null} [companionRecoveryPubKey] CompanionRecoverySessionSigned companionRecoveryPubKey
+         * @property {number|Long|null} [companionRecoveryTimestamp] CompanionRecoverySessionSigned companionRecoveryTimestamp
+         * @property {Uint8Array|null} [companionRecoveryKeyOriginalSig] CompanionRecoverySessionSigned companionRecoveryKeyOriginalSig
+         * @property {Uint8Array|null} [companionRecoveryKeyNewSig] CompanionRecoverySessionSigned companionRecoveryKeyNewSig
+         * @property {Uint8Array|null} [companionIdentityPubKey] CompanionRecoverySessionSigned companionIdentityPubKey
+         * @property {Uint8Array|null} [companionKemCiphertext] CompanionRecoverySessionSigned companionKemCiphertext
+         */
+
+        /**
+         * Constructs a new CompanionRecoverySessionSigned.
+         * @memberof proto
+         * @classdesc Represents a CompanionRecoverySessionSigned.
+         * @implements ICompanionRecoverySessionSigned
+         * @constructor
+         * @param {proto.ICompanionRecoverySessionSigned=} [properties] Properties to set
+         */
+        function CompanionRecoverySessionSigned(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoverySession.
+         * @member {Uint8Array|null|undefined} companionRecoverySession
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoverySession = null;
+
+        /**
+         * CompanionRecoverySessionSigned sessionSignature.
+         * @member {Uint8Array|null|undefined} sessionSignature
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.sessionSignature = null;
+
+        /**
+         * CompanionRecoverySessionSigned delegationSignature.
+         * @member {Uint8Array|null|undefined} delegationSignature
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.delegationSignature = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoveryPubKey.
+         * @member {Uint8Array|null|undefined} companionRecoveryPubKey
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoveryPubKey = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoveryTimestamp.
+         * @member {number|Long|null|undefined} companionRecoveryTimestamp
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoveryTimestamp = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoveryKeyOriginalSig.
+         * @member {Uint8Array|null|undefined} companionRecoveryKeyOriginalSig
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoveryKeyOriginalSig = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoveryKeyNewSig.
+         * @member {Uint8Array|null|undefined} companionRecoveryKeyNewSig
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoveryKeyNewSig = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionIdentityPubKey.
+         * @member {Uint8Array|null|undefined} companionIdentityPubKey
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionIdentityPubKey = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionKemCiphertext.
+         * @member {Uint8Array|null|undefined} companionKemCiphertext
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionKemCiphertext = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoverySession", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoverySession"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_sessionSignature", {
+            get: $util.oneOfGetter($oneOfFields = ["sessionSignature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_delegationSignature", {
+            get: $util.oneOfGetter($oneOfFields = ["delegationSignature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryTimestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryKeyOriginalSig", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyOriginalSig"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryKeyNewSig", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyNewSig"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["companionIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionKemCiphertext", {
+            get: $util.oneOfGetter($oneOfFields = ["companionKemCiphertext"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new CompanionRecoverySessionSigned instance using the specified properties.
+         * @function create
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {proto.ICompanionRecoverySessionSigned=} [properties] Properties to set
+         * @returns {proto.CompanionRecoverySessionSigned} CompanionRecoverySessionSigned instance
+         */
+        CompanionRecoverySessionSigned.create = function create(properties) {
+            return new CompanionRecoverySessionSigned(properties);
+        };
+
+        /**
+         * Encodes the specified CompanionRecoverySessionSigned message. Does not implicitly {@link proto.CompanionRecoverySessionSigned.verify|verify} messages.
+         * @function encode
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {proto.ICompanionRecoverySessionSigned} message CompanionRecoverySessionSigned message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CompanionRecoverySessionSigned.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.companionRecoverySession != null && Object.hasOwnProperty.call(message, "companionRecoverySession"))
+                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.companionRecoverySession);
+            if (message.sessionSignature != null && Object.hasOwnProperty.call(message, "sessionSignature"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.sessionSignature);
+            if (message.delegationSignature != null && Object.hasOwnProperty.call(message, "delegationSignature"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.delegationSignature);
+            if (message.companionRecoveryPubKey != null && Object.hasOwnProperty.call(message, "companionRecoveryPubKey"))
+                writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.companionRecoveryPubKey);
+            if (message.companionRecoveryTimestamp != null && Object.hasOwnProperty.call(message, "companionRecoveryTimestamp"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.companionRecoveryTimestamp);
+            if (message.companionRecoveryKeyOriginalSig != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyOriginalSig"))
+                writer.uint32(/* id 6, wireType 2 =*/50).bytes(message.companionRecoveryKeyOriginalSig);
+            if (message.companionRecoveryKeyNewSig != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyNewSig"))
+                writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.companionRecoveryKeyNewSig);
+            if (message.companionIdentityPubKey != null && Object.hasOwnProperty.call(message, "companionIdentityPubKey"))
+                writer.uint32(/* id 8, wireType 2 =*/66).bytes(message.companionIdentityPubKey);
+            if (message.companionKemCiphertext != null && Object.hasOwnProperty.call(message, "companionKemCiphertext"))
+                writer.uint32(/* id 9, wireType 2 =*/74).bytes(message.companionKemCiphertext);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CompanionRecoverySessionSigned message, length delimited. Does not implicitly {@link proto.CompanionRecoverySessionSigned.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {proto.ICompanionRecoverySessionSigned} message CompanionRecoverySessionSigned message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CompanionRecoverySessionSigned.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a CompanionRecoverySessionSigned message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.CompanionRecoverySessionSigned} CompanionRecoverySessionSigned
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CompanionRecoverySessionSigned.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.CompanionRecoverySessionSigned();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.companionRecoverySession = reader.bytes();
+                        break;
+                    }
+                case 2: {
+                        message.sessionSignature = reader.bytes();
+                        break;
+                    }
+                case 3: {
+                        message.delegationSignature = reader.bytes();
+                        break;
+                    }
+                case 4: {
+                        message.companionRecoveryPubKey = reader.bytes();
+                        break;
+                    }
+                case 5: {
+                        message.companionRecoveryTimestamp = reader.int64();
+                        break;
+                    }
+                case 6: {
+                        message.companionRecoveryKeyOriginalSig = reader.bytes();
+                        break;
+                    }
+                case 7: {
+                        message.companionRecoveryKeyNewSig = reader.bytes();
+                        break;
+                    }
+                case 8: {
+                        message.companionIdentityPubKey = reader.bytes();
+                        break;
+                    }
+                case 9: {
+                        message.companionKemCiphertext = reader.bytes();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CompanionRecoverySessionSigned message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.CompanionRecoverySessionSigned} CompanionRecoverySessionSigned
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CompanionRecoverySessionSigned.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CompanionRecoverySessionSigned message.
+         * @function verify
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CompanionRecoverySessionSigned.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            var properties = {};
+            if (message.companionRecoverySession != null && Object.hasOwnProperty.call(message, "companionRecoverySession")) {
+                properties._companionRecoverySession = 1;
+                if (!(message.companionRecoverySession && typeof message.companionRecoverySession.length === "number" || $util.isString(message.companionRecoverySession)))
+                    return "companionRecoverySession: buffer expected";
+            }
+            if (message.sessionSignature != null && Object.hasOwnProperty.call(message, "sessionSignature")) {
+                properties._sessionSignature = 1;
+                if (!(message.sessionSignature && typeof message.sessionSignature.length === "number" || $util.isString(message.sessionSignature)))
+                    return "sessionSignature: buffer expected";
+            }
+            if (message.delegationSignature != null && Object.hasOwnProperty.call(message, "delegationSignature")) {
+                properties._delegationSignature = 1;
+                if (!(message.delegationSignature && typeof message.delegationSignature.length === "number" || $util.isString(message.delegationSignature)))
+                    return "delegationSignature: buffer expected";
+            }
+            if (message.companionRecoveryPubKey != null && Object.hasOwnProperty.call(message, "companionRecoveryPubKey")) {
+                properties._companionRecoveryPubKey = 1;
+                if (!(message.companionRecoveryPubKey && typeof message.companionRecoveryPubKey.length === "number" || $util.isString(message.companionRecoveryPubKey)))
+                    return "companionRecoveryPubKey: buffer expected";
+            }
+            if (message.companionRecoveryTimestamp != null && Object.hasOwnProperty.call(message, "companionRecoveryTimestamp")) {
+                properties._companionRecoveryTimestamp = 1;
+                if (!$util.isInteger(message.companionRecoveryTimestamp) && !(message.companionRecoveryTimestamp && $util.isInteger(message.companionRecoveryTimestamp.low) && $util.isInteger(message.companionRecoveryTimestamp.high)))
+                    return "companionRecoveryTimestamp: integer|Long expected";
+            }
+            if (message.companionRecoveryKeyOriginalSig != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyOriginalSig")) {
+                properties._companionRecoveryKeyOriginalSig = 1;
+                if (!(message.companionRecoveryKeyOriginalSig && typeof message.companionRecoveryKeyOriginalSig.length === "number" || $util.isString(message.companionRecoveryKeyOriginalSig)))
+                    return "companionRecoveryKeyOriginalSig: buffer expected";
+            }
+            if (message.companionRecoveryKeyNewSig != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyNewSig")) {
+                properties._companionRecoveryKeyNewSig = 1;
+                if (!(message.companionRecoveryKeyNewSig && typeof message.companionRecoveryKeyNewSig.length === "number" || $util.isString(message.companionRecoveryKeyNewSig)))
+                    return "companionRecoveryKeyNewSig: buffer expected";
+            }
+            if (message.companionIdentityPubKey != null && Object.hasOwnProperty.call(message, "companionIdentityPubKey")) {
+                properties._companionIdentityPubKey = 1;
+                if (!(message.companionIdentityPubKey && typeof message.companionIdentityPubKey.length === "number" || $util.isString(message.companionIdentityPubKey)))
+                    return "companionIdentityPubKey: buffer expected";
+            }
+            if (message.companionKemCiphertext != null && Object.hasOwnProperty.call(message, "companionKemCiphertext")) {
+                properties._companionKemCiphertext = 1;
+                if (!(message.companionKemCiphertext && typeof message.companionKemCiphertext.length === "number" || $util.isString(message.companionKemCiphertext)))
+                    return "companionKemCiphertext: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CompanionRecoverySessionSigned message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.CompanionRecoverySessionSigned} CompanionRecoverySessionSigned
+         */
+        CompanionRecoverySessionSigned.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.CompanionRecoverySessionSigned)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.CompanionRecoverySessionSigned: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var message = new $root.proto.CompanionRecoverySessionSigned();
+            if (object.companionRecoverySession != null)
+                if (typeof object.companionRecoverySession === "string")
+                    $util.base64.decode(object.companionRecoverySession, message.companionRecoverySession = $util.newBuffer($util.base64.length(object.companionRecoverySession)), 0);
+                else if (object.companionRecoverySession.length >= 0)
+                    message.companionRecoverySession = object.companionRecoverySession;
+            if (object.sessionSignature != null)
+                if (typeof object.sessionSignature === "string")
+                    $util.base64.decode(object.sessionSignature, message.sessionSignature = $util.newBuffer($util.base64.length(object.sessionSignature)), 0);
+                else if (object.sessionSignature.length >= 0)
+                    message.sessionSignature = object.sessionSignature;
+            if (object.delegationSignature != null)
+                if (typeof object.delegationSignature === "string")
+                    $util.base64.decode(object.delegationSignature, message.delegationSignature = $util.newBuffer($util.base64.length(object.delegationSignature)), 0);
+                else if (object.delegationSignature.length >= 0)
+                    message.delegationSignature = object.delegationSignature;
+            if (object.companionRecoveryPubKey != null)
+                if (typeof object.companionRecoveryPubKey === "string")
+                    $util.base64.decode(object.companionRecoveryPubKey, message.companionRecoveryPubKey = $util.newBuffer($util.base64.length(object.companionRecoveryPubKey)), 0);
+                else if (object.companionRecoveryPubKey.length >= 0)
+                    message.companionRecoveryPubKey = object.companionRecoveryPubKey;
+            if (object.companionRecoveryTimestamp != null)
+                if ($util.Long)
+                    message.companionRecoveryTimestamp = $util.Long.fromValue(object.companionRecoveryTimestamp, false);
+                else if (typeof object.companionRecoveryTimestamp === "string")
+                    message.companionRecoveryTimestamp = parseInt(object.companionRecoveryTimestamp, 10);
+                else if (typeof object.companionRecoveryTimestamp === "number")
+                    message.companionRecoveryTimestamp = object.companionRecoveryTimestamp;
+                else if (typeof object.companionRecoveryTimestamp === "object")
+                    message.companionRecoveryTimestamp = new $util.LongBits(object.companionRecoveryTimestamp.low >>> 0, object.companionRecoveryTimestamp.high >>> 0).toNumber();
+            if (object.companionRecoveryKeyOriginalSig != null)
+                if (typeof object.companionRecoveryKeyOriginalSig === "string")
+                    $util.base64.decode(object.companionRecoveryKeyOriginalSig, message.companionRecoveryKeyOriginalSig = $util.newBuffer($util.base64.length(object.companionRecoveryKeyOriginalSig)), 0);
+                else if (object.companionRecoveryKeyOriginalSig.length >= 0)
+                    message.companionRecoveryKeyOriginalSig = object.companionRecoveryKeyOriginalSig;
+            if (object.companionRecoveryKeyNewSig != null)
+                if (typeof object.companionRecoveryKeyNewSig === "string")
+                    $util.base64.decode(object.companionRecoveryKeyNewSig, message.companionRecoveryKeyNewSig = $util.newBuffer($util.base64.length(object.companionRecoveryKeyNewSig)), 0);
+                else if (object.companionRecoveryKeyNewSig.length >= 0)
+                    message.companionRecoveryKeyNewSig = object.companionRecoveryKeyNewSig;
+            if (object.companionIdentityPubKey != null)
+                if (typeof object.companionIdentityPubKey === "string")
+                    $util.base64.decode(object.companionIdentityPubKey, message.companionIdentityPubKey = $util.newBuffer($util.base64.length(object.companionIdentityPubKey)), 0);
+                else if (object.companionIdentityPubKey.length >= 0)
+                    message.companionIdentityPubKey = object.companionIdentityPubKey;
+            if (object.companionKemCiphertext != null)
+                if (typeof object.companionKemCiphertext === "string")
+                    $util.base64.decode(object.companionKemCiphertext, message.companionKemCiphertext = $util.newBuffer($util.base64.length(object.companionKemCiphertext)), 0);
+                else if (object.companionKemCiphertext.length >= 0)
+                    message.companionKemCiphertext = object.companionKemCiphertext;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CompanionRecoverySessionSigned message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {proto.CompanionRecoverySessionSigned} message CompanionRecoverySessionSigned
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CompanionRecoverySessionSigned.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var object = {};
+            if (message.companionRecoverySession != null && Object.hasOwnProperty.call(message, "companionRecoverySession")) {
+                object.companionRecoverySession = options.bytes === String ? $util.base64.encode(message.companionRecoverySession, 0, message.companionRecoverySession.length) : options.bytes === Array ? Array.prototype.slice.call(message.companionRecoverySession) : message.companionRecoverySession;
+                if (options.oneofs)
+                    object._companionRecoverySession = "companionRecoverySession";
+            }
+            if (message.sessionSignature != null && Object.hasOwnProperty.call(message, "sessionSignature")) {
+                object.sessionSignature = options.bytes === String ? $util.base64.encode(message.sessionSignature, 0, message.sessionSignature.length) : options.bytes === Array ? Array.prototype.slice.call(message.sessionSignature) : message.sessionSignature;
+                if (options.oneofs)
+                    object._sessionSignature = "sessionSignature";
+            }
+            if (message.delegationSignature != null && Object.hasOwnProperty.call(message, "delegationSignature")) {
+                object.delegationSignature = options.bytes === String ? $util.base64.encode(message.delegationSignature, 0, message.delegationSignature.length) : options.bytes === Array ? Array.prototype.slice.call(message.delegationSignature) : message.delegationSignature;
+                if (options.oneofs)
+                    object._delegationSignature = "delegationSignature";
+            }
+            if (message.companionRecoveryPubKey != null && Object.hasOwnProperty.call(message, "companionRecoveryPubKey")) {
+                object.companionRecoveryPubKey = options.bytes === String ? $util.base64.encode(message.companionRecoveryPubKey, 0, message.companionRecoveryPubKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.companionRecoveryPubKey) : message.companionRecoveryPubKey;
+                if (options.oneofs)
+                    object._companionRecoveryPubKey = "companionRecoveryPubKey";
+            }
+            if (message.companionRecoveryTimestamp != null && Object.hasOwnProperty.call(message, "companionRecoveryTimestamp")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.companionRecoveryTimestamp = typeof message.companionRecoveryTimestamp === "number" ? BigInt(message.companionRecoveryTimestamp) : $util.Long.fromBits(message.companionRecoveryTimestamp.low >>> 0, message.companionRecoveryTimestamp.high >>> 0, false).toBigInt();
+                else if (typeof message.companionRecoveryTimestamp === "number")
+                    object.companionRecoveryTimestamp = options.longs === String ? String(message.companionRecoveryTimestamp) : message.companionRecoveryTimestamp;
+                else
+                    object.companionRecoveryTimestamp = options.longs === String ? $util.Long.prototype.toString.call(message.companionRecoveryTimestamp) : options.longs === Number ? new $util.LongBits(message.companionRecoveryTimestamp.low >>> 0, message.companionRecoveryTimestamp.high >>> 0).toNumber() : message.companionRecoveryTimestamp;
+                if (options.oneofs)
+                    object._companionRecoveryTimestamp = "companionRecoveryTimestamp";
+            }
+            if (message.companionRecoveryKeyOriginalSig != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyOriginalSig")) {
+                object.companionRecoveryKeyOriginalSig = options.bytes === String ? $util.base64.encode(message.companionRecoveryKeyOriginalSig, 0, message.companionRecoveryKeyOriginalSig.length) : options.bytes === Array ? Array.prototype.slice.call(message.companionRecoveryKeyOriginalSig) : message.companionRecoveryKeyOriginalSig;
+                if (options.oneofs)
+                    object._companionRecoveryKeyOriginalSig = "companionRecoveryKeyOriginalSig";
+            }
+            if (message.companionRecoveryKeyNewSig != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyNewSig")) {
+                object.companionRecoveryKeyNewSig = options.bytes === String ? $util.base64.encode(message.companionRecoveryKeyNewSig, 0, message.companionRecoveryKeyNewSig.length) : options.bytes === Array ? Array.prototype.slice.call(message.companionRecoveryKeyNewSig) : message.companionRecoveryKeyNewSig;
+                if (options.oneofs)
+                    object._companionRecoveryKeyNewSig = "companionRecoveryKeyNewSig";
+            }
+            if (message.companionIdentityPubKey != null && Object.hasOwnProperty.call(message, "companionIdentityPubKey")) {
+                object.companionIdentityPubKey = options.bytes === String ? $util.base64.encode(message.companionIdentityPubKey, 0, message.companionIdentityPubKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.companionIdentityPubKey) : message.companionIdentityPubKey;
+                if (options.oneofs)
+                    object._companionIdentityPubKey = "companionIdentityPubKey";
+            }
+            if (message.companionKemCiphertext != null && Object.hasOwnProperty.call(message, "companionKemCiphertext")) {
+                object.companionKemCiphertext = options.bytes === String ? $util.base64.encode(message.companionKemCiphertext, 0, message.companionKemCiphertext.length) : options.bytes === Array ? Array.prototype.slice.call(message.companionKemCiphertext) : message.companionKemCiphertext;
+                if (options.oneofs)
+                    object._companionKemCiphertext = "companionKemCiphertext";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this CompanionRecoverySessionSigned to JSON.
+         * @function toJSON
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CompanionRecoverySessionSigned.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CompanionRecoverySessionSigned
+         * @function getTypeUrl
+         * @memberof proto.CompanionRecoverySessionSigned
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CompanionRecoverySessionSigned.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.CompanionRecoverySessionSigned";
+        };
+
+        return CompanionRecoverySessionSigned;
+    })();
+
     proto.Config = (function() {
 
         /**
@@ -56696,6 +57669,7 @@ $root.proto = (function() {
                 case 12:
                 case 13:
                 case 14:
+                case 15:
                     break;
                 }
             }
@@ -57163,6 +58137,10 @@ $root.proto = (function() {
             case "ORIGINAL_IMAGE_CHILD":
             case 14:
                 message.pairedMediaType = 14;
+                break;
+            case "STREAMED_HEVC_VIDEO_CHILD":
+            case 15:
+                message.pairedMediaType = 15;
                 break;
             }
             if (object.rankingVersion != null)
@@ -62469,6 +63447,7 @@ $root.proto = (function() {
              * @property {boolean|null} [canRequestFeedback] FeatureEligibilities canRequestFeedback
              * @property {boolean|null} [canBeReshared] FeatureEligibilities canBeReshared
              * @property {boolean|null} [canReceiveMultiReact] FeatureEligibilities canReceiveMultiReact
+             * @property {boolean|null} [canReceivePersonalizedQuickReplyEmojis] FeatureEligibilities canReceivePersonalizedQuickReplyEmojis
              */
 
             /**
@@ -62526,6 +63505,14 @@ $root.proto = (function() {
              */
             FeatureEligibilities.prototype.canReceiveMultiReact = null;
 
+            /**
+             * FeatureEligibilities canReceivePersonalizedQuickReplyEmojis.
+             * @member {boolean|null|undefined} canReceivePersonalizedQuickReplyEmojis
+             * @memberof proto.ContextInfo.FeatureEligibilities
+             * @instance
+             */
+            FeatureEligibilities.prototype.canReceivePersonalizedQuickReplyEmojis = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -62556,6 +63543,12 @@ $root.proto = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(FeatureEligibilities.prototype, "_canReceiveMultiReact", {
                 get: $util.oneOfGetter($oneOfFields = ["canReceiveMultiReact"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(FeatureEligibilities.prototype, "_canReceivePersonalizedQuickReplyEmojis", {
+                get: $util.oneOfGetter($oneOfFields = ["canReceivePersonalizedQuickReplyEmojis"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -62597,6 +63590,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 4, wireType 0 =*/32).bool(message.canBeReshared);
                 if (message.canReceiveMultiReact != null && Object.hasOwnProperty.call(message, "canReceiveMultiReact"))
                     writer.uint32(/* id 5, wireType 0 =*/40).bool(message.canReceiveMultiReact);
+                if (message.canReceivePersonalizedQuickReplyEmojis != null && Object.hasOwnProperty.call(message, "canReceivePersonalizedQuickReplyEmojis"))
+                    writer.uint32(/* id 6, wireType 0 =*/48).bool(message.canReceivePersonalizedQuickReplyEmojis);
                 return writer;
             };
 
@@ -62665,6 +63660,10 @@ $root.proto = (function() {
                         }
                     case 5: {
                             message.canReceiveMultiReact = reader.bool();
+                            break;
+                        }
+                    case 6: {
+                            message.canReceivePersonalizedQuickReplyEmojis = reader.bool();
                             break;
                         }
                     default:
@@ -62737,6 +63736,11 @@ $root.proto = (function() {
                     if (typeof message.canReceiveMultiReact !== "boolean")
                         return "canReceiveMultiReact: boolean expected";
                 }
+                if (message.canReceivePersonalizedQuickReplyEmojis != null && Object.hasOwnProperty.call(message, "canReceivePersonalizedQuickReplyEmojis")) {
+                    properties._canReceivePersonalizedQuickReplyEmojis = 1;
+                    if (typeof message.canReceivePersonalizedQuickReplyEmojis !== "boolean")
+                        return "canReceivePersonalizedQuickReplyEmojis: boolean expected";
+                }
                 return null;
             };
 
@@ -62768,6 +63772,8 @@ $root.proto = (function() {
                     message.canBeReshared = Boolean(object.canBeReshared);
                 if (object.canReceiveMultiReact != null)
                     message.canReceiveMultiReact = Boolean(object.canReceiveMultiReact);
+                if (object.canReceivePersonalizedQuickReplyEmojis != null)
+                    message.canReceivePersonalizedQuickReplyEmojis = Boolean(object.canReceivePersonalizedQuickReplyEmojis);
                 return message;
             };
 
@@ -62812,6 +63818,11 @@ $root.proto = (function() {
                     object.canReceiveMultiReact = message.canReceiveMultiReact;
                     if (options.oneofs)
                         object._canReceiveMultiReact = "canReceiveMultiReact";
+                }
+                if (message.canReceivePersonalizedQuickReplyEmojis != null && Object.hasOwnProperty.call(message, "canReceivePersonalizedQuickReplyEmojis")) {
+                    object.canReceivePersonalizedQuickReplyEmojis = message.canReceivePersonalizedQuickReplyEmojis;
+                    if (options.oneofs)
+                        object._canReceivePersonalizedQuickReplyEmojis = "canReceivePersonalizedQuickReplyEmojis";
                 }
                 return object;
             };
@@ -63601,6 +64612,7 @@ $root.proto = (function() {
          * @property {number} STREAMED_VIDEO_CHILD=12 STREAMED_VIDEO_CHILD value
          * @property {number} ORIGINAL_VIDEO_CHILD=13 ORIGINAL_VIDEO_CHILD value
          * @property {number} ORIGINAL_IMAGE_CHILD=14 ORIGINAL_IMAGE_CHILD value
+         * @property {number} STREAMED_HEVC_VIDEO_CHILD=15 STREAMED_HEVC_VIDEO_CHILD value
          */
         ContextInfo.PairedMediaType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -63619,6 +64631,7 @@ $root.proto = (function() {
             values[valuesById[12] = "STREAMED_VIDEO_CHILD"] = 12;
             values[valuesById[13] = "ORIGINAL_VIDEO_CHILD"] = 13;
             values[valuesById[14] = "ORIGINAL_IMAGE_CHILD"] = 14;
+            values[valuesById[15] = "STREAMED_HEVC_VIDEO_CHILD"] = 15;
             return values;
         })();
 
@@ -87742,6 +88755,7 @@ $root.proto = (function() {
          * @property {Array.<proto.IStickerMetadata>|null} [favoriteStickers] HistorySync favoriteStickers
          * @property {proto.IOmittedConversationMetadata|null} [omittedConversationMetadata] HistorySync omittedConversationMetadata
          * @property {string|null} [omittedConversationMetadataSnapshotId] HistorySync omittedConversationMetadataSnapshotId
+         * @property {Uint8Array|null} [spieKey] HistorySync spieKey
          */
 
         /**
@@ -87953,6 +88967,14 @@ $root.proto = (function() {
          */
         HistorySync.prototype.omittedConversationMetadataSnapshotId = null;
 
+        /**
+         * HistorySync spieKey.
+         * @member {Uint8Array|null|undefined} spieKey
+         * @memberof proto.HistorySync
+         * @instance
+         */
+        HistorySync.prototype.spieKey = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -88031,6 +89053,12 @@ $root.proto = (function() {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(HistorySync.prototype, "_omittedConversationMetadataSnapshotId", {
             get: $util.oneOfGetter($oneOfFields = ["omittedConversationMetadataSnapshotId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(HistorySync.prototype, "_spieKey", {
+            get: $util.oneOfGetter($oneOfFields = ["spieKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -88118,6 +89146,8 @@ $root.proto = (function() {
                 $root.proto.OmittedConversationMetadata.encode(message.omittedConversationMetadata, writer.uint32(/* id 25, wireType 2 =*/202).fork(), q + 1).ldelim();
             if (message.omittedConversationMetadataSnapshotId != null && Object.hasOwnProperty.call(message, "omittedConversationMetadataSnapshotId"))
                 writer.uint32(/* id 26, wireType 2 =*/210).string(message.omittedConversationMetadataSnapshotId);
+            if (message.spieKey != null && Object.hasOwnProperty.call(message, "spieKey"))
+                writer.uint32(/* id 27, wireType 2 =*/218).bytes(message.spieKey);
             return writer;
         };
 
@@ -88278,6 +89308,10 @@ $root.proto = (function() {
                     }
                 case 26: {
                         message.omittedConversationMetadataSnapshotId = reader.string();
+                        break;
+                    }
+                case 27: {
+                        message.spieKey = reader.bytes();
                         break;
                     }
                 default:
@@ -88502,6 +89536,11 @@ $root.proto = (function() {
                 if (!$util.isString(message.omittedConversationMetadataSnapshotId))
                     return "omittedConversationMetadataSnapshotId: string expected";
             }
+            if (message.spieKey != null && Object.hasOwnProperty.call(message, "spieKey")) {
+                properties._spieKey = 1;
+                if (!(message.spieKey && typeof message.spieKey.length === "number" || $util.isString(message.spieKey)))
+                    return "spieKey: buffer expected";
+            }
             return null;
         };
 
@@ -88716,6 +89755,11 @@ $root.proto = (function() {
             }
             if (object.omittedConversationMetadataSnapshotId != null)
                 message.omittedConversationMetadataSnapshotId = String(object.omittedConversationMetadataSnapshotId);
+            if (object.spieKey != null)
+                if (typeof object.spieKey === "string")
+                    $util.base64.decode(object.spieKey, message.spieKey = $util.newBuffer($util.base64.length(object.spieKey)), 0);
+                else if (object.spieKey.length >= 0)
+                    message.spieKey = object.spieKey;
             return message;
         };
 
@@ -88862,6 +89906,11 @@ $root.proto = (function() {
                 object.omittedConversationMetadataSnapshotId = message.omittedConversationMetadataSnapshotId;
                 if (options.oneofs)
                     object._omittedConversationMetadataSnapshotId = "omittedConversationMetadataSnapshotId";
+            }
+            if (message.spieKey != null && Object.hasOwnProperty.call(message, "spieKey")) {
+                object.spieKey = options.bytes === String ? $util.base64.encode(message.spieKey, 0, message.spieKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.spieKey) : message.spieKey;
+                if (options.oneofs)
+                    object._spieKey = "spieKey";
             }
             return object;
         };
@@ -93358,6 +94407,7 @@ $root.proto = (function() {
          * @property {boolean|null} [embeddedAction] InteractiveAnnotation embeddedAction
          * @property {proto.ITapLinkAction|null} [tapAction] InteractiveAnnotation tapAction
          * @property {proto.IStatusPixKey|null} [pixKey] InteractiveAnnotation pixKey
+         * @property {proto.Message.IStickerMessage|null} [sticker] InteractiveAnnotation sticker
          */
 
         /**
@@ -93448,6 +94498,14 @@ $root.proto = (function() {
          */
         InteractiveAnnotation.prototype.pixKey = null;
 
+        /**
+         * InteractiveAnnotation sticker.
+         * @member {proto.Message.IStickerMessage|null|undefined} sticker
+         * @memberof proto.InteractiveAnnotation
+         * @instance
+         */
+        InteractiveAnnotation.prototype.sticker = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -93471,12 +94529,12 @@ $root.proto = (function() {
 
         /**
          * InteractiveAnnotation action.
-         * @member {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|undefined} action
+         * @member {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker"|undefined} action
          * @memberof proto.InteractiveAnnotation
          * @instance
          */
         Object.defineProperty(InteractiveAnnotation.prototype, "action", {
-            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction", "pixKey"]),
+            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction", "pixKey", "sticker"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -93527,6 +94585,8 @@ $root.proto = (function() {
                 writer.uint32(/* id 8, wireType 0 =*/64).int32(message.statusLinkType);
             if (message.pixKey != null && Object.hasOwnProperty.call(message, "pixKey"))
                 $root.proto.StatusPixKey.encode(message.pixKey, writer.uint32(/* id 9, wireType 2 =*/74).fork(), q + 1).ldelim();
+            if (message.sticker != null && Object.hasOwnProperty.call(message, "sticker"))
+                $root.proto.Message.StickerMessage.encode(message.sticker, writer.uint32(/* id 10, wireType 2 =*/82).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -93613,6 +94673,10 @@ $root.proto = (function() {
                     }
                 case 9: {
                         message.pixKey = $root.proto.StatusPixKey.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 10: {
+                        message.sticker = $root.proto.Message.StickerMessage.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -93738,6 +94802,16 @@ $root.proto = (function() {
                         return "pixKey." + error;
                 }
             }
+            if (message.sticker != null && Object.hasOwnProperty.call(message, "sticker")) {
+                if (properties.action === 1)
+                    return "action: multiple values";
+                properties.action = 1;
+                {
+                    var error = $root.proto.Message.StickerMessage.verify(message.sticker, long + 1);
+                    if (error)
+                        return "sticker." + error;
+                }
+            }
             return null;
         };
 
@@ -93818,6 +94892,11 @@ $root.proto = (function() {
                     throw TypeError(".proto.InteractiveAnnotation.pixKey: object expected");
                 message.pixKey = $root.proto.StatusPixKey.fromObject(object.pixKey, long + 1);
             }
+            if (object.sticker != null) {
+                if (!$util.isObject(object.sticker))
+                    throw TypeError(".proto.InteractiveAnnotation.sticker: object expected");
+                message.sticker = $root.proto.Message.StickerMessage.fromObject(object.sticker, long + 1);
+            }
             return message;
         };
 
@@ -93884,6 +94963,11 @@ $root.proto = (function() {
                 object.pixKey = $root.proto.StatusPixKey.toObject(message.pixKey, options, q + 1);
                 if (options.oneofs)
                     object.action = "pixKey";
+            }
+            if (message.sticker != null && Object.hasOwnProperty.call(message, "sticker")) {
+                object.sticker = $root.proto.Message.StickerMessage.toObject(message.sticker, options, q + 1);
+                if (options.oneofs)
+                    object.action = "sticker";
             }
             return object;
         };
@@ -99085,6 +100169,7 @@ $root.proto = (function() {
          * @property {proto.Message.IVpcRequestMessage|null} [vpcRequestMessage] Message vpcRequestMessage
          * @property {proto.Message.IVideoMessage|null} [instantVideoMessage] Message instantVideoMessage
          * @property {proto.Message.IPaymentDetailsMessage|null} [paymentDetailsMessage] Message paymentDetailsMessage
+         * @property {proto.Message.IFutureProofMessage|null} [audioStickerPackMessage] Message audioStickerPackMessage
          */
 
         /**
@@ -100062,6 +101147,14 @@ $root.proto = (function() {
          */
         Message.prototype.paymentDetailsMessage = null;
 
+        /**
+         * Message audioStickerPackMessage.
+         * @member {proto.Message.IFutureProofMessage|null|undefined} audioStickerPackMessage
+         * @memberof proto.Message
+         * @instance
+         */
+        Message.prototype.audioStickerPackMessage = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -100785,6 +101878,12 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_audioStickerPackMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["audioStickerPackMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Message instance using the specified properties.
          * @function create
@@ -101053,6 +102152,8 @@ $root.proto = (function() {
                 $root.proto.Message.VideoMessage.encode(message.instantVideoMessage, writer.uint32(/* id 140, wireType 2 =*/1122).fork(), q + 1).ldelim();
             if (message.paymentDetailsMessage != null && Object.hasOwnProperty.call(message, "paymentDetailsMessage"))
                 $root.proto.Message.PaymentDetailsMessage.encode(message.paymentDetailsMessage, writer.uint32(/* id 141, wireType 2 =*/1130).fork(), q + 1).ldelim();
+            if (message.audioStickerPackMessage != null && Object.hasOwnProperty.call(message, "audioStickerPackMessage"))
+                $root.proto.Message.FutureProofMessage.encode(message.audioStickerPackMessage, writer.uint32(/* id 142, wireType 2 =*/1138).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -101581,6 +102682,10 @@ $root.proto = (function() {
                     }
                 case 141: {
                         message.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 142: {
+                        message.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -102585,6 +103690,14 @@ $root.proto = (function() {
                         return "paymentDetailsMessage." + error;
                 }
             }
+            if (message.audioStickerPackMessage != null && Object.hasOwnProperty.call(message, "audioStickerPackMessage")) {
+                properties._audioStickerPackMessage = 1;
+                {
+                    var error = $root.proto.Message.FutureProofMessage.verify(message.audioStickerPackMessage, long + 1);
+                    if (error)
+                        return "audioStickerPackMessage." + error;
+                }
+            }
             return null;
         };
 
@@ -103202,6 +104315,11 @@ $root.proto = (function() {
                 if (!$util.isObject(object.paymentDetailsMessage))
                     throw TypeError(".proto.Message.paymentDetailsMessage: object expected");
                 message.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.fromObject(object.paymentDetailsMessage, long + 1);
+            }
+            if (object.audioStickerPackMessage != null) {
+                if (!$util.isObject(object.audioStickerPackMessage))
+                    throw TypeError(".proto.Message.audioStickerPackMessage: object expected");
+                message.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.fromObject(object.audioStickerPackMessage, long + 1);
             }
             return message;
         };
@@ -103822,6 +104940,11 @@ $root.proto = (function() {
                 object.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.toObject(message.paymentDetailsMessage, options, q + 1);
                 if (options.oneofs)
                     object._paymentDetailsMessage = "paymentDetailsMessage";
+            }
+            if (message.audioStickerPackMessage != null && Object.hasOwnProperty.call(message, "audioStickerPackMessage")) {
+                object.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.toObject(message.audioStickerPackMessage, options, q + 1);
+                if (options.oneofs)
+                    object._audioStickerPackMessage = "audioStickerPackMessage";
             }
             return object;
         };
@@ -106276,6 +107399,7 @@ $root.proto = (function() {
              * @property {number|null} [backgroundArgb] AudioMessage backgroundArgb
              * @property {boolean|null} [viewOnce] AudioMessage viewOnce
              * @property {string|null} [accessibilityLabel] AudioMessage accessibilityLabel
+             * @property {string|null} [caption] AudioMessage caption
              */
 
             /**
@@ -106421,6 +107545,14 @@ $root.proto = (function() {
              */
             AudioMessage.prototype.accessibilityLabel = null;
 
+            /**
+             * AudioMessage caption.
+             * @member {string|null|undefined} caption
+             * @memberof proto.Message.AudioMessage
+             * @instance
+             */
+            AudioMessage.prototype.caption = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -106520,6 +107652,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(AudioMessage.prototype, "_caption", {
+                get: $util.oneOfGetter($oneOfFields = ["caption"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new AudioMessage instance using the specified properties.
              * @function create
@@ -106580,6 +107718,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 21, wireType 0 =*/168).bool(message.viewOnce);
                 if (message.accessibilityLabel != null && Object.hasOwnProperty.call(message, "accessibilityLabel"))
                     writer.uint32(/* id 22, wireType 2 =*/178).string(message.accessibilityLabel);
+                if (message.caption != null && Object.hasOwnProperty.call(message, "caption"))
+                    writer.uint32(/* id 24, wireType 2 =*/194).string(message.caption);
                 return writer;
             };
 
@@ -106692,6 +107832,10 @@ $root.proto = (function() {
                         }
                     case 22: {
                             message.accessibilityLabel = reader.string();
+                            break;
+                        }
+                    case 24: {
+                            message.caption = reader.string();
                             break;
                         }
                     default:
@@ -106822,6 +107966,11 @@ $root.proto = (function() {
                     if (!$util.isString(message.accessibilityLabel))
                         return "accessibilityLabel: string expected";
                 }
+                if (message.caption != null && Object.hasOwnProperty.call(message, "caption")) {
+                    properties._caption = 1;
+                    if (!$util.isString(message.caption))
+                        return "caption: string expected";
+                }
                 return null;
             };
 
@@ -106907,6 +108056,8 @@ $root.proto = (function() {
                     message.viewOnce = Boolean(object.viewOnce);
                 if (object.accessibilityLabel != null)
                     message.accessibilityLabel = String(object.accessibilityLabel);
+                if (object.caption != null)
+                    message.caption = String(object.caption);
                 return message;
             };
 
@@ -107016,6 +108167,11 @@ $root.proto = (function() {
                     object.accessibilityLabel = message.accessibilityLabel;
                     if (options.oneofs)
                         object._accessibilityLabel = "accessibilityLabel";
+                }
+                if (message.caption != null && Object.hasOwnProperty.call(message, "caption")) {
+                    object.caption = message.caption;
+                    if (options.oneofs)
+                        object._caption = "caption";
                 }
                 return object;
             };
@@ -112779,6 +113935,301 @@ $root.proto = (function() {
             return ChatDefaultWallpaper;
         })();
 
+        Message.ChatModeFutureProof = (function() {
+
+            /**
+             * Properties of a ChatModeFutureProof.
+             * @memberof proto.Message
+             * @interface IChatModeFutureProof
+             * @property {proto.Message.ChatModeFutureProof.ChatMode|null} [chatMode] ChatModeFutureProof chatMode
+             */
+
+            /**
+             * Constructs a new ChatModeFutureProof.
+             * @memberof proto.Message
+             * @classdesc Represents a ChatModeFutureProof.
+             * @implements IChatModeFutureProof
+             * @constructor
+             * @param {proto.Message.IChatModeFutureProof=} [properties] Properties to set
+             */
+            function ChatModeFutureProof(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * ChatModeFutureProof chatMode.
+             * @member {proto.Message.ChatModeFutureProof.ChatMode|null|undefined} chatMode
+             * @memberof proto.Message.ChatModeFutureProof
+             * @instance
+             */
+            ChatModeFutureProof.prototype.chatMode = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ChatModeFutureProof.prototype, "_chatMode", {
+                get: $util.oneOfGetter($oneOfFields = ["chatMode"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new ChatModeFutureProof instance using the specified properties.
+             * @function create
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {proto.Message.IChatModeFutureProof=} [properties] Properties to set
+             * @returns {proto.Message.ChatModeFutureProof} ChatModeFutureProof instance
+             */
+            ChatModeFutureProof.create = function create(properties) {
+                return new ChatModeFutureProof(properties);
+            };
+
+            /**
+             * Encodes the specified ChatModeFutureProof message. Does not implicitly {@link proto.Message.ChatModeFutureProof.verify|verify} messages.
+             * @function encode
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {proto.Message.IChatModeFutureProof} message ChatModeFutureProof message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChatModeFutureProof.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.chatMode != null && Object.hasOwnProperty.call(message, "chatMode"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.chatMode);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified ChatModeFutureProof message, length delimited. Does not implicitly {@link proto.Message.ChatModeFutureProof.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {proto.Message.IChatModeFutureProof} message ChatModeFutureProof message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChatModeFutureProof.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+            };
+
+            /**
+             * Decodes a ChatModeFutureProof message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.Message.ChatModeFutureProof} ChatModeFutureProof
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChatModeFutureProof.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.proto.Message.ChatModeFutureProof();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.chatMode = reader.int32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a ChatModeFutureProof message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.Message.ChatModeFutureProof} ChatModeFutureProof
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChatModeFutureProof.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a ChatModeFutureProof message.
+             * @function verify
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ChatModeFutureProof.verify = function verify(message, long) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    return "maximum nesting depth exceeded";
+                var properties = {};
+                if (message.chatMode != null && Object.hasOwnProperty.call(message, "chatMode")) {
+                    properties._chatMode = 1;
+                    switch (message.chatMode) {
+                    default:
+                        return "chatMode: enum value expected";
+                    case 0:
+                    case 1:
+                    case 2:
+                        break;
+                    }
+                }
+                return null;
+            };
+
+            /**
+             * Creates a ChatModeFutureProof message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.Message.ChatModeFutureProof} ChatModeFutureProof
+             */
+            ChatModeFutureProof.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.proto.Message.ChatModeFutureProof)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".proto.Message.ChatModeFutureProof: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var message = new $root.proto.Message.ChatModeFutureProof();
+                switch (object.chatMode) {
+                default:
+                    if (typeof object.chatMode === "number") {
+                        message.chatMode = object.chatMode;
+                        break;
+                    }
+                    break;
+                case "NOTIFIED":
+                case 0:
+                    message.chatMode = 0;
+                    break;
+                case "READ_ONLY":
+                case 1:
+                    message.chatMode = 1;
+                    break;
+                case "BLOCKED":
+                case 2:
+                    message.chatMode = 2;
+                    break;
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a ChatModeFutureProof message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {proto.Message.ChatModeFutureProof} message ChatModeFutureProof
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ChatModeFutureProof.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var object = {};
+                if (message.chatMode != null && Object.hasOwnProperty.call(message, "chatMode")) {
+                    object.chatMode = options.enums === String ? $root.proto.Message.ChatModeFutureProof.ChatMode[message.chatMode] === undefined ? message.chatMode : $root.proto.Message.ChatModeFutureProof.ChatMode[message.chatMode] : message.chatMode;
+                    if (options.oneofs)
+                        object._chatMode = "chatMode";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this ChatModeFutureProof to JSON.
+             * @function toJSON
+             * @memberof proto.Message.ChatModeFutureProof
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ChatModeFutureProof.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for ChatModeFutureProof
+             * @function getTypeUrl
+             * @memberof proto.Message.ChatModeFutureProof
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            ChatModeFutureProof.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.ChatModeFutureProof";
+            };
+
+            /**
+             * ChatMode enum.
+             * @name proto.Message.ChatModeFutureProof.ChatMode
+             * @enum {number}
+             * @property {number} NOTIFIED=0 NOTIFIED value
+             * @property {number} READ_ONLY=1 READ_ONLY value
+             * @property {number} BLOCKED=2 BLOCKED value
+             */
+            ChatModeFutureProof.ChatMode = (function() {
+                var valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "NOTIFIED"] = 0;
+                values[valuesById[1] = "READ_ONLY"] = 1;
+                values[valuesById[2] = "BLOCKED"] = 2;
+                return values;
+            })();
+
+            return ChatModeFutureProof;
+        })();
+
         Message.ChatSolidColorWallpaper = (function() {
 
             /**
@@ -115342,6 +116793,345 @@ $root.proto = (function() {
             };
 
             return CommentMessage;
+        })();
+
+        Message.CompanionRecoveryKeyDistribution = (function() {
+
+            /**
+             * Properties of a CompanionRecoveryKeyDistribution.
+             * @memberof proto.Message
+             * @interface ICompanionRecoveryKeyDistribution
+             * @property {Uint8Array|null} [primaryRecoveryPubKey] CompanionRecoveryKeyDistribution primaryRecoveryPubKey
+             * @property {number|Long|null} [recoveryKeyDistributionTimestamp] CompanionRecoveryKeyDistribution recoveryKeyDistributionTimestamp
+             * @property {Uint8Array|null} [primaryRecoveryKemPubKey] CompanionRecoveryKeyDistribution primaryRecoveryKemPubKey
+             */
+
+            /**
+             * Constructs a new CompanionRecoveryKeyDistribution.
+             * @memberof proto.Message
+             * @classdesc Represents a CompanionRecoveryKeyDistribution.
+             * @implements ICompanionRecoveryKeyDistribution
+             * @constructor
+             * @param {proto.Message.ICompanionRecoveryKeyDistribution=} [properties] Properties to set
+             */
+            function CompanionRecoveryKeyDistribution(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * CompanionRecoveryKeyDistribution primaryRecoveryPubKey.
+             * @member {Uint8Array|null|undefined} primaryRecoveryPubKey
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @instance
+             */
+            CompanionRecoveryKeyDistribution.prototype.primaryRecoveryPubKey = null;
+
+            /**
+             * CompanionRecoveryKeyDistribution recoveryKeyDistributionTimestamp.
+             * @member {number|Long|null|undefined} recoveryKeyDistributionTimestamp
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @instance
+             */
+            CompanionRecoveryKeyDistribution.prototype.recoveryKeyDistributionTimestamp = null;
+
+            /**
+             * CompanionRecoveryKeyDistribution primaryRecoveryKemPubKey.
+             * @member {Uint8Array|null|undefined} primaryRecoveryKemPubKey
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @instance
+             */
+            CompanionRecoveryKeyDistribution.prototype.primaryRecoveryKemPubKey = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_primaryRecoveryPubKey", {
+                get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryPubKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_recoveryKeyDistributionTimestamp", {
+                get: $util.oneOfGetter($oneOfFields = ["recoveryKeyDistributionTimestamp"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_primaryRecoveryKemPubKey", {
+                get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryKemPubKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new CompanionRecoveryKeyDistribution instance using the specified properties.
+             * @function create
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {proto.Message.ICompanionRecoveryKeyDistribution=} [properties] Properties to set
+             * @returns {proto.Message.CompanionRecoveryKeyDistribution} CompanionRecoveryKeyDistribution instance
+             */
+            CompanionRecoveryKeyDistribution.create = function create(properties) {
+                return new CompanionRecoveryKeyDistribution(properties);
+            };
+
+            /**
+             * Encodes the specified CompanionRecoveryKeyDistribution message. Does not implicitly {@link proto.Message.CompanionRecoveryKeyDistribution.verify|verify} messages.
+             * @function encode
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {proto.Message.ICompanionRecoveryKeyDistribution} message CompanionRecoveryKeyDistribution message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            CompanionRecoveryKeyDistribution.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryPubKey"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.primaryRecoveryPubKey);
+                if (message.recoveryKeyDistributionTimestamp != null && Object.hasOwnProperty.call(message, "recoveryKeyDistributionTimestamp"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).int64(message.recoveryKeyDistributionTimestamp);
+                if (message.primaryRecoveryKemPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryKemPubKey"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.primaryRecoveryKemPubKey);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified CompanionRecoveryKeyDistribution message, length delimited. Does not implicitly {@link proto.Message.CompanionRecoveryKeyDistribution.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {proto.Message.ICompanionRecoveryKeyDistribution} message CompanionRecoveryKeyDistribution message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            CompanionRecoveryKeyDistribution.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+            };
+
+            /**
+             * Decodes a CompanionRecoveryKeyDistribution message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.Message.CompanionRecoveryKeyDistribution} CompanionRecoveryKeyDistribution
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            CompanionRecoveryKeyDistribution.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.proto.Message.CompanionRecoveryKeyDistribution();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.primaryRecoveryPubKey = reader.bytes();
+                            break;
+                        }
+                    case 2: {
+                            message.recoveryKeyDistributionTimestamp = reader.int64();
+                            break;
+                        }
+                    case 3: {
+                            message.primaryRecoveryKemPubKey = reader.bytes();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a CompanionRecoveryKeyDistribution message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.Message.CompanionRecoveryKeyDistribution} CompanionRecoveryKeyDistribution
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            CompanionRecoveryKeyDistribution.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a CompanionRecoveryKeyDistribution message.
+             * @function verify
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            CompanionRecoveryKeyDistribution.verify = function verify(message, long) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    return "maximum nesting depth exceeded";
+                var properties = {};
+                if (message.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryPubKey")) {
+                    properties._primaryRecoveryPubKey = 1;
+                    if (!(message.primaryRecoveryPubKey && typeof message.primaryRecoveryPubKey.length === "number" || $util.isString(message.primaryRecoveryPubKey)))
+                        return "primaryRecoveryPubKey: buffer expected";
+                }
+                if (message.recoveryKeyDistributionTimestamp != null && Object.hasOwnProperty.call(message, "recoveryKeyDistributionTimestamp")) {
+                    properties._recoveryKeyDistributionTimestamp = 1;
+                    if (!$util.isInteger(message.recoveryKeyDistributionTimestamp) && !(message.recoveryKeyDistributionTimestamp && $util.isInteger(message.recoveryKeyDistributionTimestamp.low) && $util.isInteger(message.recoveryKeyDistributionTimestamp.high)))
+                        return "recoveryKeyDistributionTimestamp: integer|Long expected";
+                }
+                if (message.primaryRecoveryKemPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryKemPubKey")) {
+                    properties._primaryRecoveryKemPubKey = 1;
+                    if (!(message.primaryRecoveryKemPubKey && typeof message.primaryRecoveryKemPubKey.length === "number" || $util.isString(message.primaryRecoveryKemPubKey)))
+                        return "primaryRecoveryKemPubKey: buffer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a CompanionRecoveryKeyDistribution message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.Message.CompanionRecoveryKeyDistribution} CompanionRecoveryKeyDistribution
+             */
+            CompanionRecoveryKeyDistribution.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.proto.Message.CompanionRecoveryKeyDistribution)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".proto.Message.CompanionRecoveryKeyDistribution: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var message = new $root.proto.Message.CompanionRecoveryKeyDistribution();
+                if (object.primaryRecoveryPubKey != null)
+                    if (typeof object.primaryRecoveryPubKey === "string")
+                        $util.base64.decode(object.primaryRecoveryPubKey, message.primaryRecoveryPubKey = $util.newBuffer($util.base64.length(object.primaryRecoveryPubKey)), 0);
+                    else if (object.primaryRecoveryPubKey.length >= 0)
+                        message.primaryRecoveryPubKey = object.primaryRecoveryPubKey;
+                if (object.recoveryKeyDistributionTimestamp != null)
+                    if ($util.Long)
+                        message.recoveryKeyDistributionTimestamp = $util.Long.fromValue(object.recoveryKeyDistributionTimestamp, false);
+                    else if (typeof object.recoveryKeyDistributionTimestamp === "string")
+                        message.recoveryKeyDistributionTimestamp = parseInt(object.recoveryKeyDistributionTimestamp, 10);
+                    else if (typeof object.recoveryKeyDistributionTimestamp === "number")
+                        message.recoveryKeyDistributionTimestamp = object.recoveryKeyDistributionTimestamp;
+                    else if (typeof object.recoveryKeyDistributionTimestamp === "object")
+                        message.recoveryKeyDistributionTimestamp = new $util.LongBits(object.recoveryKeyDistributionTimestamp.low >>> 0, object.recoveryKeyDistributionTimestamp.high >>> 0).toNumber();
+                if (object.primaryRecoveryKemPubKey != null)
+                    if (typeof object.primaryRecoveryKemPubKey === "string")
+                        $util.base64.decode(object.primaryRecoveryKemPubKey, message.primaryRecoveryKemPubKey = $util.newBuffer($util.base64.length(object.primaryRecoveryKemPubKey)), 0);
+                    else if (object.primaryRecoveryKemPubKey.length >= 0)
+                        message.primaryRecoveryKemPubKey = object.primaryRecoveryKemPubKey;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a CompanionRecoveryKeyDistribution message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {proto.Message.CompanionRecoveryKeyDistribution} message CompanionRecoveryKeyDistribution
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            CompanionRecoveryKeyDistribution.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var object = {};
+                if (message.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryPubKey")) {
+                    object.primaryRecoveryPubKey = options.bytes === String ? $util.base64.encode(message.primaryRecoveryPubKey, 0, message.primaryRecoveryPubKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.primaryRecoveryPubKey) : message.primaryRecoveryPubKey;
+                    if (options.oneofs)
+                        object._primaryRecoveryPubKey = "primaryRecoveryPubKey";
+                }
+                if (message.recoveryKeyDistributionTimestamp != null && Object.hasOwnProperty.call(message, "recoveryKeyDistributionTimestamp")) {
+                    if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                        object.recoveryKeyDistributionTimestamp = typeof message.recoveryKeyDistributionTimestamp === "number" ? BigInt(message.recoveryKeyDistributionTimestamp) : $util.Long.fromBits(message.recoveryKeyDistributionTimestamp.low >>> 0, message.recoveryKeyDistributionTimestamp.high >>> 0, false).toBigInt();
+                    else if (typeof message.recoveryKeyDistributionTimestamp === "number")
+                        object.recoveryKeyDistributionTimestamp = options.longs === String ? String(message.recoveryKeyDistributionTimestamp) : message.recoveryKeyDistributionTimestamp;
+                    else
+                        object.recoveryKeyDistributionTimestamp = options.longs === String ? $util.Long.prototype.toString.call(message.recoveryKeyDistributionTimestamp) : options.longs === Number ? new $util.LongBits(message.recoveryKeyDistributionTimestamp.low >>> 0, message.recoveryKeyDistributionTimestamp.high >>> 0).toNumber() : message.recoveryKeyDistributionTimestamp;
+                    if (options.oneofs)
+                        object._recoveryKeyDistributionTimestamp = "recoveryKeyDistributionTimestamp";
+                }
+                if (message.primaryRecoveryKemPubKey != null && Object.hasOwnProperty.call(message, "primaryRecoveryKemPubKey")) {
+                    object.primaryRecoveryKemPubKey = options.bytes === String ? $util.base64.encode(message.primaryRecoveryKemPubKey, 0, message.primaryRecoveryKemPubKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.primaryRecoveryKemPubKey) : message.primaryRecoveryKemPubKey;
+                    if (options.oneofs)
+                        object._primaryRecoveryKemPubKey = "primaryRecoveryKemPubKey";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this CompanionRecoveryKeyDistribution to JSON.
+             * @function toJSON
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            CompanionRecoveryKeyDistribution.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for CompanionRecoveryKeyDistribution
+             * @function getTypeUrl
+             * @memberof proto.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            CompanionRecoveryKeyDistribution.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.CompanionRecoveryKeyDistribution";
+            };
+
+            return CompanionRecoveryKeyDistribution;
         })();
 
         Message.ConditionalRevealMessage = (function() {
@@ -160550,6 +162340,7 @@ $root.proto = (function() {
              * @property {number|Long|null} [endTime] PollCreationMessage endTime
              * @property {boolean|null} [hideParticipantName] PollCreationMessage hideParticipantName
              * @property {boolean|null} [allowAddOption] PollCreationMessage allowAddOption
+             * @property {boolean|null} [shuffleOptions] PollCreationMessage shuffleOptions
              */
 
             /**
@@ -160656,6 +162447,14 @@ $root.proto = (function() {
              */
             PollCreationMessage.prototype.allowAddOption = null;
 
+            /**
+             * PollCreationMessage shuffleOptions.
+             * @member {boolean|null|undefined} shuffleOptions
+             * @memberof proto.Message.PollCreationMessage
+             * @instance
+             */
+            PollCreationMessage.prototype.shuffleOptions = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -160719,6 +162518,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollCreationMessage.prototype, "_shuffleOptions", {
+                get: $util.oneOfGetter($oneOfFields = ["shuffleOptions"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new PollCreationMessage instance using the specified properties.
              * @function create
@@ -160770,6 +162575,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 10, wireType 0 =*/80).bool(message.hideParticipantName);
                 if (message.allowAddOption != null && Object.hasOwnProperty.call(message, "allowAddOption"))
                     writer.uint32(/* id 11, wireType 0 =*/88).bool(message.allowAddOption);
+                if (message.shuffleOptions != null && Object.hasOwnProperty.call(message, "shuffleOptions"))
+                    writer.uint32(/* id 12, wireType 0 =*/96).bool(message.shuffleOptions);
                 return writer;
             };
 
@@ -160864,6 +162671,10 @@ $root.proto = (function() {
                         }
                     case 11: {
                             message.allowAddOption = reader.bool();
+                            break;
+                        }
+                    case 12: {
+                            message.shuffleOptions = reader.bool();
                             break;
                         }
                     default:
@@ -160987,6 +162798,11 @@ $root.proto = (function() {
                     if (typeof message.allowAddOption !== "boolean")
                         return "allowAddOption: boolean expected";
                 }
+                if (message.shuffleOptions != null && Object.hasOwnProperty.call(message, "shuffleOptions")) {
+                    properties._shuffleOptions = 1;
+                    if (typeof message.shuffleOptions !== "boolean")
+                        return "shuffleOptions: boolean expected";
+                }
                 return null;
             };
 
@@ -161086,6 +162902,8 @@ $root.proto = (function() {
                     message.hideParticipantName = Boolean(object.hideParticipantName);
                 if (object.allowAddOption != null)
                     message.allowAddOption = Boolean(object.allowAddOption);
+                if (object.shuffleOptions != null)
+                    message.shuffleOptions = Boolean(object.shuffleOptions);
                 return message;
             };
 
@@ -161167,6 +162985,11 @@ $root.proto = (function() {
                     object.allowAddOption = message.allowAddOption;
                     if (options.oneofs)
                         object._allowAddOption = "allowAddOption";
+                }
+                if (message.shuffleOptions != null && Object.hasOwnProperty.call(message, "shuffleOptions")) {
+                    object.shuffleOptions = message.shuffleOptions;
+                    if (options.oneofs)
+                        object._shuffleOptions = "shuffleOptions";
                 }
                 return object;
             };
@@ -164926,6 +166749,7 @@ $root.proto = (function() {
              * @property {proto.IGroupRootKeyShare|null} [groupRootKeyShare] ProtocolMessage groupRootKeyShare
              * @property {proto.Message.ProtocolMessage.MessageEditDisplayType|null} [messageEditDisplayType] ProtocolMessage messageEditDisplayType
              * @property {proto.IDraftMessageSync|null} [draftMessageSync] ProtocolMessage draftMessageSync
+             * @property {proto.Message.ICompanionRecoveryKeyDistribution|null} [companionRecoveryKeyDistribution] ProtocolMessage companionRecoveryKeyDistribution
              */
 
             /**
@@ -165256,6 +167080,14 @@ $root.proto = (function() {
              */
             ProtocolMessage.prototype.draftMessageSync = null;
 
+            /**
+             * ProtocolMessage companionRecoveryKeyDistribution.
+             * @member {proto.Message.ICompanionRecoveryKeyDistribution|null|undefined} companionRecoveryKeyDistribution
+             * @memberof proto.Message.ProtocolMessage
+             * @instance
+             */
+            ProtocolMessage.prototype.companionRecoveryKeyDistribution = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -165487,6 +167319,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_companionRecoveryKeyDistribution", {
+                get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyDistribution"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new ProtocolMessage instance using the specified properties.
              * @function create
@@ -165594,6 +167432,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 42, wireType 0 =*/336).int32(message.messageEditDisplayType);
                 if (message.draftMessageSync != null && Object.hasOwnProperty.call(message, "draftMessageSync"))
                     $root.proto.DraftMessageSync.encode(message.draftMessageSync, writer.uint32(/* id 43, wireType 2 =*/346).fork(), q + 1).ldelim();
+                if (message.companionRecoveryKeyDistribution != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyDistribution"))
+                    $root.proto.Message.CompanionRecoveryKeyDistribution.encode(message.companionRecoveryKeyDistribution, writer.uint32(/* id 44, wireType 2 =*/354).fork(), q + 1).ldelim();
                 return writer;
             };
 
@@ -165802,6 +167642,10 @@ $root.proto = (function() {
                             message.draftMessageSync = $root.proto.DraftMessageSync.decode(reader, reader.uint32(), undefined, long + 1);
                             break;
                         }
+                    case 44: {
+                            message.companionRecoveryKeyDistribution = $root.proto.Message.CompanionRecoveryKeyDistribution.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7, long);
                         break;
@@ -165899,6 +167743,7 @@ $root.proto = (function() {
                     case 43:
                     case 44:
                     case 45:
+                    case 46:
                         break;
                     }
                 }
@@ -166181,6 +168026,14 @@ $root.proto = (function() {
                             return "draftMessageSync." + error;
                     }
                 }
+                if (message.companionRecoveryKeyDistribution != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyDistribution")) {
+                    properties._companionRecoveryKeyDistribution = 1;
+                    {
+                        var error = $root.proto.Message.CompanionRecoveryKeyDistribution.verify(message.companionRecoveryKeyDistribution, long + 1);
+                        if (error)
+                            return "companionRecoveryKeyDistribution." + error;
+                    }
+                }
                 return null;
             };
 
@@ -166369,6 +168222,10 @@ $root.proto = (function() {
                 case "DRAFT_MESSAGE_SYNC":
                 case 45:
                     message.type = 45;
+                    break;
+                case "COMPANION_RECOVERY_KEY_DISTRIBUTION":
+                case 46:
+                    message.type = 46;
                     break;
                 }
                 if (object.ephemeralExpiration != null)
@@ -166567,6 +168424,11 @@ $root.proto = (function() {
                     if (!$util.isObject(object.draftMessageSync))
                         throw TypeError(".proto.Message.ProtocolMessage.draftMessageSync: object expected");
                     message.draftMessageSync = $root.proto.DraftMessageSync.fromObject(object.draftMessageSync, long + 1);
+                }
+                if (object.companionRecoveryKeyDistribution != null) {
+                    if (!$util.isObject(object.companionRecoveryKeyDistribution))
+                        throw TypeError(".proto.Message.ProtocolMessage.companionRecoveryKeyDistribution: object expected");
+                    message.companionRecoveryKeyDistribution = $root.proto.Message.CompanionRecoveryKeyDistribution.fromObject(object.companionRecoveryKeyDistribution, long + 1);
                 }
                 return message;
             };
@@ -166795,6 +168657,11 @@ $root.proto = (function() {
                     if (options.oneofs)
                         object._draftMessageSync = "draftMessageSync";
                 }
+                if (message.companionRecoveryKeyDistribution != null && Object.hasOwnProperty.call(message, "companionRecoveryKeyDistribution")) {
+                    object.companionRecoveryKeyDistribution = $root.proto.Message.CompanionRecoveryKeyDistribution.toObject(message.companionRecoveryKeyDistribution, options, q + 1);
+                    if (options.oneofs)
+                        object._companionRecoveryKeyDistribution = "companionRecoveryKeyDistribution";
+                }
                 return object;
             };
 
@@ -166881,6 +168748,7 @@ $root.proto = (function() {
              * @property {number} MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION=43 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION value
              * @property {number} GROUP_ROOT_KEY_SHARE=44 GROUP_ROOT_KEY_SHARE value
              * @property {number} DRAFT_MESSAGE_SYNC=45 DRAFT_MESSAGE_SYNC value
+             * @property {number} COMPANION_RECOVERY_KEY_DISTRIBUTION=46 COMPANION_RECOVERY_KEY_DISTRIBUTION value
              */
             ProtocolMessage.Type = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
@@ -166923,6 +168791,7 @@ $root.proto = (function() {
                 values[valuesById[43] = "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION"] = 43;
                 values[valuesById[44] = "GROUP_ROOT_KEY_SHARE"] = 44;
                 values[valuesById[45] = "DRAFT_MESSAGE_SYNC"] = 45;
+                values[valuesById[46] = "COMPANION_RECOVERY_KEY_DISTRIBUTION"] = 46;
                 return values;
             })();
 
@@ -169213,6 +171082,7 @@ $root.proto = (function() {
                         return "welcomeTrigger: enum value expected";
                     case 0:
                     case 1:
+                    case 2:
                         break;
                     }
                 }
@@ -169275,6 +171145,10 @@ $root.proto = (function() {
                 case "COMPANION_PAIRING":
                 case 1:
                     message.welcomeTrigger = 1;
+                    break;
+                case "NON_META_AI_ACTIVATION":
+                case 2:
+                    message.welcomeTrigger = 2;
                     break;
                 }
                 if (object.botAgentMetadata != null) {
@@ -169366,11 +171240,13 @@ $root.proto = (function() {
              * @enum {number}
              * @property {number} CHAT_OPEN=0 CHAT_OPEN value
              * @property {number} COMPANION_PAIRING=1 COMPANION_PAIRING value
+             * @property {number} NON_META_AI_ACTIVATION=2 NON_META_AI_ACTIVATION value
              */
             RequestWelcomeMessageMetadata.WelcomeTrigger = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
                 values[valuesById[0] = "CHAT_OPEN"] = 0;
                 values[valuesById[1] = "COMPANION_PAIRING"] = 1;
+                values[valuesById[2] = "NON_META_AI_ACTIVATION"] = 2;
                 return values;
             })();
 
@@ -170802,6 +172678,7 @@ $root.proto = (function() {
              * @property {proto.IMessageKey|null} [requestMessageKey] SendPaymentMessage requestMessageKey
              * @property {proto.IPaymentBackground|null} [background] SendPaymentMessage background
              * @property {string|null} [transactionData] SendPaymentMessage transactionData
+             * @property {proto.IPaymentGift|null} [gift] SendPaymentMessage gift
              */
 
             /**
@@ -170851,6 +172728,14 @@ $root.proto = (function() {
              */
             SendPaymentMessage.prototype.transactionData = null;
 
+            /**
+             * SendPaymentMessage gift.
+             * @member {proto.IPaymentGift|null|undefined} gift
+             * @memberof proto.Message.SendPaymentMessage
+             * @instance
+             */
+            SendPaymentMessage.prototype.gift = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -170875,6 +172760,12 @@ $root.proto = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(SendPaymentMessage.prototype, "_transactionData", {
                 get: $util.oneOfGetter($oneOfFields = ["transactionData"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(SendPaymentMessage.prototype, "_gift", {
+                get: $util.oneOfGetter($oneOfFields = ["gift"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -170914,6 +172805,8 @@ $root.proto = (function() {
                     $root.proto.PaymentBackground.encode(message.background, writer.uint32(/* id 4, wireType 2 =*/34).fork(), q + 1).ldelim();
                 if (message.transactionData != null && Object.hasOwnProperty.call(message, "transactionData"))
                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.transactionData);
+                if (message.gift != null && Object.hasOwnProperty.call(message, "gift"))
+                    $root.proto.PaymentGift.encode(message.gift, writer.uint32(/* id 6, wireType 2 =*/50).fork(), q + 1).ldelim();
                 return writer;
             };
 
@@ -170978,6 +172871,10 @@ $root.proto = (function() {
                         }
                     case 5: {
                             message.transactionData = reader.string();
+                            break;
+                        }
+                    case 6: {
+                            message.gift = $root.proto.PaymentGift.decode(reader, reader.uint32(), undefined, long + 1);
                             break;
                         }
                     default:
@@ -171054,6 +172951,14 @@ $root.proto = (function() {
                     if (!$util.isString(message.transactionData))
                         return "transactionData: string expected";
                 }
+                if (message.gift != null && Object.hasOwnProperty.call(message, "gift")) {
+                    properties._gift = 1;
+                    {
+                        var error = $root.proto.PaymentGift.verify(message.gift, long + 1);
+                        if (error)
+                            return "gift." + error;
+                    }
+                }
                 return null;
             };
 
@@ -171092,6 +172997,11 @@ $root.proto = (function() {
                 }
                 if (object.transactionData != null)
                     message.transactionData = String(object.transactionData);
+                if (object.gift != null) {
+                    if (!$util.isObject(object.gift))
+                        throw TypeError(".proto.Message.SendPaymentMessage.gift: object expected");
+                    message.gift = $root.proto.PaymentGift.fromObject(object.gift, long + 1);
+                }
                 return message;
             };
 
@@ -171131,6 +173041,11 @@ $root.proto = (function() {
                     object.transactionData = message.transactionData;
                     if (options.oneofs)
                         object._transactionData = "transactionData";
+                }
+                if (message.gift != null && Object.hasOwnProperty.call(message, "gift")) {
+                    object.gift = $root.proto.PaymentGift.toObject(message.gift, options, q + 1);
+                    if (options.oneofs)
+                        object._gift = "gift";
                 }
                 return object;
             };
@@ -177306,6 +179221,7 @@ $root.proto = (function() {
                  * @property {boolean|null} [isLottie] Sticker isLottie
                  * @property {string|null} [mimetype] Sticker mimetype
                  * @property {number|null} [premium] Sticker premium
+                 * @property {proto.Message.StickerPackMessage.Sticker.IAudio|null} [audio] Sticker audio
                  */
 
                 /**
@@ -177380,6 +179296,14 @@ $root.proto = (function() {
                  */
                 Sticker.prototype.premium = null;
 
+                /**
+                 * Sticker audio.
+                 * @member {proto.Message.StickerPackMessage.Sticker.IAudio|null|undefined} audio
+                 * @memberof proto.Message.StickerPackMessage.Sticker
+                 * @instance
+                 */
+                Sticker.prototype.audio = null;
+
                 // OneOf field names bound to virtual getters and setters
                 var $oneOfFields;
 
@@ -177416,6 +179340,12 @@ $root.proto = (function() {
                 // Virtual OneOf for proto3 optional field
                 Object.defineProperty(Sticker.prototype, "_premium", {
                     get: $util.oneOfGetter($oneOfFields = ["premium"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Sticker.prototype, "_audio", {
+                    get: $util.oneOfGetter($oneOfFields = ["audio"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -177462,6 +179392,8 @@ $root.proto = (function() {
                         writer.uint32(/* id 6, wireType 2 =*/50).string(message.mimetype);
                     if (message.premium != null && Object.hasOwnProperty.call(message, "premium"))
                         writer.uint32(/* id 7, wireType 0 =*/56).int32(message.premium);
+                    if (message.audio != null && Object.hasOwnProperty.call(message, "audio"))
+                        $root.proto.Message.StickerPackMessage.Sticker.Audio.encode(message.audio, writer.uint32(/* id 8, wireType 2 =*/66).fork(), q + 1).ldelim();
                     return writer;
                 };
 
@@ -177540,6 +179472,10 @@ $root.proto = (function() {
                             }
                         case 7: {
                                 message.premium = reader.int32();
+                                break;
+                            }
+                        case 8: {
+                                message.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.decode(reader, reader.uint32(), undefined, long + 1);
                                 break;
                             }
                         default:
@@ -177624,6 +179560,14 @@ $root.proto = (function() {
                         if (!$util.isInteger(message.premium))
                             return "premium: integer expected";
                     }
+                    if (message.audio != null && Object.hasOwnProperty.call(message, "audio")) {
+                        properties._audio = 1;
+                        {
+                            var error = $root.proto.Message.StickerPackMessage.Sticker.Audio.verify(message.audio, long + 1);
+                            if (error)
+                                return "audio." + error;
+                        }
+                    }
                     return null;
                 };
 
@@ -177664,6 +179608,11 @@ $root.proto = (function() {
                         message.mimetype = String(object.mimetype);
                     if (object.premium != null)
                         message.premium = object.premium | 0;
+                    if (object.audio != null) {
+                        if (!$util.isObject(object.audio))
+                            throw TypeError(".proto.Message.StickerPackMessage.Sticker.audio: object expected");
+                        message.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.fromObject(object.audio, long + 1);
+                    }
                     return message;
                 };
 
@@ -177721,6 +179670,11 @@ $root.proto = (function() {
                         if (options.oneofs)
                             object._premium = "premium";
                     }
+                    if (message.audio != null && Object.hasOwnProperty.call(message, "audio")) {
+                        object.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.toObject(message.audio, options, q + 1);
+                        if (options.oneofs)
+                            object._audio = "audio";
+                    }
                     return object;
                 };
 
@@ -177749,6 +179703,366 @@ $root.proto = (function() {
                     }
                     return typeUrlPrefix + "/proto.Message.StickerPackMessage.Sticker";
                 };
+
+                Sticker.Audio = (function() {
+
+                    /**
+                     * Properties of an Audio.
+                     * @memberof proto.Message.StickerPackMessage.Sticker
+                     * @interface IAudio
+                     * @property {string|null} [fileName] Audio fileName
+                     * @property {Uint8Array|null} [fileSha256] Audio fileSha256
+                     * @property {string|null} [mimetype] Audio mimetype
+                     * @property {Uint8Array|null} [waveform] Audio waveform
+                     */
+
+                    /**
+                     * Constructs a new Audio.
+                     * @memberof proto.Message.StickerPackMessage.Sticker
+                     * @classdesc Represents an Audio.
+                     * @implements IAudio
+                     * @constructor
+                     * @param {proto.Message.StickerPackMessage.Sticker.IAudio=} [properties] Properties to set
+                     */
+                    function Audio(properties) {
+                        if (properties)
+                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                    this[keys[i]] = properties[keys[i]];
+                    }
+
+                    /**
+                     * Audio fileName.
+                     * @member {string|null|undefined} fileName
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.fileName = null;
+
+                    /**
+                     * Audio fileSha256.
+                     * @member {Uint8Array|null|undefined} fileSha256
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.fileSha256 = null;
+
+                    /**
+                     * Audio mimetype.
+                     * @member {string|null|undefined} mimetype
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.mimetype = null;
+
+                    /**
+                     * Audio waveform.
+                     * @member {Uint8Array|null|undefined} waveform
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.waveform = null;
+
+                    // OneOf field names bound to virtual getters and setters
+                    var $oneOfFields;
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_fileName", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileName"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_fileSha256", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_mimetype", {
+                        get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_waveform", {
+                        get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    /**
+                     * Creates a new Audio instance using the specified properties.
+                     * @function create
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {proto.Message.StickerPackMessage.Sticker.IAudio=} [properties] Properties to set
+                     * @returns {proto.Message.StickerPackMessage.Sticker.Audio} Audio instance
+                     */
+                    Audio.create = function create(properties) {
+                        return new Audio(properties);
+                    };
+
+                    /**
+                     * Encodes the specified Audio message. Does not implicitly {@link proto.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @function encode
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {proto.Message.StickerPackMessage.Sticker.IAudio} message Audio message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    Audio.encode = function encode(message, writer, q) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        if (q === undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw Error("max depth exceeded");
+                        if (message.fileName != null && Object.hasOwnProperty.call(message, "fileName"))
+                            writer.uint32(/* id 1, wireType 2 =*/10).string(message.fileName);
+                        if (message.fileSha256 != null && Object.hasOwnProperty.call(message, "fileSha256"))
+                            writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.fileSha256);
+                        if (message.mimetype != null && Object.hasOwnProperty.call(message, "mimetype"))
+                            writer.uint32(/* id 3, wireType 2 =*/26).string(message.mimetype);
+                        if (message.waveform != null && Object.hasOwnProperty.call(message, "waveform"))
+                            writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.waveform);
+                        return writer;
+                    };
+
+                    /**
+                     * Encodes the specified Audio message, length delimited. Does not implicitly {@link proto.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {proto.Message.StickerPackMessage.Sticker.IAudio} message Audio message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    Audio.encodeDelimited = function encodeDelimited(message, writer) {
+                        return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+                    };
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {proto.Message.StickerPackMessage.Sticker.Audio} Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    Audio.decode = function decode(reader, length, error, long) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        if (long === undefined)
+                            long = 0;
+                        if (long > $Reader.recursionLimit)
+                            throw Error("maximum nesting depth exceeded");
+                        var end, message;
+                        if (length === undefined)
+                            end = reader.len;
+                        else {
+                            end = reader.pos + length;
+                            if (end > reader.len)
+                                throw RangeError("index out of range");
+                            length = reader.len;
+                            reader.len = end;
+                        }
+                        message = new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+                        while (reader.pos < end) {
+                            var tag = reader.uint32();
+                            if (tag === error)
+                                break;
+                            switch (tag >>> 3) {
+                            case 1: {
+                                    message.fileName = reader.string();
+                                    break;
+                                }
+                            case 2: {
+                                    message.fileSha256 = reader.bytes();
+                                    break;
+                                }
+                            case 3: {
+                                    message.mimetype = reader.string();
+                                    break;
+                                }
+                            case 4: {
+                                    message.waveform = reader.bytes();
+                                    break;
+                                }
+                            default:
+                                reader.skipType(tag & 7, long);
+                                break;
+                            }
+                        }
+                        if (length !== undefined) {
+                            if (reader.pos !== end)
+                                throw RangeError("index out of range");
+                            reader.len = length;
+                        }
+                        return message;
+                    };
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {proto.Message.StickerPackMessage.Sticker.Audio} Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    Audio.decodeDelimited = function decodeDelimited(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+
+                    /**
+                     * Verifies an Audio message.
+                     * @function verify
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    Audio.verify = function verify(message, long) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        if (long === undefined)
+                            long = 0;
+                        if (long > $util.recursionLimit)
+                            return "maximum nesting depth exceeded";
+                        var properties = {};
+                        if (message.fileName != null && Object.hasOwnProperty.call(message, "fileName")) {
+                            properties._fileName = 1;
+                            if (!$util.isString(message.fileName))
+                                return "fileName: string expected";
+                        }
+                        if (message.fileSha256 != null && Object.hasOwnProperty.call(message, "fileSha256")) {
+                            properties._fileSha256 = 1;
+                            if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
+                                return "fileSha256: buffer expected";
+                        }
+                        if (message.mimetype != null && Object.hasOwnProperty.call(message, "mimetype")) {
+                            properties._mimetype = 1;
+                            if (!$util.isString(message.mimetype))
+                                return "mimetype: string expected";
+                        }
+                        if (message.waveform != null && Object.hasOwnProperty.call(message, "waveform")) {
+                            properties._waveform = 1;
+                            if (!(message.waveform && typeof message.waveform.length === "number" || $util.isString(message.waveform)))
+                                return "waveform: buffer expected";
+                        }
+                        return null;
+                    };
+
+                    /**
+                     * Creates an Audio message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {proto.Message.StickerPackMessage.Sticker.Audio} Audio
+                     */
+                    Audio.fromObject = function fromObject(object, long) {
+                        if (object instanceof $root.proto.Message.StickerPackMessage.Sticker.Audio)
+                            return object;
+                        if (!$util.isObject(object))
+                            throw TypeError(".proto.Message.StickerPackMessage.Sticker.Audio: object expected");
+                        if (long === undefined)
+                            long = 0;
+                        if (long > $util.recursionLimit)
+                            throw Error("maximum nesting depth exceeded");
+                        var message = new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+                        if (object.fileName != null)
+                            message.fileName = String(object.fileName);
+                        if (object.fileSha256 != null)
+                            if (typeof object.fileSha256 === "string")
+                                $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
+                            else if (object.fileSha256.length >= 0)
+                                message.fileSha256 = object.fileSha256;
+                        if (object.mimetype != null)
+                            message.mimetype = String(object.mimetype);
+                        if (object.waveform != null)
+                            if (typeof object.waveform === "string")
+                                $util.base64.decode(object.waveform, message.waveform = $util.newBuffer($util.base64.length(object.waveform)), 0);
+                            else if (object.waveform.length >= 0)
+                                message.waveform = object.waveform;
+                        return message;
+                    };
+
+                    /**
+                     * Creates a plain object from an Audio message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {proto.Message.StickerPackMessage.Sticker.Audio} message Audio
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    Audio.toObject = function toObject(message, options, q) {
+                        if (!options)
+                            options = {};
+                        if (q === undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw Error("max depth exceeded");
+                        var object = {};
+                        if (message.fileName != null && Object.hasOwnProperty.call(message, "fileName")) {
+                            object.fileName = message.fileName;
+                            if (options.oneofs)
+                                object._fileName = "fileName";
+                        }
+                        if (message.fileSha256 != null && Object.hasOwnProperty.call(message, "fileSha256")) {
+                            object.fileSha256 = options.bytes === String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === Array ? Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
+                            if (options.oneofs)
+                                object._fileSha256 = "fileSha256";
+                        }
+                        if (message.mimetype != null && Object.hasOwnProperty.call(message, "mimetype")) {
+                            object.mimetype = message.mimetype;
+                            if (options.oneofs)
+                                object._mimetype = "mimetype";
+                        }
+                        if (message.waveform != null && Object.hasOwnProperty.call(message, "waveform")) {
+                            object.waveform = options.bytes === String ? $util.base64.encode(message.waveform, 0, message.waveform.length) : options.bytes === Array ? Array.prototype.slice.call(message.waveform) : message.waveform;
+                            if (options.oneofs)
+                                object._waveform = "waveform";
+                        }
+                        return object;
+                    };
+
+                    /**
+                     * Converts this Audio to JSON.
+                     * @function toJSON
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    Audio.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+
+                    /**
+                     * Gets the default type url for Audio
+                     * @function getTypeUrl
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns {string} The default type url
+                     */
+                    Audio.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                        if (typeUrlPrefix === undefined) {
+                            typeUrlPrefix = "type.googleapis.com";
+                        }
+                        return typeUrlPrefix + "/proto.Message.StickerPackMessage.Sticker.Audio";
+                    };
+
+                    return Audio;
+                })();
 
                 return Sticker;
             })();
@@ -183706,6 +186020,7 @@ $root.proto = (function() {
                 case 22:
                 case 23:
                 case 24:
+                case 25:
                     break;
                 }
             }
@@ -183850,6 +186165,10 @@ $root.proto = (function() {
             case 24:
                 message.associationType = 24;
                 break;
+            case "STREAMED_HEVC_VIDEO_DUAL_UPLOAD":
+            case 25:
+                message.associationType = 25;
+                break;
             }
             if (object.parentMessageKey != null) {
                 if (!$util.isObject(object.parentMessageKey))
@@ -183951,6 +186270,7 @@ $root.proto = (function() {
          * @property {number} STREAMED_HD_VIDEO_DUAL_UPLOAD=22 STREAMED_HD_VIDEO_DUAL_UPLOAD value
          * @property {number} ORIGINAL_VIDEO_DUAL_UPLOAD=23 ORIGINAL_VIDEO_DUAL_UPLOAD value
          * @property {number} ORIGINAL_IMAGE_DUAL_UPLOAD=24 ORIGINAL_IMAGE_DUAL_UPLOAD value
+         * @property {number} STREAMED_HEVC_VIDEO_DUAL_UPLOAD=25 STREAMED_HEVC_VIDEO_DUAL_UPLOAD value
          */
         MessageAssociation.AssociationType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -183979,6 +186299,7 @@ $root.proto = (function() {
             values[valuesById[22] = "STREAMED_HD_VIDEO_DUAL_UPLOAD"] = 22;
             values[valuesById[23] = "ORIGINAL_VIDEO_DUAL_UPLOAD"] = 23;
             values[valuesById[24] = "ORIGINAL_IMAGE_DUAL_UPLOAD"] = 24;
+            values[valuesById[25] = "STREAMED_HEVC_VIDEO_DUAL_UPLOAD"] = 25;
             return values;
         })();
 
@@ -184012,6 +186333,7 @@ $root.proto = (function() {
          * @property {Uint8Array|null} [associatedPrimaryIdentityKey] MessageContextInfo associatedPrimaryIdentityKey
          * @property {string|null} [teeContextAnchorMessageId] MessageContextInfo teeContextAnchorMessageId
          * @property {proto.IACP2Setting|null} [acp2Setting] MessageContextInfo acp2Setting
+         * @property {proto.Message.IChatModeFutureProof|null} [chatModeFutureProof] MessageContextInfo chatModeFutureProof
          */
 
         /**
@@ -184198,6 +186520,14 @@ $root.proto = (function() {
          */
         MessageContextInfo.prototype.acp2Setting = null;
 
+        /**
+         * MessageContextInfo chatModeFutureProof.
+         * @member {proto.Message.IChatModeFutureProof|null|undefined} chatModeFutureProof
+         * @memberof proto.MessageContextInfo
+         * @instance
+         */
+        MessageContextInfo.prototype.chatModeFutureProof = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -184321,6 +186651,12 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MessageContextInfo.prototype, "_chatModeFutureProof", {
+            get: $util.oneOfGetter($oneOfFields = ["chatModeFutureProof"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MessageContextInfo instance using the specified properties.
          * @function create
@@ -184392,6 +186728,8 @@ $root.proto = (function() {
                 writer.uint32(/* id 20, wireType 2 =*/162).string(message.teeContextAnchorMessageId);
             if (message.acp2Setting != null && Object.hasOwnProperty.call(message, "acp2Setting"))
                 $root.proto.ACP2Setting.encode(message.acp2Setting, writer.uint32(/* id 21, wireType 2 =*/170).fork(), q + 1).ldelim();
+            if (message.chatModeFutureProof != null && Object.hasOwnProperty.call(message, "chatModeFutureProof"))
+                $root.proto.Message.ChatModeFutureProof.encode(message.chatModeFutureProof, writer.uint32(/* id 23, wireType 2 =*/186).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -184526,6 +186864,10 @@ $root.proto = (function() {
                     }
                 case 21: {
                         message.acp2Setting = $root.proto.ACP2Setting.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 23: {
+                        message.chatModeFutureProof = $root.proto.Message.ChatModeFutureProof.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -184713,6 +187055,14 @@ $root.proto = (function() {
                         return "acp2Setting." + error;
                 }
             }
+            if (message.chatModeFutureProof != null && Object.hasOwnProperty.call(message, "chatModeFutureProof")) {
+                properties._chatModeFutureProof = 1;
+                {
+                    var error = $root.proto.Message.ChatModeFutureProof.verify(message.chatModeFutureProof, long + 1);
+                    if (error)
+                        return "chatModeFutureProof." + error;
+                }
+            }
             return null;
         };
 
@@ -184848,6 +187198,11 @@ $root.proto = (function() {
                     throw TypeError(".proto.MessageContextInfo.acp2Setting: object expected");
                 message.acp2Setting = $root.proto.ACP2Setting.fromObject(object.acp2Setting, long + 1);
             }
+            if (object.chatModeFutureProof != null) {
+                if (!$util.isObject(object.chatModeFutureProof))
+                    throw TypeError(".proto.MessageContextInfo.chatModeFutureProof: object expected");
+                message.chatModeFutureProof = $root.proto.Message.ChatModeFutureProof.fromObject(object.chatModeFutureProof, long + 1);
+            }
             return message;
         };
 
@@ -184974,6 +187329,11 @@ $root.proto = (function() {
                 object.acp2Setting = $root.proto.ACP2Setting.toObject(message.acp2Setting, options, q + 1);
                 if (options.oneofs)
                     object._acp2Setting = "acp2Setting";
+            }
+            if (message.chatModeFutureProof != null && Object.hasOwnProperty.call(message, "chatModeFutureProof")) {
+                object.chatModeFutureProof = $root.proto.Message.ChatModeFutureProof.toObject(message.chatModeFutureProof, options, q + 1);
+                if (options.oneofs)
+                    object._chatModeFutureProof = "chatModeFutureProof";
             }
             return object;
         };
@@ -186104,6 +188464,8 @@ $root.proto = (function() {
          * @property {string|null} [sharableEventInviteLocationName] MsgOpaqueData sharableEventInviteLocationName
          * @property {string|null} [sharableEventInviteCoverImageHandle] MsgOpaqueData sharableEventInviteCoverImageHandle
          * @property {number|Long|null} [sharableEventInviteLastUpdatedTsUsec] MsgOpaqueData sharableEventInviteLastUpdatedTsUsec
+         * @property {proto.MsgOpaqueData.IReportingTokenContentInfo|null} [reportingTokenContentInfo] MsgOpaqueData reportingTokenContentInfo
+         * @property {boolean|null} [pollShuffleOptions] MsgOpaqueData pollShuffleOptions
          */
 
         /**
@@ -186626,6 +188988,22 @@ $root.proto = (function() {
          */
         MsgOpaqueData.prototype.sharableEventInviteLastUpdatedTsUsec = null;
 
+        /**
+         * MsgOpaqueData reportingTokenContentInfo.
+         * @member {proto.MsgOpaqueData.IReportingTokenContentInfo|null|undefined} reportingTokenContentInfo
+         * @memberof proto.MsgOpaqueData
+         * @instance
+         */
+        MsgOpaqueData.prototype.reportingTokenContentInfo = null;
+
+        /**
+         * MsgOpaqueData pollShuffleOptions.
+         * @member {boolean|null|undefined} pollShuffleOptions
+         * @memberof proto.MsgOpaqueData
+         * @instance
+         */
+        MsgOpaqueData.prototype.pollShuffleOptions = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -187001,6 +189379,18 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_reportingTokenContentInfo", {
+            get: $util.oneOfGetter($oneOfFields = ["reportingTokenContentInfo"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_pollShuffleOptions", {
+            get: $util.oneOfGetter($oneOfFields = ["pollShuffleOptions"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @function create
@@ -187156,6 +189546,10 @@ $root.proto = (function() {
                 writer.uint32(/* id 67, wireType 2 =*/538).string(message.sharableEventInviteCoverImageHandle);
             if (message.sharableEventInviteLastUpdatedTsUsec != null && Object.hasOwnProperty.call(message, "sharableEventInviteLastUpdatedTsUsec"))
                 writer.uint32(/* id 68, wireType 0 =*/544).int64(message.sharableEventInviteLastUpdatedTsUsec);
+            if (message.reportingTokenContentInfo != null && Object.hasOwnProperty.call(message, "reportingTokenContentInfo"))
+                $root.proto.MsgOpaqueData.ReportingTokenContentInfo.encode(message.reportingTokenContentInfo, writer.uint32(/* id 69, wireType 2 =*/554).fork(), q + 1).ldelim();
+            if (message.pollShuffleOptions != null && Object.hasOwnProperty.call(message, "pollShuffleOptions"))
+                writer.uint32(/* id 70, wireType 0 =*/560).bool(message.pollShuffleOptions);
             return writer;
         };
 
@@ -187458,6 +189852,14 @@ $root.proto = (function() {
                     }
                 case 68: {
                         message.sharableEventInviteLastUpdatedTsUsec = reader.int64();
+                        break;
+                    }
+                case 69: {
+                        message.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 70: {
+                        message.pollShuffleOptions = reader.bool();
                         break;
                     }
                 default:
@@ -187847,6 +190249,19 @@ $root.proto = (function() {
                 if (!$util.isInteger(message.sharableEventInviteLastUpdatedTsUsec) && !(message.sharableEventInviteLastUpdatedTsUsec && $util.isInteger(message.sharableEventInviteLastUpdatedTsUsec.low) && $util.isInteger(message.sharableEventInviteLastUpdatedTsUsec.high)))
                     return "sharableEventInviteLastUpdatedTsUsec: integer|Long expected";
             }
+            if (message.reportingTokenContentInfo != null && Object.hasOwnProperty.call(message, "reportingTokenContentInfo")) {
+                properties._reportingTokenContentInfo = 1;
+                {
+                    var error = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.verify(message.reportingTokenContentInfo, long + 1);
+                    if (error)
+                        return "reportingTokenContentInfo." + error;
+                }
+            }
+            if (message.pollShuffleOptions != null && Object.hasOwnProperty.call(message, "pollShuffleOptions")) {
+                properties._pollShuffleOptions = 1;
+                if (typeof message.pollShuffleOptions !== "boolean")
+                    return "pollShuffleOptions: boolean expected";
+            }
             return null;
         };
 
@@ -188122,6 +190537,13 @@ $root.proto = (function() {
                     message.sharableEventInviteLastUpdatedTsUsec = object.sharableEventInviteLastUpdatedTsUsec;
                 else if (typeof object.sharableEventInviteLastUpdatedTsUsec === "object")
                     message.sharableEventInviteLastUpdatedTsUsec = new $util.LongBits(object.sharableEventInviteLastUpdatedTsUsec.low >>> 0, object.sharableEventInviteLastUpdatedTsUsec.high >>> 0).toNumber();
+            if (object.reportingTokenContentInfo != null) {
+                if (!$util.isObject(object.reportingTokenContentInfo))
+                    throw TypeError(".proto.MsgOpaqueData.reportingTokenContentInfo: object expected");
+                message.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.fromObject(object.reportingTokenContentInfo, long + 1);
+            }
+            if (object.pollShuffleOptions != null)
+                message.pollShuffleOptions = Boolean(object.pollShuffleOptions);
             return message;
         };
 
@@ -188493,6 +190915,16 @@ $root.proto = (function() {
                     object.sharableEventInviteLastUpdatedTsUsec = options.longs === String ? $util.Long.prototype.toString.call(message.sharableEventInviteLastUpdatedTsUsec) : options.longs === Number ? new $util.LongBits(message.sharableEventInviteLastUpdatedTsUsec.low >>> 0, message.sharableEventInviteLastUpdatedTsUsec.high >>> 0).toNumber() : message.sharableEventInviteLastUpdatedTsUsec;
                 if (options.oneofs)
                     object._sharableEventInviteLastUpdatedTsUsec = "sharableEventInviteLastUpdatedTsUsec";
+            }
+            if (message.reportingTokenContentInfo != null && Object.hasOwnProperty.call(message, "reportingTokenContentInfo")) {
+                object.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.toObject(message.reportingTokenContentInfo, options, q + 1);
+                if (options.oneofs)
+                    object._reportingTokenContentInfo = "reportingTokenContentInfo";
+            }
+            if (message.pollShuffleOptions != null && Object.hasOwnProperty.call(message, "pollShuffleOptions")) {
+                object.pollShuffleOptions = message.pollShuffleOptions;
+                if (options.oneofs)
+                    object._pollShuffleOptions = "pollShuffleOptions";
             }
             return object;
         };
@@ -190623,6 +193055,7 @@ $root.proto = (function() {
              * @property {string|null} [addOptionMsgKey] PollOption addOptionMsgKey
              * @property {number|null} [localId] PollOption localId
              * @property {number|null} [addOptionMsgT] PollOption addOptionMsgT
+             * @property {number|null} [authoredIndex] PollOption authoredIndex
              */
 
             /**
@@ -190680,6 +193113,14 @@ $root.proto = (function() {
              */
             PollOption.prototype.addOptionMsgT = null;
 
+            /**
+             * PollOption authoredIndex.
+             * @member {number|null|undefined} authoredIndex
+             * @memberof proto.MsgOpaqueData.PollOption
+             * @instance
+             */
+            PollOption.prototype.authoredIndex = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -190710,6 +193151,12 @@ $root.proto = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(PollOption.prototype, "_addOptionMsgT", {
                 get: $util.oneOfGetter($oneOfFields = ["addOptionMsgT"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOption.prototype, "_authoredIndex", {
+                get: $util.oneOfGetter($oneOfFields = ["authoredIndex"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -190751,6 +193198,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.localId);
                 if (message.addOptionMsgT != null && Object.hasOwnProperty.call(message, "addOptionMsgT"))
                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.addOptionMsgT);
+                if (message.authoredIndex != null && Object.hasOwnProperty.call(message, "authoredIndex"))
+                    writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.authoredIndex);
                 return writer;
             };
 
@@ -190819,6 +193268,10 @@ $root.proto = (function() {
                         }
                     case 5: {
                             message.addOptionMsgT = reader.uint32();
+                            break;
+                        }
+                    case 6: {
+                            message.authoredIndex = reader.uint32();
                             break;
                         }
                     default:
@@ -190891,6 +193344,11 @@ $root.proto = (function() {
                     if (!$util.isInteger(message.addOptionMsgT))
                         return "addOptionMsgT: integer expected";
                 }
+                if (message.authoredIndex != null && Object.hasOwnProperty.call(message, "authoredIndex")) {
+                    properties._authoredIndex = 1;
+                    if (!$util.isInteger(message.authoredIndex))
+                        return "authoredIndex: integer expected";
+                }
                 return null;
             };
 
@@ -190922,6 +193380,8 @@ $root.proto = (function() {
                     message.localId = object.localId >>> 0;
                 if (object.addOptionMsgT != null)
                     message.addOptionMsgT = object.addOptionMsgT >>> 0;
+                if (object.authoredIndex != null)
+                    message.authoredIndex = object.authoredIndex >>> 0;
                 return message;
             };
 
@@ -190966,6 +193426,11 @@ $root.proto = (function() {
                     object.addOptionMsgT = message.addOptionMsgT;
                     if (options.oneofs)
                         object._addOptionMsgT = "addOptionMsgT";
+                }
+                if (message.authoredIndex != null && Object.hasOwnProperty.call(message, "authoredIndex")) {
+                    object.authoredIndex = message.authoredIndex;
+                    if (options.oneofs)
+                        object._authoredIndex = "authoredIndex";
                 }
                 return object;
             };
@@ -191568,6 +194033,297 @@ $root.proto = (function() {
             };
 
             return PollVotesSnapshot;
+        })();
+
+        MsgOpaqueData.ReportingTokenContentInfo = (function() {
+
+            /**
+             * Properties of a ReportingTokenContentInfo.
+             * @memberof proto.MsgOpaqueData
+             * @interface IReportingTokenContentInfo
+             * @property {Uint8Array|null} [content] ReportingTokenContentInfo content
+             * @property {number|null} [version] ReportingTokenContentInfo version
+             */
+
+            /**
+             * Constructs a new ReportingTokenContentInfo.
+             * @memberof proto.MsgOpaqueData
+             * @classdesc Represents a ReportingTokenContentInfo.
+             * @implements IReportingTokenContentInfo
+             * @constructor
+             * @param {proto.MsgOpaqueData.IReportingTokenContentInfo=} [properties] Properties to set
+             */
+            function ReportingTokenContentInfo(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * ReportingTokenContentInfo content.
+             * @member {Uint8Array|null|undefined} content
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @instance
+             */
+            ReportingTokenContentInfo.prototype.content = null;
+
+            /**
+             * ReportingTokenContentInfo version.
+             * @member {number|null|undefined} version
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @instance
+             */
+            ReportingTokenContentInfo.prototype.version = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ReportingTokenContentInfo.prototype, "_content", {
+                get: $util.oneOfGetter($oneOfFields = ["content"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ReportingTokenContentInfo.prototype, "_version", {
+                get: $util.oneOfGetter($oneOfFields = ["version"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new ReportingTokenContentInfo instance using the specified properties.
+             * @function create
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {proto.MsgOpaqueData.IReportingTokenContentInfo=} [properties] Properties to set
+             * @returns {proto.MsgOpaqueData.ReportingTokenContentInfo} ReportingTokenContentInfo instance
+             */
+            ReportingTokenContentInfo.create = function create(properties) {
+                return new ReportingTokenContentInfo(properties);
+            };
+
+            /**
+             * Encodes the specified ReportingTokenContentInfo message. Does not implicitly {@link proto.MsgOpaqueData.ReportingTokenContentInfo.verify|verify} messages.
+             * @function encode
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {proto.MsgOpaqueData.IReportingTokenContentInfo} message ReportingTokenContentInfo message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ReportingTokenContentInfo.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.content != null && Object.hasOwnProperty.call(message, "content"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.content);
+                if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.version);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified ReportingTokenContentInfo message, length delimited. Does not implicitly {@link proto.MsgOpaqueData.ReportingTokenContentInfo.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {proto.MsgOpaqueData.IReportingTokenContentInfo} message ReportingTokenContentInfo message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ReportingTokenContentInfo.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+            };
+
+            /**
+             * Decodes a ReportingTokenContentInfo message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.MsgOpaqueData.ReportingTokenContentInfo} ReportingTokenContentInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ReportingTokenContentInfo.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.proto.MsgOpaqueData.ReportingTokenContentInfo();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.content = reader.bytes();
+                            break;
+                        }
+                    case 2: {
+                            message.version = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a ReportingTokenContentInfo message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.MsgOpaqueData.ReportingTokenContentInfo} ReportingTokenContentInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ReportingTokenContentInfo.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a ReportingTokenContentInfo message.
+             * @function verify
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ReportingTokenContentInfo.verify = function verify(message, long) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    return "maximum nesting depth exceeded";
+                var properties = {};
+                if (message.content != null && Object.hasOwnProperty.call(message, "content")) {
+                    properties._content = 1;
+                    if (!(message.content && typeof message.content.length === "number" || $util.isString(message.content)))
+                        return "content: buffer expected";
+                }
+                if (message.version != null && Object.hasOwnProperty.call(message, "version")) {
+                    properties._version = 1;
+                    if (!$util.isInteger(message.version))
+                        return "version: integer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a ReportingTokenContentInfo message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.MsgOpaqueData.ReportingTokenContentInfo} ReportingTokenContentInfo
+             */
+            ReportingTokenContentInfo.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.proto.MsgOpaqueData.ReportingTokenContentInfo)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".proto.MsgOpaqueData.ReportingTokenContentInfo: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var message = new $root.proto.MsgOpaqueData.ReportingTokenContentInfo();
+                if (object.content != null)
+                    if (typeof object.content === "string")
+                        $util.base64.decode(object.content, message.content = $util.newBuffer($util.base64.length(object.content)), 0);
+                    else if (object.content.length >= 0)
+                        message.content = object.content;
+                if (object.version != null)
+                    message.version = object.version >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a ReportingTokenContentInfo message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {proto.MsgOpaqueData.ReportingTokenContentInfo} message ReportingTokenContentInfo
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ReportingTokenContentInfo.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var object = {};
+                if (message.content != null && Object.hasOwnProperty.call(message, "content")) {
+                    object.content = options.bytes === String ? $util.base64.encode(message.content, 0, message.content.length) : options.bytes === Array ? Array.prototype.slice.call(message.content) : message.content;
+                    if (options.oneofs)
+                        object._content = "content";
+                }
+                if (message.version != null && Object.hasOwnProperty.call(message, "version")) {
+                    object.version = message.version;
+                    if (options.oneofs)
+                        object._version = "version";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this ReportingTokenContentInfo to JSON.
+             * @function toJSON
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ReportingTokenContentInfo.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for ReportingTokenContentInfo
+             * @function getTypeUrl
+             * @memberof proto.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            ReportingTokenContentInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.MsgOpaqueData.ReportingTokenContentInfo";
+            };
+
+            return ReportingTokenContentInfo;
         })();
 
         return MsgOpaqueData;
@@ -197025,6 +199781,452 @@ $root.proto = (function() {
         })();
 
         return PaymentBackground;
+    })();
+
+    proto.PaymentGift = (function() {
+
+        /**
+         * Properties of a PaymentGift.
+         * @memberof proto
+         * @interface IPaymentGift
+         * @property {number|null} [version] PaymentGift version
+         * @property {string|null} [look] PaymentGift look
+         * @property {number|null} [design] PaymentGift design
+         * @property {number|Long|null} [seed] PaymentGift seed
+         * @property {proto.PaymentGift.Occasion|null} [occasion] PaymentGift occasion
+         */
+
+        /**
+         * Constructs a new PaymentGift.
+         * @memberof proto
+         * @classdesc Represents a PaymentGift.
+         * @implements IPaymentGift
+         * @constructor
+         * @param {proto.IPaymentGift=} [properties] Properties to set
+         */
+        function PaymentGift(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * PaymentGift version.
+         * @member {number|null|undefined} version
+         * @memberof proto.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.version = null;
+
+        /**
+         * PaymentGift look.
+         * @member {string|null|undefined} look
+         * @memberof proto.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.look = null;
+
+        /**
+         * PaymentGift design.
+         * @member {number|null|undefined} design
+         * @memberof proto.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.design = null;
+
+        /**
+         * PaymentGift seed.
+         * @member {number|Long|null|undefined} seed
+         * @memberof proto.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.seed = null;
+
+        /**
+         * PaymentGift occasion.
+         * @member {proto.PaymentGift.Occasion|null|undefined} occasion
+         * @memberof proto.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.occasion = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_version", {
+            get: $util.oneOfGetter($oneOfFields = ["version"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_look", {
+            get: $util.oneOfGetter($oneOfFields = ["look"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_design", {
+            get: $util.oneOfGetter($oneOfFields = ["design"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_seed", {
+            get: $util.oneOfGetter($oneOfFields = ["seed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_occasion", {
+            get: $util.oneOfGetter($oneOfFields = ["occasion"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new PaymentGift instance using the specified properties.
+         * @function create
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {proto.IPaymentGift=} [properties] Properties to set
+         * @returns {proto.PaymentGift} PaymentGift instance
+         */
+        PaymentGift.create = function create(properties) {
+            return new PaymentGift(properties);
+        };
+
+        /**
+         * Encodes the specified PaymentGift message. Does not implicitly {@link proto.PaymentGift.verify|verify} messages.
+         * @function encode
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {proto.IPaymentGift} message PaymentGift message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PaymentGift.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.version);
+            if (message.look != null && Object.hasOwnProperty.call(message, "look"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.look);
+            if (message.design != null && Object.hasOwnProperty.call(message, "design"))
+                writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.design);
+            if (message.seed != null && Object.hasOwnProperty.call(message, "seed"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.seed);
+            if (message.occasion != null && Object.hasOwnProperty.call(message, "occasion"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.occasion);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PaymentGift message, length delimited. Does not implicitly {@link proto.PaymentGift.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {proto.IPaymentGift} message PaymentGift message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PaymentGift.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a PaymentGift message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.PaymentGift} PaymentGift
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PaymentGift.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.PaymentGift();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.version = reader.uint32();
+                        break;
+                    }
+                case 2: {
+                        message.look = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.design = reader.uint32();
+                        break;
+                    }
+                case 4: {
+                        message.seed = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.occasion = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a PaymentGift message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.PaymentGift} PaymentGift
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PaymentGift.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a PaymentGift message.
+         * @function verify
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PaymentGift.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            var properties = {};
+            if (message.version != null && Object.hasOwnProperty.call(message, "version")) {
+                properties._version = 1;
+                if (!$util.isInteger(message.version))
+                    return "version: integer expected";
+            }
+            if (message.look != null && Object.hasOwnProperty.call(message, "look")) {
+                properties._look = 1;
+                if (!$util.isString(message.look))
+                    return "look: string expected";
+            }
+            if (message.design != null && Object.hasOwnProperty.call(message, "design")) {
+                properties._design = 1;
+                if (!$util.isInteger(message.design))
+                    return "design: integer expected";
+            }
+            if (message.seed != null && Object.hasOwnProperty.call(message, "seed")) {
+                properties._seed = 1;
+                if (!$util.isInteger(message.seed) && !(message.seed && $util.isInteger(message.seed.low) && $util.isInteger(message.seed.high)))
+                    return "seed: integer|Long expected";
+            }
+            if (message.occasion != null && Object.hasOwnProperty.call(message, "occasion")) {
+                properties._occasion = 1;
+                switch (message.occasion) {
+                default:
+                    return "occasion: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                    break;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a PaymentGift message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.PaymentGift} PaymentGift
+         */
+        PaymentGift.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.PaymentGift)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.PaymentGift: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var message = new $root.proto.PaymentGift();
+            if (object.version != null)
+                message.version = object.version >>> 0;
+            if (object.look != null)
+                message.look = String(object.look);
+            if (object.design != null)
+                message.design = object.design >>> 0;
+            if (object.seed != null)
+                if ($util.Long)
+                    message.seed = $util.Long.fromValue(object.seed, false);
+                else if (typeof object.seed === "string")
+                    message.seed = parseInt(object.seed, 10);
+                else if (typeof object.seed === "number")
+                    message.seed = object.seed;
+                else if (typeof object.seed === "object")
+                    message.seed = new $util.LongBits(object.seed.low >>> 0, object.seed.high >>> 0).toNumber();
+            switch (object.occasion) {
+            default:
+                if (typeof object.occasion === "number") {
+                    message.occasion = object.occasion;
+                    break;
+                }
+                break;
+            case "UNKNOWN":
+            case 0:
+                message.occasion = 0;
+                break;
+            case "BIRTHDAY":
+            case 1:
+                message.occasion = 1;
+                break;
+            case "NEW_YEAR":
+            case 2:
+                message.occasion = 2;
+                break;
+            case "CHRISTMAS":
+            case 3:
+                message.occasion = 3;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PaymentGift message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {proto.PaymentGift} message PaymentGift
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PaymentGift.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var object = {};
+            if (message.version != null && Object.hasOwnProperty.call(message, "version")) {
+                object.version = message.version;
+                if (options.oneofs)
+                    object._version = "version";
+            }
+            if (message.look != null && Object.hasOwnProperty.call(message, "look")) {
+                object.look = message.look;
+                if (options.oneofs)
+                    object._look = "look";
+            }
+            if (message.design != null && Object.hasOwnProperty.call(message, "design")) {
+                object.design = message.design;
+                if (options.oneofs)
+                    object._design = "design";
+            }
+            if (message.seed != null && Object.hasOwnProperty.call(message, "seed")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.seed = typeof message.seed === "number" ? BigInt(message.seed) : $util.Long.fromBits(message.seed.low >>> 0, message.seed.high >>> 0, false).toBigInt();
+                else if (typeof message.seed === "number")
+                    object.seed = options.longs === String ? String(message.seed) : message.seed;
+                else
+                    object.seed = options.longs === String ? $util.Long.prototype.toString.call(message.seed) : options.longs === Number ? new $util.LongBits(message.seed.low >>> 0, message.seed.high >>> 0).toNumber() : message.seed;
+                if (options.oneofs)
+                    object._seed = "seed";
+            }
+            if (message.occasion != null && Object.hasOwnProperty.call(message, "occasion")) {
+                object.occasion = options.enums === String ? $root.proto.PaymentGift.Occasion[message.occasion] === undefined ? message.occasion : $root.proto.PaymentGift.Occasion[message.occasion] : message.occasion;
+                if (options.oneofs)
+                    object._occasion = "occasion";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this PaymentGift to JSON.
+         * @function toJSON
+         * @memberof proto.PaymentGift
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PaymentGift.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for PaymentGift
+         * @function getTypeUrl
+         * @memberof proto.PaymentGift
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        PaymentGift.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.PaymentGift";
+        };
+
+        /**
+         * Occasion enum.
+         * @name proto.PaymentGift.Occasion
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} BIRTHDAY=1 BIRTHDAY value
+         * @property {number} NEW_YEAR=2 NEW_YEAR value
+         * @property {number} CHRISTMAS=3 CHRISTMAS value
+         */
+        PaymentGift.Occasion = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "BIRTHDAY"] = 1;
+            values[valuesById[2] = "NEW_YEAR"] = 2;
+            values[valuesById[3] = "CHRISTMAS"] = 3;
+            return values;
+        })();
+
+        return PaymentGift;
     })();
 
     proto.PaymentInfo = (function() {
@@ -215120,6 +218322,7 @@ $root.proto = (function() {
                     case 1:
                     case 2:
                     case 3:
+                    case 4:
                         break;
                     }
                 }
@@ -215166,6 +218369,10 @@ $root.proto = (function() {
                 case "HYPERNOVA_GLASSES":
                 case 3:
                     message.source = 3;
+                    break;
+                case "META_GLASSES":
+                case 4:
+                    message.source = 4;
                     break;
                 }
                 return message;
@@ -215230,6 +218437,7 @@ $root.proto = (function() {
              * @property {number} RAY_BAN_META_GLASSES=1 RAY_BAN_META_GLASSES value
              * @property {number} OAKLEY_META_GLASSES=2 OAKLEY_META_GLASSES value
              * @property {number} HYPERNOVA_GLASSES=3 HYPERNOVA_GLASSES value
+             * @property {number} META_GLASSES=4 META_GLASSES value
              */
             RLAttribution.Source = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
@@ -215237,6 +218445,7 @@ $root.proto = (function() {
                 values[valuesById[1] = "RAY_BAN_META_GLASSES"] = 1;
                 values[valuesById[2] = "OAKLEY_META_GLASSES"] = 2;
                 values[valuesById[3] = "HYPERNOVA_GLASSES"] = 3;
+                values[valuesById[4] = "META_GLASSES"] = 4;
                 return values;
             })();
 
@@ -215954,6 +219163,8 @@ $root.proto = (function() {
              * @property {string|null} [templateId] StatusTemplate templateId
              * @property {string|null} [templateName] StatusTemplate templateName
              * @property {string|null} [thumbnailUrl] StatusTemplate thumbnailUrl
+             * @property {boolean|null} [isAiGenerated] StatusTemplate isAiGenerated
+             * @property {string|null} [categoryId] StatusTemplate categoryId
              */
 
             /**
@@ -215995,6 +219206,22 @@ $root.proto = (function() {
              */
             StatusTemplate.prototype.thumbnailUrl = null;
 
+            /**
+             * StatusTemplate isAiGenerated.
+             * @member {boolean|null|undefined} isAiGenerated
+             * @memberof proto.StatusAttribution.StatusTemplate
+             * @instance
+             */
+            StatusTemplate.prototype.isAiGenerated = null;
+
+            /**
+             * StatusTemplate categoryId.
+             * @member {string|null|undefined} categoryId
+             * @memberof proto.StatusAttribution.StatusTemplate
+             * @instance
+             */
+            StatusTemplate.prototype.categoryId = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -216013,6 +219240,18 @@ $root.proto = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(StatusTemplate.prototype, "_thumbnailUrl", {
                 get: $util.oneOfGetter($oneOfFields = ["thumbnailUrl"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_isAiGenerated", {
+                get: $util.oneOfGetter($oneOfFields = ["isAiGenerated"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_categoryId", {
+                get: $util.oneOfGetter($oneOfFields = ["categoryId"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -216050,6 +219289,10 @@ $root.proto = (function() {
                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.templateName);
                 if (message.thumbnailUrl != null && Object.hasOwnProperty.call(message, "thumbnailUrl"))
                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.thumbnailUrl);
+                if (message.isAiGenerated != null && Object.hasOwnProperty.call(message, "isAiGenerated"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.isAiGenerated);
+                if (message.categoryId != null && Object.hasOwnProperty.call(message, "categoryId"))
+                    writer.uint32(/* id 5, wireType 2 =*/42).string(message.categoryId);
                 return writer;
             };
 
@@ -216112,6 +219355,14 @@ $root.proto = (function() {
                             message.thumbnailUrl = reader.string();
                             break;
                         }
+                    case 4: {
+                            message.isAiGenerated = reader.bool();
+                            break;
+                        }
+                    case 5: {
+                            message.categoryId = reader.string();
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7, long);
                         break;
@@ -216172,6 +219423,16 @@ $root.proto = (function() {
                     if (!$util.isString(message.thumbnailUrl))
                         return "thumbnailUrl: string expected";
                 }
+                if (message.isAiGenerated != null && Object.hasOwnProperty.call(message, "isAiGenerated")) {
+                    properties._isAiGenerated = 1;
+                    if (typeof message.isAiGenerated !== "boolean")
+                        return "isAiGenerated: boolean expected";
+                }
+                if (message.categoryId != null && Object.hasOwnProperty.call(message, "categoryId")) {
+                    properties._categoryId = 1;
+                    if (!$util.isString(message.categoryId))
+                        return "categoryId: string expected";
+                }
                 return null;
             };
 
@@ -216199,6 +219460,10 @@ $root.proto = (function() {
                     message.templateName = String(object.templateName);
                 if (object.thumbnailUrl != null)
                     message.thumbnailUrl = String(object.thumbnailUrl);
+                if (object.isAiGenerated != null)
+                    message.isAiGenerated = Boolean(object.isAiGenerated);
+                if (object.categoryId != null)
+                    message.categoryId = String(object.categoryId);
                 return message;
             };
 
@@ -216233,6 +219498,16 @@ $root.proto = (function() {
                     object.thumbnailUrl = message.thumbnailUrl;
                     if (options.oneofs)
                         object._thumbnailUrl = "thumbnailUrl";
+                }
+                if (message.isAiGenerated != null && Object.hasOwnProperty.call(message, "isAiGenerated")) {
+                    object.isAiGenerated = message.isAiGenerated;
+                    if (options.oneofs)
+                        object._isAiGenerated = "isAiGenerated";
+                }
+                if (message.categoryId != null && Object.hasOwnProperty.call(message, "categoryId")) {
+                    object.categoryId = message.categoryId;
+                    if (options.oneofs)
+                        object._categoryId = "categoryId";
                 }
                 return object;
             };
@@ -217262,6 +220537,594 @@ $root.proto = (function() {
         return StatusPixKey;
     })();
 
+    proto.StickerAudio = (function() {
+
+        /**
+         * Properties of a StickerAudio.
+         * @memberof proto
+         * @interface IStickerAudio
+         * @property {string|null} [url] StickerAudio url
+         * @property {string|null} [mimetype] StickerAudio mimetype
+         * @property {Uint8Array|null} [fileSha256] StickerAudio fileSha256
+         * @property {number|Long|null} [fileLength] StickerAudio fileLength
+         * @property {number|null} [seconds] StickerAudio seconds
+         * @property {Uint8Array|null} [mediaKey] StickerAudio mediaKey
+         * @property {Uint8Array|null} [fileEncSha256] StickerAudio fileEncSha256
+         * @property {string|null} [directPath] StickerAudio directPath
+         * @property {number|Long|null} [mediaKeyTimestamp] StickerAudio mediaKeyTimestamp
+         * @property {Uint8Array|null} [waveform] StickerAudio waveform
+         */
+
+        /**
+         * Constructs a new StickerAudio.
+         * @memberof proto
+         * @classdesc Represents a StickerAudio.
+         * @implements IStickerAudio
+         * @constructor
+         * @param {proto.IStickerAudio=} [properties] Properties to set
+         */
+        function StickerAudio(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * StickerAudio url.
+         * @member {string|null|undefined} url
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.url = null;
+
+        /**
+         * StickerAudio mimetype.
+         * @member {string|null|undefined} mimetype
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mimetype = null;
+
+        /**
+         * StickerAudio fileSha256.
+         * @member {Uint8Array|null|undefined} fileSha256
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileSha256 = null;
+
+        /**
+         * StickerAudio fileLength.
+         * @member {number|Long|null|undefined} fileLength
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileLength = null;
+
+        /**
+         * StickerAudio seconds.
+         * @member {number|null|undefined} seconds
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.seconds = null;
+
+        /**
+         * StickerAudio mediaKey.
+         * @member {Uint8Array|null|undefined} mediaKey
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mediaKey = null;
+
+        /**
+         * StickerAudio fileEncSha256.
+         * @member {Uint8Array|null|undefined} fileEncSha256
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileEncSha256 = null;
+
+        /**
+         * StickerAudio directPath.
+         * @member {string|null|undefined} directPath
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.directPath = null;
+
+        /**
+         * StickerAudio mediaKeyTimestamp.
+         * @member {number|Long|null|undefined} mediaKeyTimestamp
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mediaKeyTimestamp = null;
+
+        /**
+         * StickerAudio waveform.
+         * @member {Uint8Array|null|undefined} waveform
+         * @memberof proto.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.waveform = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_url", {
+            get: $util.oneOfGetter($oneOfFields = ["url"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mimetype", {
+            get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileSha256", {
+            get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileLength", {
+            get: $util.oneOfGetter($oneOfFields = ["fileLength"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_seconds", {
+            get: $util.oneOfGetter($oneOfFields = ["seconds"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mediaKey", {
+            get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileEncSha256", {
+            get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_directPath", {
+            get: $util.oneOfGetter($oneOfFields = ["directPath"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mediaKeyTimestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["mediaKeyTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_waveform", {
+            get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new StickerAudio instance using the specified properties.
+         * @function create
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {proto.IStickerAudio=} [properties] Properties to set
+         * @returns {proto.StickerAudio} StickerAudio instance
+         */
+        StickerAudio.create = function create(properties) {
+            return new StickerAudio(properties);
+        };
+
+        /**
+         * Encodes the specified StickerAudio message. Does not implicitly {@link proto.StickerAudio.verify|verify} messages.
+         * @function encode
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {proto.IStickerAudio} message StickerAudio message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StickerAudio.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.url != null && Object.hasOwnProperty.call(message, "url"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.url);
+            if (message.mimetype != null && Object.hasOwnProperty.call(message, "mimetype"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.mimetype);
+            if (message.fileSha256 != null && Object.hasOwnProperty.call(message, "fileSha256"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.fileSha256);
+            if (message.fileLength != null && Object.hasOwnProperty.call(message, "fileLength"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.fileLength);
+            if (message.seconds != null && Object.hasOwnProperty.call(message, "seconds"))
+                writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.seconds);
+            if (message.mediaKey != null && Object.hasOwnProperty.call(message, "mediaKey"))
+                writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.mediaKey);
+            if (message.fileEncSha256 != null && Object.hasOwnProperty.call(message, "fileEncSha256"))
+                writer.uint32(/* id 8, wireType 2 =*/66).bytes(message.fileEncSha256);
+            if (message.directPath != null && Object.hasOwnProperty.call(message, "directPath"))
+                writer.uint32(/* id 9, wireType 2 =*/74).string(message.directPath);
+            if (message.mediaKeyTimestamp != null && Object.hasOwnProperty.call(message, "mediaKeyTimestamp"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int64(message.mediaKeyTimestamp);
+            if (message.waveform != null && Object.hasOwnProperty.call(message, "waveform"))
+                writer.uint32(/* id 19, wireType 2 =*/154).bytes(message.waveform);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified StickerAudio message, length delimited. Does not implicitly {@link proto.StickerAudio.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {proto.IStickerAudio} message StickerAudio message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StickerAudio.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.StickerAudio} StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StickerAudio.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.StickerAudio();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.url = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.mimetype = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.fileSha256 = reader.bytes();
+                        break;
+                    }
+                case 4: {
+                        message.fileLength = reader.uint64();
+                        break;
+                    }
+                case 5: {
+                        message.seconds = reader.uint32();
+                        break;
+                    }
+                case 7: {
+                        message.mediaKey = reader.bytes();
+                        break;
+                    }
+                case 8: {
+                        message.fileEncSha256 = reader.bytes();
+                        break;
+                    }
+                case 9: {
+                        message.directPath = reader.string();
+                        break;
+                    }
+                case 10: {
+                        message.mediaKeyTimestamp = reader.int64();
+                        break;
+                    }
+                case 19: {
+                        message.waveform = reader.bytes();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.StickerAudio} StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StickerAudio.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a StickerAudio message.
+         * @function verify
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        StickerAudio.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            var properties = {};
+            if (message.url != null && Object.hasOwnProperty.call(message, "url")) {
+                properties._url = 1;
+                if (!$util.isString(message.url))
+                    return "url: string expected";
+            }
+            if (message.mimetype != null && Object.hasOwnProperty.call(message, "mimetype")) {
+                properties._mimetype = 1;
+                if (!$util.isString(message.mimetype))
+                    return "mimetype: string expected";
+            }
+            if (message.fileSha256 != null && Object.hasOwnProperty.call(message, "fileSha256")) {
+                properties._fileSha256 = 1;
+                if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
+                    return "fileSha256: buffer expected";
+            }
+            if (message.fileLength != null && Object.hasOwnProperty.call(message, "fileLength")) {
+                properties._fileLength = 1;
+                if (!$util.isInteger(message.fileLength) && !(message.fileLength && $util.isInteger(message.fileLength.low) && $util.isInteger(message.fileLength.high)))
+                    return "fileLength: integer|Long expected";
+            }
+            if (message.seconds != null && Object.hasOwnProperty.call(message, "seconds")) {
+                properties._seconds = 1;
+                if (!$util.isInteger(message.seconds))
+                    return "seconds: integer expected";
+            }
+            if (message.mediaKey != null && Object.hasOwnProperty.call(message, "mediaKey")) {
+                properties._mediaKey = 1;
+                if (!(message.mediaKey && typeof message.mediaKey.length === "number" || $util.isString(message.mediaKey)))
+                    return "mediaKey: buffer expected";
+            }
+            if (message.fileEncSha256 != null && Object.hasOwnProperty.call(message, "fileEncSha256")) {
+                properties._fileEncSha256 = 1;
+                if (!(message.fileEncSha256 && typeof message.fileEncSha256.length === "number" || $util.isString(message.fileEncSha256)))
+                    return "fileEncSha256: buffer expected";
+            }
+            if (message.directPath != null && Object.hasOwnProperty.call(message, "directPath")) {
+                properties._directPath = 1;
+                if (!$util.isString(message.directPath))
+                    return "directPath: string expected";
+            }
+            if (message.mediaKeyTimestamp != null && Object.hasOwnProperty.call(message, "mediaKeyTimestamp")) {
+                properties._mediaKeyTimestamp = 1;
+                if (!$util.isInteger(message.mediaKeyTimestamp) && !(message.mediaKeyTimestamp && $util.isInteger(message.mediaKeyTimestamp.low) && $util.isInteger(message.mediaKeyTimestamp.high)))
+                    return "mediaKeyTimestamp: integer|Long expected";
+            }
+            if (message.waveform != null && Object.hasOwnProperty.call(message, "waveform")) {
+                properties._waveform = 1;
+                if (!(message.waveform && typeof message.waveform.length === "number" || $util.isString(message.waveform)))
+                    return "waveform: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a StickerAudio message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.StickerAudio} StickerAudio
+         */
+        StickerAudio.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.StickerAudio)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.StickerAudio: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var message = new $root.proto.StickerAudio();
+            if (object.url != null)
+                message.url = String(object.url);
+            if (object.mimetype != null)
+                message.mimetype = String(object.mimetype);
+            if (object.fileSha256 != null)
+                if (typeof object.fileSha256 === "string")
+                    $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
+                else if (object.fileSha256.length >= 0)
+                    message.fileSha256 = object.fileSha256;
+            if (object.fileLength != null)
+                if ($util.Long)
+                    message.fileLength = $util.Long.fromValue(object.fileLength, true);
+                else if (typeof object.fileLength === "string")
+                    message.fileLength = parseInt(object.fileLength, 10);
+                else if (typeof object.fileLength === "number")
+                    message.fileLength = object.fileLength;
+                else if (typeof object.fileLength === "object")
+                    message.fileLength = new $util.LongBits(object.fileLength.low >>> 0, object.fileLength.high >>> 0).toNumber(true);
+            if (object.seconds != null)
+                message.seconds = object.seconds >>> 0;
+            if (object.mediaKey != null)
+                if (typeof object.mediaKey === "string")
+                    $util.base64.decode(object.mediaKey, message.mediaKey = $util.newBuffer($util.base64.length(object.mediaKey)), 0);
+                else if (object.mediaKey.length >= 0)
+                    message.mediaKey = object.mediaKey;
+            if (object.fileEncSha256 != null)
+                if (typeof object.fileEncSha256 === "string")
+                    $util.base64.decode(object.fileEncSha256, message.fileEncSha256 = $util.newBuffer($util.base64.length(object.fileEncSha256)), 0);
+                else if (object.fileEncSha256.length >= 0)
+                    message.fileEncSha256 = object.fileEncSha256;
+            if (object.directPath != null)
+                message.directPath = String(object.directPath);
+            if (object.mediaKeyTimestamp != null)
+                if ($util.Long)
+                    message.mediaKeyTimestamp = $util.Long.fromValue(object.mediaKeyTimestamp, false);
+                else if (typeof object.mediaKeyTimestamp === "string")
+                    message.mediaKeyTimestamp = parseInt(object.mediaKeyTimestamp, 10);
+                else if (typeof object.mediaKeyTimestamp === "number")
+                    message.mediaKeyTimestamp = object.mediaKeyTimestamp;
+                else if (typeof object.mediaKeyTimestamp === "object")
+                    message.mediaKeyTimestamp = new $util.LongBits(object.mediaKeyTimestamp.low >>> 0, object.mediaKeyTimestamp.high >>> 0).toNumber();
+            if (object.waveform != null)
+                if (typeof object.waveform === "string")
+                    $util.base64.decode(object.waveform, message.waveform = $util.newBuffer($util.base64.length(object.waveform)), 0);
+                else if (object.waveform.length >= 0)
+                    message.waveform = object.waveform;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a StickerAudio message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {proto.StickerAudio} message StickerAudio
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        StickerAudio.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var object = {};
+            if (message.url != null && Object.hasOwnProperty.call(message, "url")) {
+                object.url = message.url;
+                if (options.oneofs)
+                    object._url = "url";
+            }
+            if (message.mimetype != null && Object.hasOwnProperty.call(message, "mimetype")) {
+                object.mimetype = message.mimetype;
+                if (options.oneofs)
+                    object._mimetype = "mimetype";
+            }
+            if (message.fileSha256 != null && Object.hasOwnProperty.call(message, "fileSha256")) {
+                object.fileSha256 = options.bytes === String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === Array ? Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
+                if (options.oneofs)
+                    object._fileSha256 = "fileSha256";
+            }
+            if (message.fileLength != null && Object.hasOwnProperty.call(message, "fileLength")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.fileLength = typeof message.fileLength === "number" ? BigInt(message.fileLength) : $util.Long.fromBits(message.fileLength.low >>> 0, message.fileLength.high >>> 0, true).toBigInt();
+                else if (typeof message.fileLength === "number")
+                    object.fileLength = options.longs === String ? String(message.fileLength) : message.fileLength;
+                else
+                    object.fileLength = options.longs === String ? $util.Long.prototype.toString.call(message.fileLength) : options.longs === Number ? new $util.LongBits(message.fileLength.low >>> 0, message.fileLength.high >>> 0).toNumber(true) : message.fileLength;
+                if (options.oneofs)
+                    object._fileLength = "fileLength";
+            }
+            if (message.seconds != null && Object.hasOwnProperty.call(message, "seconds")) {
+                object.seconds = message.seconds;
+                if (options.oneofs)
+                    object._seconds = "seconds";
+            }
+            if (message.mediaKey != null && Object.hasOwnProperty.call(message, "mediaKey")) {
+                object.mediaKey = options.bytes === String ? $util.base64.encode(message.mediaKey, 0, message.mediaKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.mediaKey) : message.mediaKey;
+                if (options.oneofs)
+                    object._mediaKey = "mediaKey";
+            }
+            if (message.fileEncSha256 != null && Object.hasOwnProperty.call(message, "fileEncSha256")) {
+                object.fileEncSha256 = options.bytes === String ? $util.base64.encode(message.fileEncSha256, 0, message.fileEncSha256.length) : options.bytes === Array ? Array.prototype.slice.call(message.fileEncSha256) : message.fileEncSha256;
+                if (options.oneofs)
+                    object._fileEncSha256 = "fileEncSha256";
+            }
+            if (message.directPath != null && Object.hasOwnProperty.call(message, "directPath")) {
+                object.directPath = message.directPath;
+                if (options.oneofs)
+                    object._directPath = "directPath";
+            }
+            if (message.mediaKeyTimestamp != null && Object.hasOwnProperty.call(message, "mediaKeyTimestamp")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.mediaKeyTimestamp = typeof message.mediaKeyTimestamp === "number" ? BigInt(message.mediaKeyTimestamp) : $util.Long.fromBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0, false).toBigInt();
+                else if (typeof message.mediaKeyTimestamp === "number")
+                    object.mediaKeyTimestamp = options.longs === String ? String(message.mediaKeyTimestamp) : message.mediaKeyTimestamp;
+                else
+                    object.mediaKeyTimestamp = options.longs === String ? $util.Long.prototype.toString.call(message.mediaKeyTimestamp) : options.longs === Number ? new $util.LongBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0).toNumber() : message.mediaKeyTimestamp;
+                if (options.oneofs)
+                    object._mediaKeyTimestamp = "mediaKeyTimestamp";
+            }
+            if (message.waveform != null && Object.hasOwnProperty.call(message, "waveform")) {
+                object.waveform = options.bytes === String ? $util.base64.encode(message.waveform, 0, message.waveform.length) : options.bytes === Array ? Array.prototype.slice.call(message.waveform) : message.waveform;
+                if (options.oneofs)
+                    object._waveform = "waveform";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this StickerAudio to JSON.
+         * @function toJSON
+         * @memberof proto.StickerAudio
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        StickerAudio.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for StickerAudio
+         * @function getTypeUrl
+         * @memberof proto.StickerAudio
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        StickerAudio.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.StickerAudio";
+        };
+
+        return StickerAudio;
+    })();
+
     proto.StickerMetadata = (function() {
 
         /**
@@ -217282,6 +221145,7 @@ $root.proto = (function() {
          * @property {boolean|null} [isLottie] StickerMetadata isLottie
          * @property {string|null} [imageHash] StickerMetadata imageHash
          * @property {boolean|null} [isAvatarSticker] StickerMetadata isAvatarSticker
+         * @property {proto.IStickerAudio|null} [audio] StickerMetadata audio
          */
 
         /**
@@ -217411,6 +221275,14 @@ $root.proto = (function() {
          */
         StickerMetadata.prototype.isAvatarSticker = null;
 
+        /**
+         * StickerMetadata audio.
+         * @member {proto.IStickerAudio|null|undefined} audio
+         * @memberof proto.StickerMetadata
+         * @instance
+         */
+        StickerMetadata.prototype.audio = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -217498,6 +221370,12 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerMetadata.prototype, "_audio", {
+            get: $util.oneOfGetter($oneOfFields = ["audio"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new StickerMetadata instance using the specified properties.
          * @function create
@@ -217554,6 +221432,8 @@ $root.proto = (function() {
                 writer.uint32(/* id 13, wireType 2 =*/106).string(message.imageHash);
             if (message.isAvatarSticker != null && Object.hasOwnProperty.call(message, "isAvatarSticker"))
                 writer.uint32(/* id 14, wireType 0 =*/112).bool(message.isAvatarSticker);
+            if (message.audio != null && Object.hasOwnProperty.call(message, "audio"))
+                $root.proto.StickerAudio.encode(message.audio, writer.uint32(/* id 15, wireType 2 =*/122).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -217658,6 +221538,10 @@ $root.proto = (function() {
                     }
                 case 14: {
                         message.isAvatarSticker = reader.bool();
+                        break;
+                    }
+                case 15: {
+                        message.audio = $root.proto.StickerAudio.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -217775,6 +221659,14 @@ $root.proto = (function() {
                 if (typeof message.isAvatarSticker !== "boolean")
                     return "isAvatarSticker: boolean expected";
             }
+            if (message.audio != null && Object.hasOwnProperty.call(message, "audio")) {
+                properties._audio = 1;
+                {
+                    var error = $root.proto.StickerAudio.verify(message.audio, long + 1);
+                    if (error)
+                        return "audio." + error;
+                }
+            }
             return null;
         };
 
@@ -217847,6 +221739,11 @@ $root.proto = (function() {
                 message.imageHash = String(object.imageHash);
             if (object.isAvatarSticker != null)
                 message.isAvatarSticker = Boolean(object.isAvatarSticker);
+            if (object.audio != null) {
+                if (!$util.isObject(object.audio))
+                    throw TypeError(".proto.StickerMetadata.audio: object expected");
+                message.audio = $root.proto.StickerAudio.fromObject(object.audio, long + 1);
+            }
             return message;
         };
 
@@ -217946,6 +221843,11 @@ $root.proto = (function() {
                 object.isAvatarSticker = message.isAvatarSticker;
                 if (options.oneofs)
                     object._isAvatarSticker = "isAvatarSticker";
+            }
+            if (message.audio != null && Object.hasOwnProperty.call(message, "audio")) {
+                object.audio = $root.proto.StickerAudio.toObject(message.audio, options, q + 1);
+                if (options.oneofs)
+                    object._audio = "audio";
             }
             return object;
         };
@@ -249465,6 +253367,7 @@ $root.proto = (function() {
              * @property {boolean|null} [isLottie] StickerAction isLottie
              * @property {string|null} [imageHash] StickerAction imageHash
              * @property {boolean|null} [isAvatarSticker] StickerAction isAvatarSticker
+             * @property {proto.IStickerAudio|null} [audio] StickerAction audio
              */
 
             /**
@@ -249586,6 +253489,14 @@ $root.proto = (function() {
              */
             StickerAction.prototype.isAvatarSticker = null;
 
+            /**
+             * StickerAction audio.
+             * @member {proto.IStickerAudio|null|undefined} audio
+             * @memberof proto.SyncActionValue.StickerAction
+             * @instance
+             */
+            StickerAction.prototype.audio = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -249667,6 +253578,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StickerAction.prototype, "_audio", {
+                get: $util.oneOfGetter($oneOfFields = ["audio"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new StickerAction instance using the specified properties.
              * @function create
@@ -249721,6 +253638,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 12, wireType 2 =*/98).string(message.imageHash);
                 if (message.isAvatarSticker != null && Object.hasOwnProperty.call(message, "isAvatarSticker"))
                     writer.uint32(/* id 13, wireType 0 =*/104).bool(message.isAvatarSticker);
+                if (message.audio != null && Object.hasOwnProperty.call(message, "audio"))
+                    $root.proto.StickerAudio.encode(message.audio, writer.uint32(/* id 14, wireType 2 =*/114).fork(), q + 1).ldelim();
                 return writer;
             };
 
@@ -249821,6 +253740,10 @@ $root.proto = (function() {
                         }
                     case 13: {
                             message.isAvatarSticker = reader.bool();
+                            break;
+                        }
+                    case 14: {
+                            message.audio = $root.proto.StickerAudio.decode(reader, reader.uint32(), undefined, long + 1);
                             break;
                         }
                     default:
@@ -249933,6 +253856,14 @@ $root.proto = (function() {
                     if (typeof message.isAvatarSticker !== "boolean")
                         return "isAvatarSticker: boolean expected";
                 }
+                if (message.audio != null && Object.hasOwnProperty.call(message, "audio")) {
+                    properties._audio = 1;
+                    {
+                        var error = $root.proto.StickerAudio.verify(message.audio, long + 1);
+                        if (error)
+                            return "audio." + error;
+                    }
+                }
                 return null;
             };
 
@@ -249993,6 +253924,11 @@ $root.proto = (function() {
                     message.imageHash = String(object.imageHash);
                 if (object.isAvatarSticker != null)
                     message.isAvatarSticker = Boolean(object.isAvatarSticker);
+                if (object.audio != null) {
+                    if (!$util.isObject(object.audio))
+                        throw TypeError(".proto.SyncActionValue.StickerAction.audio: object expected");
+                    message.audio = $root.proto.StickerAudio.fromObject(object.audio, long + 1);
+                }
                 return message;
             };
 
@@ -250082,6 +254018,11 @@ $root.proto = (function() {
                     object.isAvatarSticker = message.isAvatarSticker;
                     if (options.oneofs)
                         object._isAvatarSticker = "isAvatarSticker";
+                }
+                if (message.audio != null && Object.hasOwnProperty.call(message, "audio")) {
+                    object.audio = $root.proto.StickerAudio.toObject(message.audio, options, q + 1);
+                    if (options.oneofs)
+                        object._audio = "audio";
                 }
                 return object;
             };
@@ -253082,6 +257023,7 @@ $root.proto = (function() {
              * @memberof proto.SyncActionValue
              * @interface IUnarchiveChatsSetting
              * @property {boolean|null} [unarchiveChats] UnarchiveChatsSetting unarchiveChats
+             * @property {boolean|null} [unarchiveChannels] UnarchiveChatsSetting unarchiveChannels
              */
 
             /**
@@ -253107,12 +257049,26 @@ $root.proto = (function() {
              */
             UnarchiveChatsSetting.prototype.unarchiveChats = null;
 
+            /**
+             * UnarchiveChatsSetting unarchiveChannels.
+             * @member {boolean|null|undefined} unarchiveChannels
+             * @memberof proto.SyncActionValue.UnarchiveChatsSetting
+             * @instance
+             */
+            UnarchiveChatsSetting.prototype.unarchiveChannels = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(UnarchiveChatsSetting.prototype, "_unarchiveChats", {
                 get: $util.oneOfGetter($oneOfFields = ["unarchiveChats"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(UnarchiveChatsSetting.prototype, "_unarchiveChannels", {
+                get: $util.oneOfGetter($oneOfFields = ["unarchiveChannels"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -253146,6 +257102,8 @@ $root.proto = (function() {
                     throw Error("max depth exceeded");
                 if (message.unarchiveChats != null && Object.hasOwnProperty.call(message, "unarchiveChats"))
                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.unarchiveChats);
+                if (message.unarchiveChannels != null && Object.hasOwnProperty.call(message, "unarchiveChannels"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).bool(message.unarchiveChannels);
                 return writer;
             };
 
@@ -253200,6 +257158,10 @@ $root.proto = (function() {
                             message.unarchiveChats = reader.bool();
                             break;
                         }
+                    case 2: {
+                            message.unarchiveChannels = reader.bool();
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7, long);
                         break;
@@ -253250,6 +257212,11 @@ $root.proto = (function() {
                     if (typeof message.unarchiveChats !== "boolean")
                         return "unarchiveChats: boolean expected";
                 }
+                if (message.unarchiveChannels != null && Object.hasOwnProperty.call(message, "unarchiveChannels")) {
+                    properties._unarchiveChannels = 1;
+                    if (typeof message.unarchiveChannels !== "boolean")
+                        return "unarchiveChannels: boolean expected";
+                }
                 return null;
             };
 
@@ -253273,6 +257240,8 @@ $root.proto = (function() {
                 var message = new $root.proto.SyncActionValue.UnarchiveChatsSetting();
                 if (object.unarchiveChats != null)
                     message.unarchiveChats = Boolean(object.unarchiveChats);
+                if (object.unarchiveChannels != null)
+                    message.unarchiveChannels = Boolean(object.unarchiveChannels);
                 return message;
             };
 
@@ -253297,6 +257266,11 @@ $root.proto = (function() {
                     object.unarchiveChats = message.unarchiveChats;
                     if (options.oneofs)
                         object._unarchiveChats = "unarchiveChats";
+                }
+                if (message.unarchiveChannels != null && Object.hasOwnProperty.call(message, "unarchiveChannels")) {
+                    object.unarchiveChannels = message.unarchiveChannels;
+                    if (options.oneofs)
+                        object._unarchiveChannels = "unarchiveChannels";
                 }
                 return object;
             };
@@ -267906,6 +271880,7 @@ $root.proto = (function() {
                 case 291:
                 case 292:
                 case 293:
+                case 294:
                     break;
                 }
             }
@@ -269496,6 +273471,10 @@ $root.proto = (function() {
             case 293:
                 message.messageStubType = 293;
                 break;
+            case "SCHEDULED_MESSAGE_DELETED":
+            case 294:
+                message.messageStubType = 294;
+                break;
             }
             if (object.clearMedia != null)
                 message.clearMedia = Boolean(object.clearMedia);
@@ -270597,6 +274576,7 @@ $root.proto = (function() {
          * @property {number} POLL_ADDED_OPTION_REMOVED=291 POLL_ADDED_OPTION_REMOVED value
          * @property {number} POLL_OPTION_ADDED=292 POLL_OPTION_ADDED value
          * @property {number} GROUP_CUSTOM_REACTIONS=293 GROUP_CUSTOM_REACTIONS value
+         * @property {number} SCHEDULED_MESSAGE_DELETED=294 SCHEDULED_MESSAGE_DELETED value
          */
         WebMessageInfo.StubType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -270869,6 +274849,7 @@ $root.proto = (function() {
             values[valuesById[291] = "POLL_ADDED_OPTION_REMOVED"] = 291;
             values[valuesById[292] = "POLL_OPTION_ADDED"] = 292;
             values[valuesById[293] = "GROUP_CUSTOM_REACTIONS"] = 293;
+            values[valuesById[294] = "SCHEDULED_MESSAGE_DELETED"] = 294;
             return values;
         })();
 
