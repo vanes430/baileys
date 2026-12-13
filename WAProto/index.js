@@ -18148,6 +18148,8 @@ $root.proto = (function() {
                     case 95:
                     case 96:
                     case 97:
+                    case 98:
+                    case 99:
                         break;
                     }
             }
@@ -18575,6 +18577,14 @@ $root.proto = (function() {
                     case 97:
                         message.capabilities[i] = 97;
                         break;
+                    case "AI_MUSE_WALLET_SETUP_UR_ENABLED":
+                    case 98:
+                        message.capabilities[i] = 98;
+                        break;
+                    case "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED":
+                    case 99:
+                        message.capabilities[i] = 99;
+                        break;
                     }
             }
             return message;
@@ -18735,6 +18745,8 @@ $root.proto = (function() {
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
          * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING=97 RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING value
+         * @property {number} AI_MUSE_WALLET_SETUP_UR_ENABLED=98 AI_MUSE_WALLET_SETUP_UR_ENABLED value
+         * @property {number} AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED=99 AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -18836,6 +18848,8 @@ $root.proto = (function() {
             values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
             values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
             values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
+            values[valuesById[98] = "AI_MUSE_WALLET_SETUP_UR_ENABLED"] = 98;
+            values[valuesById[99] = "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED"] = 99;
             return values;
         })();
 
@@ -27816,6 +27830,7 @@ $root.proto = (function() {
          * @property {proto.IBotHistoryShareMetadata|null} [botHistoryShareMetadata] BotMetadata botHistoryShareMetadata
          * @property {boolean|null} [responseStoppedByUser] BotMetadata responseStoppedByUser
          * @property {proto.IBotInterjectionMetadata|null} [interjectionMetadata] BotMetadata interjectionMetadata
+         * @property {proto.IBotResponsePartMetadata|null} [responsePartMetadata] BotMetadata responsePartMetadata
          * @property {Uint8Array|null} [internalMetadata] BotMetadata internalMetadata
          */
 
@@ -28187,6 +28202,14 @@ $root.proto = (function() {
         BotMetadata.prototype.interjectionMetadata = null;
 
         /**
+         * BotMetadata responsePartMetadata.
+         * @member {proto.IBotResponsePartMetadata|null|undefined} responsePartMetadata
+         * @memberof proto.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.responsePartMetadata = null;
+
+        /**
          * BotMetadata internalMetadata.
          * @member {Uint8Array|null|undefined} internalMetadata
          * @memberof proto.BotMetadata
@@ -28462,6 +28485,12 @@ $root.proto = (function() {
         });
 
         // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMetadata.prototype, "_responsePartMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["responsePartMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -28583,6 +28612,8 @@ $root.proto = (function() {
                 writer.uint32(/* id 44, wireType 0 =*/352).bool(message.responseStoppedByUser);
             if (message.interjectionMetadata != null && Object.hasOwnProperty.call(message, "interjectionMetadata"))
                 $root.proto.BotInterjectionMetadata.encode(message.interjectionMetadata, writer.uint32(/* id 45, wireType 2 =*/362).fork(), q + 1).ldelim();
+            if (message.responsePartMetadata != null && Object.hasOwnProperty.call(message, "responsePartMetadata"))
+                $root.proto.BotResponsePartMetadata.encode(message.responsePartMetadata, writer.uint32(/* id 46, wireType 2 =*/370).fork(), q + 1).ldelim();
             if (message.internalMetadata != null && Object.hasOwnProperty.call(message, "internalMetadata"))
                 writer.uint32(/* id 999, wireType 2 =*/7994).bytes(message.internalMetadata);
             return writer;
@@ -28809,6 +28840,10 @@ $root.proto = (function() {
                     }
                 case 45: {
                         message.interjectionMetadata = $root.proto.BotInterjectionMetadata.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 46: {
+                        message.responsePartMetadata = $root.proto.BotResponsePartMetadata.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 case 999: {
@@ -29188,6 +29223,14 @@ $root.proto = (function() {
                         return "interjectionMetadata." + error;
                 }
             }
+            if (message.responsePartMetadata != null && Object.hasOwnProperty.call(message, "responsePartMetadata")) {
+                properties._responsePartMetadata = 1;
+                {
+                    var error = $root.proto.BotResponsePartMetadata.verify(message.responsePartMetadata, long + 1);
+                    if (error)
+                        return "responsePartMetadata." + error;
+                }
+            }
             if (message.internalMetadata != null && Object.hasOwnProperty.call(message, "internalMetadata")) {
                 properties._internalMetadata = 1;
                 if (!(message.internalMetadata && typeof message.internalMetadata.length === "number" || $util.isString(message.internalMetadata)))
@@ -29412,6 +29455,11 @@ $root.proto = (function() {
                 if (!$util.isObject(object.interjectionMetadata))
                     throw TypeError(".proto.BotMetadata.interjectionMetadata: object expected");
                 message.interjectionMetadata = $root.proto.BotInterjectionMetadata.fromObject(object.interjectionMetadata, long + 1);
+            }
+            if (object.responsePartMetadata != null) {
+                if (!$util.isObject(object.responsePartMetadata))
+                    throw TypeError(".proto.BotMetadata.responsePartMetadata: object expected");
+                message.responsePartMetadata = $root.proto.BotResponsePartMetadata.fromObject(object.responsePartMetadata, long + 1);
             }
             if (object.internalMetadata != null)
                 if (typeof object.internalMetadata === "string")
@@ -29657,6 +29705,11 @@ $root.proto = (function() {
                 object.interjectionMetadata = $root.proto.BotInterjectionMetadata.toObject(message.interjectionMetadata, options, q + 1);
                 if (options.oneofs)
                     object._interjectionMetadata = "interjectionMetadata";
+            }
+            if (message.responsePartMetadata != null && Object.hasOwnProperty.call(message, "responsePartMetadata")) {
+                object.responsePartMetadata = $root.proto.BotResponsePartMetadata.toObject(message.responsePartMetadata, options, q + 1);
+                if (options.oneofs)
+                    object._responsePartMetadata = "responsePartMetadata";
             }
             if (message.internalMetadata != null && Object.hasOwnProperty.call(message, "internalMetadata")) {
                 object.internalMetadata = options.bytes === String ? $util.base64.encode(message.internalMetadata, 0, message.internalMetadata.length) : options.bytes === Array ? Array.prototype.slice.call(message.internalMetadata) : message.internalMetadata;
@@ -37344,6 +37397,261 @@ $root.proto = (function() {
         };
 
         return BotResolvedToolCallMetadata;
+    })();
+
+    proto.BotResponsePartMetadata = (function() {
+
+        /**
+         * Properties of a BotResponsePartMetadata.
+         * @memberof proto
+         * @interface IBotResponsePartMetadata
+         * @property {boolean|null} [morePartsExpected] BotResponsePartMetadata morePartsExpected
+         */
+
+        /**
+         * Constructs a new BotResponsePartMetadata.
+         * @memberof proto
+         * @classdesc Represents a BotResponsePartMetadata.
+         * @implements IBotResponsePartMetadata
+         * @constructor
+         * @param {proto.IBotResponsePartMetadata=} [properties] Properties to set
+         */
+        function BotResponsePartMetadata(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * BotResponsePartMetadata morePartsExpected.
+         * @member {boolean|null|undefined} morePartsExpected
+         * @memberof proto.BotResponsePartMetadata
+         * @instance
+         */
+        BotResponsePartMetadata.prototype.morePartsExpected = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotResponsePartMetadata.prototype, "_morePartsExpected", {
+            get: $util.oneOfGetter($oneOfFields = ["morePartsExpected"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new BotResponsePartMetadata instance using the specified properties.
+         * @function create
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {proto.IBotResponsePartMetadata=} [properties] Properties to set
+         * @returns {proto.BotResponsePartMetadata} BotResponsePartMetadata instance
+         */
+        BotResponsePartMetadata.create = function create(properties) {
+            return new BotResponsePartMetadata(properties);
+        };
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message. Does not implicitly {@link proto.BotResponsePartMetadata.verify|verify} messages.
+         * @function encode
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {proto.IBotResponsePartMetadata} message BotResponsePartMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotResponsePartMetadata.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.morePartsExpected != null && Object.hasOwnProperty.call(message, "morePartsExpected"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.morePartsExpected);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message, length delimited. Does not implicitly {@link proto.BotResponsePartMetadata.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {proto.IBotResponsePartMetadata} message BotResponsePartMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotResponsePartMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.BotResponsePartMetadata} BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotResponsePartMetadata.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.BotResponsePartMetadata();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.morePartsExpected = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.BotResponsePartMetadata} BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotResponsePartMetadata.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a BotResponsePartMetadata message.
+         * @function verify
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        BotResponsePartMetadata.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            var properties = {};
+            if (message.morePartsExpected != null && Object.hasOwnProperty.call(message, "morePartsExpected")) {
+                properties._morePartsExpected = 1;
+                if (typeof message.morePartsExpected !== "boolean")
+                    return "morePartsExpected: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a BotResponsePartMetadata message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.BotResponsePartMetadata} BotResponsePartMetadata
+         */
+        BotResponsePartMetadata.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.BotResponsePartMetadata)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.BotResponsePartMetadata: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var message = new $root.proto.BotResponsePartMetadata();
+            if (object.morePartsExpected != null)
+                message.morePartsExpected = Boolean(object.morePartsExpected);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a BotResponsePartMetadata message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {proto.BotResponsePartMetadata} message BotResponsePartMetadata
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        BotResponsePartMetadata.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var object = {};
+            if (message.morePartsExpected != null && Object.hasOwnProperty.call(message, "morePartsExpected")) {
+                object.morePartsExpected = message.morePartsExpected;
+                if (options.oneofs)
+                    object._morePartsExpected = "morePartsExpected";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this BotResponsePartMetadata to JSON.
+         * @function toJSON
+         * @memberof proto.BotResponsePartMetadata
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        BotResponsePartMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for BotResponsePartMetadata
+         * @function getTypeUrl
+         * @memberof proto.BotResponsePartMetadata
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        BotResponsePartMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.BotResponsePartMetadata";
+        };
+
+        return BotResponsePartMetadata;
     })();
 
     proto.BotSessionMetadata = (function() {
@@ -50279,6 +50587,9 @@ $root.proto = (function() {
                     case 39:
                     case 40:
                     case 41:
+                    case 42:
+                    case 43:
+                    case 44:
                         break;
                     }
                 }
@@ -50585,6 +50896,18 @@ $root.proto = (function() {
                 case "AUTOMOTIVE":
                 case 41:
                     message.platform = 41;
+                    break;
+                case "WAIL_ALEXA":
+                case 42:
+                    message.platform = 42;
+                    break;
+                case "WAIL_WAI":
+                case 43:
+                    message.platform = 43;
+                    break;
+                case "WAIL_WINDOWS":
+                case 44:
+                    message.platform = 44;
                     break;
                 }
                 if (object.appVersion != null) {
@@ -51315,6 +51638,9 @@ $root.proto = (function() {
              * @property {number} WORK_ANDROID=39 WORK_ANDROID value
              * @property {number} WORK_IOS=40 WORK_IOS value
              * @property {number} AUTOMOTIVE=41 AUTOMOTIVE value
+             * @property {number} WAIL_ALEXA=42 WAIL_ALEXA value
+             * @property {number} WAIL_WAI=43 WAIL_WAI value
+             * @property {number} WAIL_WINDOWS=44 WAIL_WINDOWS value
              */
             UserAgent.Platform = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
@@ -51360,6 +51686,9 @@ $root.proto = (function() {
                 values[valuesById[39] = "WORK_ANDROID"] = 39;
                 values[valuesById[40] = "WORK_IOS"] = 40;
                 values[valuesById[41] = "AUTOMOTIVE"] = 41;
+                values[valuesById[42] = "WAIL_ALEXA"] = 42;
+                values[valuesById[43] = "WAIL_WAI"] = 43;
+                values[valuesById[44] = "WAIL_WINDOWS"] = 44;
                 return values;
             })();
 
@@ -54005,6 +54334,7 @@ $root.proto = (function() {
          * @property {Uint8Array|null} [publicKey] CompanionEphemeralIdentity publicKey
          * @property {proto.DeviceProps.PlatformType|null} [deviceType] CompanionEphemeralIdentity deviceType
          * @property {string|null} [ref] CompanionEphemeralIdentity ref
+         * @property {proto.ShortcakeSuite|null} [offeredSuite] CompanionEphemeralIdentity offeredSuite
          */
 
         /**
@@ -54046,6 +54376,14 @@ $root.proto = (function() {
          */
         CompanionEphemeralIdentity.prototype.ref = null;
 
+        /**
+         * CompanionEphemeralIdentity offeredSuite.
+         * @member {proto.ShortcakeSuite|null|undefined} offeredSuite
+         * @memberof proto.CompanionEphemeralIdentity
+         * @instance
+         */
+        CompanionEphemeralIdentity.prototype.offeredSuite = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -54064,6 +54402,12 @@ $root.proto = (function() {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(CompanionEphemeralIdentity.prototype, "_ref", {
             get: $util.oneOfGetter($oneOfFields = ["ref"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionEphemeralIdentity.prototype, "_offeredSuite", {
+            get: $util.oneOfGetter($oneOfFields = ["offeredSuite"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -54101,6 +54445,8 @@ $root.proto = (function() {
                 writer.uint32(/* id 2, wireType 0 =*/16).int32(message.deviceType);
             if (message.ref != null && Object.hasOwnProperty.call(message, "ref"))
                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.ref);
+            if (message.offeredSuite != null && Object.hasOwnProperty.call(message, "offeredSuite"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.offeredSuite);
             return writer;
         };
 
@@ -54161,6 +54507,10 @@ $root.proto = (function() {
                     }
                 case 3: {
                         message.ref = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.offeredSuite = reader.int32();
                         break;
                     }
                 default:
@@ -54256,6 +54606,15 @@ $root.proto = (function() {
                 properties._ref = 1;
                 if (!$util.isString(message.ref))
                     return "ref: string expected";
+            }
+            if (message.offeredSuite != null && Object.hasOwnProperty.call(message, "offeredSuite")) {
+                properties._offeredSuite = 1;
+                switch (message.offeredSuite) {
+                default:
+                    return "offeredSuite: enum value expected";
+                case 1:
+                    break;
+                }
             }
             return null;
         };
@@ -54417,6 +54776,18 @@ $root.proto = (function() {
             }
             if (object.ref != null)
                 message.ref = String(object.ref);
+            switch (object.offeredSuite) {
+            default:
+                if (typeof object.offeredSuite === "number") {
+                    message.offeredSuite = object.offeredSuite;
+                    break;
+                }
+                break;
+            case "XWING":
+            case 1:
+                message.offeredSuite = 1;
+                break;
+            }
             return message;
         };
 
@@ -54451,6 +54822,11 @@ $root.proto = (function() {
                 object.ref = message.ref;
                 if (options.oneofs)
                     object._ref = "ref";
+            }
+            if (message.offeredSuite != null && Object.hasOwnProperty.call(message, "offeredSuite")) {
+                object.offeredSuite = options.enums === String ? $root.proto.ShortcakeSuite[message.offeredSuite] === undefined ? message.offeredSuite : $root.proto.ShortcakeSuite[message.offeredSuite] : message.offeredSuite;
+                if (options.oneofs)
+                    object._offeredSuite = "offeredSuite";
             }
             return object;
         };
@@ -57670,6 +58046,7 @@ $root.proto = (function() {
                 case 13:
                 case 14:
                 case 15:
+                case 16:
                     break;
                 }
             }
@@ -58141,6 +58518,10 @@ $root.proto = (function() {
             case "STREAMED_HEVC_VIDEO_CHILD":
             case 15:
                 message.pairedMediaType = 15;
+                break;
+            case "AVIF_IMAGE_CHILD":
+            case 16:
+                message.pairedMediaType = 16;
                 break;
             }
             if (object.rankingVersion != null)
@@ -64613,6 +64994,7 @@ $root.proto = (function() {
          * @property {number} ORIGINAL_VIDEO_CHILD=13 ORIGINAL_VIDEO_CHILD value
          * @property {number} ORIGINAL_IMAGE_CHILD=14 ORIGINAL_IMAGE_CHILD value
          * @property {number} STREAMED_HEVC_VIDEO_CHILD=15 STREAMED_HEVC_VIDEO_CHILD value
+         * @property {number} AVIF_IMAGE_CHILD=16 AVIF_IMAGE_CHILD value
          */
         ContextInfo.PairedMediaType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -64632,6 +65014,7 @@ $root.proto = (function() {
             values[valuesById[13] = "ORIGINAL_VIDEO_CHILD"] = 13;
             values[valuesById[14] = "ORIGINAL_IMAGE_CHILD"] = 14;
             values[valuesById[15] = "STREAMED_HEVC_VIDEO_CHILD"] = 15;
+            values[valuesById[16] = "AVIF_IMAGE_CHILD"] = 16;
             return values;
         })();
 
@@ -85341,6 +85724,8 @@ $root.proto = (function() {
          * @property {string|null} [keyId] GroupRootKey keyId
          * @property {Uint8Array|null} [rootKey] GroupRootKey rootKey
          * @property {boolean|null} [isCurrent] GroupRootKey isCurrent
+         * @property {number|Long|null} [createdTimestampMs] GroupRootKey createdTimestampMs
+         * @property {proto.GroupRootKey.KeySource|null} [keySource] GroupRootKey keySource
          */
 
         /**
@@ -85382,6 +85767,22 @@ $root.proto = (function() {
          */
         GroupRootKey.prototype.isCurrent = null;
 
+        /**
+         * GroupRootKey createdTimestampMs.
+         * @member {number|Long|null|undefined} createdTimestampMs
+         * @memberof proto.GroupRootKey
+         * @instance
+         */
+        GroupRootKey.prototype.createdTimestampMs = null;
+
+        /**
+         * GroupRootKey keySource.
+         * @member {proto.GroupRootKey.KeySource|null|undefined} keySource
+         * @memberof proto.GroupRootKey
+         * @instance
+         */
+        GroupRootKey.prototype.keySource = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -85400,6 +85801,18 @@ $root.proto = (function() {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(GroupRootKey.prototype, "_isCurrent", {
             get: $util.oneOfGetter($oneOfFields = ["isCurrent"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(GroupRootKey.prototype, "_createdTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["createdTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(GroupRootKey.prototype, "_keySource", {
+            get: $util.oneOfGetter($oneOfFields = ["keySource"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -85437,6 +85850,10 @@ $root.proto = (function() {
                 writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.rootKey);
             if (message.isCurrent != null && Object.hasOwnProperty.call(message, "isCurrent"))
                 writer.uint32(/* id 3, wireType 0 =*/24).bool(message.isCurrent);
+            if (message.createdTimestampMs != null && Object.hasOwnProperty.call(message, "createdTimestampMs"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.createdTimestampMs);
+            if (message.keySource != null && Object.hasOwnProperty.call(message, "keySource"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.keySource);
             return writer;
         };
 
@@ -85499,6 +85916,14 @@ $root.proto = (function() {
                         message.isCurrent = reader.bool();
                         break;
                     }
+                case 4: {
+                        message.createdTimestampMs = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.keySource = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7, long);
                     break;
@@ -85559,6 +85984,22 @@ $root.proto = (function() {
                 if (typeof message.isCurrent !== "boolean")
                     return "isCurrent: boolean expected";
             }
+            if (message.createdTimestampMs != null && Object.hasOwnProperty.call(message, "createdTimestampMs")) {
+                properties._createdTimestampMs = 1;
+                if (!$util.isInteger(message.createdTimestampMs) && !(message.createdTimestampMs && $util.isInteger(message.createdTimestampMs.low) && $util.isInteger(message.createdTimestampMs.high)))
+                    return "createdTimestampMs: integer|Long expected";
+            }
+            if (message.keySource != null && Object.hasOwnProperty.call(message, "keySource")) {
+                properties._keySource = 1;
+                switch (message.keySource) {
+                default:
+                    return "keySource: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            }
             return null;
         };
 
@@ -85589,6 +86030,35 @@ $root.proto = (function() {
                     message.rootKey = object.rootKey;
             if (object.isCurrent != null)
                 message.isCurrent = Boolean(object.isCurrent);
+            if (object.createdTimestampMs != null)
+                if ($util.Long)
+                    message.createdTimestampMs = $util.Long.fromValue(object.createdTimestampMs, false);
+                else if (typeof object.createdTimestampMs === "string")
+                    message.createdTimestampMs = parseInt(object.createdTimestampMs, 10);
+                else if (typeof object.createdTimestampMs === "number")
+                    message.createdTimestampMs = object.createdTimestampMs;
+                else if (typeof object.createdTimestampMs === "object")
+                    message.createdTimestampMs = new $util.LongBits(object.createdTimestampMs.low >>> 0, object.createdTimestampMs.high >>> 0).toNumber();
+            switch (object.keySource) {
+            default:
+                if (typeof object.keySource === "number") {
+                    message.keySource = object.keySource;
+                    break;
+                }
+                break;
+            case "UNKNOWN":
+            case 0:
+                message.keySource = 0;
+                break;
+            case "TRUSTED":
+            case 1:
+                message.keySource = 1;
+                break;
+            case "MEMBER":
+            case 2:
+                message.keySource = 2;
+                break;
+            }
             return message;
         };
 
@@ -85624,6 +86094,21 @@ $root.proto = (function() {
                 if (options.oneofs)
                     object._isCurrent = "isCurrent";
             }
+            if (message.createdTimestampMs != null && Object.hasOwnProperty.call(message, "createdTimestampMs")) {
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.createdTimestampMs = typeof message.createdTimestampMs === "number" ? BigInt(message.createdTimestampMs) : $util.Long.fromBits(message.createdTimestampMs.low >>> 0, message.createdTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof message.createdTimestampMs === "number")
+                    object.createdTimestampMs = options.longs === String ? String(message.createdTimestampMs) : message.createdTimestampMs;
+                else
+                    object.createdTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.createdTimestampMs) : options.longs === Number ? new $util.LongBits(message.createdTimestampMs.low >>> 0, message.createdTimestampMs.high >>> 0).toNumber() : message.createdTimestampMs;
+                if (options.oneofs)
+                    object._createdTimestampMs = "createdTimestampMs";
+            }
+            if (message.keySource != null && Object.hasOwnProperty.call(message, "keySource")) {
+                object.keySource = options.enums === String ? $root.proto.GroupRootKey.KeySource[message.keySource] === undefined ? message.keySource : $root.proto.GroupRootKey.KeySource[message.keySource] : message.keySource;
+                if (options.oneofs)
+                    object._keySource = "keySource";
+            }
             return object;
         };
 
@@ -85652,6 +86137,22 @@ $root.proto = (function() {
             }
             return typeUrlPrefix + "/proto.GroupRootKey";
         };
+
+        /**
+         * KeySource enum.
+         * @name proto.GroupRootKey.KeySource
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} TRUSTED=1 TRUSTED value
+         * @property {number} MEMBER=2 MEMBER value
+         */
+        GroupRootKey.KeySource = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "TRUSTED"] = 1;
+            values[valuesById[2] = "MEMBER"] = 2;
+            return values;
+        })();
 
         return GroupRootKey;
     })();
@@ -86182,7 +86683,6 @@ $root.proto = (function() {
          * @interface IGroupRootKeyShareEntry
          * @property {Uint8Array|null} [groupRootKey] GroupRootKeyShareEntry groupRootKey
          * @property {string|null} [keyId] GroupRootKeyShareEntry keyId
-         * @property {number|Long|null} [expiryTimestampMs] GroupRootKeyShareEntry expiryTimestampMs
          * @property {number|Long|null} [createdTimestampMs] GroupRootKeyShareEntry createdTimestampMs
          */
 
@@ -86218,14 +86718,6 @@ $root.proto = (function() {
         GroupRootKeyShareEntry.prototype.keyId = null;
 
         /**
-         * GroupRootKeyShareEntry expiryTimestampMs.
-         * @member {number|Long|null|undefined} expiryTimestampMs
-         * @memberof proto.GroupRootKeyShareEntry
-         * @instance
-         */
-        GroupRootKeyShareEntry.prototype.expiryTimestampMs = null;
-
-        /**
          * GroupRootKeyShareEntry createdTimestampMs.
          * @member {number|Long|null|undefined} createdTimestampMs
          * @memberof proto.GroupRootKeyShareEntry
@@ -86245,12 +86737,6 @@ $root.proto = (function() {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(GroupRootKeyShareEntry.prototype, "_keyId", {
             get: $util.oneOfGetter($oneOfFields = ["keyId"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(GroupRootKeyShareEntry.prototype, "_expiryTimestampMs", {
-            get: $util.oneOfGetter($oneOfFields = ["expiryTimestampMs"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -86292,8 +86778,6 @@ $root.proto = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.groupRootKey);
             if (message.keyId != null && Object.hasOwnProperty.call(message, "keyId"))
                 writer.uint32(/* id 2, wireType 2 =*/18).string(message.keyId);
-            if (message.expiryTimestampMs != null && Object.hasOwnProperty.call(message, "expiryTimestampMs"))
-                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.expiryTimestampMs);
             if (message.createdTimestampMs != null && Object.hasOwnProperty.call(message, "createdTimestampMs"))
                 writer.uint32(/* id 4, wireType 0 =*/32).int64(message.createdTimestampMs);
             return writer;
@@ -86352,10 +86836,6 @@ $root.proto = (function() {
                     }
                 case 2: {
                         message.keyId = reader.string();
-                        break;
-                    }
-                case 3: {
-                        message.expiryTimestampMs = reader.int64();
                         break;
                     }
                 case 4: {
@@ -86417,11 +86897,6 @@ $root.proto = (function() {
                 if (!$util.isString(message.keyId))
                     return "keyId: string expected";
             }
-            if (message.expiryTimestampMs != null && Object.hasOwnProperty.call(message, "expiryTimestampMs")) {
-                properties._expiryTimestampMs = 1;
-                if (!$util.isInteger(message.expiryTimestampMs) && !(message.expiryTimestampMs && $util.isInteger(message.expiryTimestampMs.low) && $util.isInteger(message.expiryTimestampMs.high)))
-                    return "expiryTimestampMs: integer|Long expected";
-            }
             if (message.createdTimestampMs != null && Object.hasOwnProperty.call(message, "createdTimestampMs")) {
                 properties._createdTimestampMs = 1;
                 if (!$util.isInteger(message.createdTimestampMs) && !(message.createdTimestampMs && $util.isInteger(message.createdTimestampMs.low) && $util.isInteger(message.createdTimestampMs.high)))
@@ -86455,15 +86930,6 @@ $root.proto = (function() {
                     message.groupRootKey = object.groupRootKey;
             if (object.keyId != null)
                 message.keyId = String(object.keyId);
-            if (object.expiryTimestampMs != null)
-                if ($util.Long)
-                    message.expiryTimestampMs = $util.Long.fromValue(object.expiryTimestampMs, false);
-                else if (typeof object.expiryTimestampMs === "string")
-                    message.expiryTimestampMs = parseInt(object.expiryTimestampMs, 10);
-                else if (typeof object.expiryTimestampMs === "number")
-                    message.expiryTimestampMs = object.expiryTimestampMs;
-                else if (typeof object.expiryTimestampMs === "object")
-                    message.expiryTimestampMs = new $util.LongBits(object.expiryTimestampMs.low >>> 0, object.expiryTimestampMs.high >>> 0).toNumber();
             if (object.createdTimestampMs != null)
                 if ($util.Long)
                     message.createdTimestampMs = $util.Long.fromValue(object.createdTimestampMs, false);
@@ -86502,16 +86968,6 @@ $root.proto = (function() {
                 object.keyId = message.keyId;
                 if (options.oneofs)
                     object._keyId = "keyId";
-            }
-            if (message.expiryTimestampMs != null && Object.hasOwnProperty.call(message, "expiryTimestampMs")) {
-                if (typeof BigInt !== "undefined" && options.longs === BigInt)
-                    object.expiryTimestampMs = typeof message.expiryTimestampMs === "number" ? BigInt(message.expiryTimestampMs) : $util.Long.fromBits(message.expiryTimestampMs.low >>> 0, message.expiryTimestampMs.high >>> 0, false).toBigInt();
-                else if (typeof message.expiryTimestampMs === "number")
-                    object.expiryTimestampMs = options.longs === String ? String(message.expiryTimestampMs) : message.expiryTimestampMs;
-                else
-                    object.expiryTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.expiryTimestampMs) : options.longs === Number ? new $util.LongBits(message.expiryTimestampMs.low >>> 0, message.expiryTimestampMs.high >>> 0).toNumber() : message.expiryTimestampMs;
-                if (options.oneofs)
-                    object._expiryTimestampMs = "expiryTimestampMs";
             }
             if (message.createdTimestampMs != null && Object.hasOwnProperty.call(message, "createdTimestampMs")) {
                 if (typeof BigInt !== "undefined" && options.longs === BigInt)
@@ -110963,6 +111419,7 @@ $root.proto = (function() {
              * @property {proto.IMessageContextInfo|null} [messageContextInfo] Call messageContextInfo
              * @property {number|null} [callEntryPoint] Call callEntryPoint
              * @property {string|null} [callReason] Call callReason
+             * @property {proto.Message.Call.IReasonForCalling|null} [reasonForCalling] Call reasonForCalling
              */
 
             /**
@@ -111076,6 +111533,14 @@ $root.proto = (function() {
              */
             Call.prototype.callReason = null;
 
+            /**
+             * Call reasonForCalling.
+             * @member {proto.Message.Call.IReasonForCalling|null|undefined} reasonForCalling
+             * @memberof proto.Message.Call
+             * @instance
+             */
+            Call.prototype.reasonForCalling = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -111151,6 +111616,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(Call.prototype, "_reasonForCalling", {
+                get: $util.oneOfGetter($oneOfFields = ["reasonForCalling"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new Call instance using the specified properties.
              * @function create
@@ -111203,6 +111674,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 11, wireType 0 =*/88).uint32(message.callEntryPoint);
                 if (message.callReason != null && Object.hasOwnProperty.call(message, "callReason"))
                     writer.uint32(/* id 12, wireType 2 =*/98).string(message.callReason);
+                if (message.reasonForCalling != null && Object.hasOwnProperty.call(message, "reasonForCalling"))
+                    $root.proto.Message.Call.ReasonForCalling.encode(message.reasonForCalling, writer.uint32(/* id 13, wireType 2 =*/106).fork(), q + 1).ldelim();
                 return writer;
             };
 
@@ -111299,6 +111772,10 @@ $root.proto = (function() {
                         }
                     case 12: {
                             message.callReason = reader.string();
+                            break;
+                        }
+                    case 13: {
+                            message.reasonForCalling = $root.proto.Message.Call.ReasonForCalling.decode(reader, reader.uint32(), undefined, long + 1);
                             break;
                         }
                     default:
@@ -111412,6 +111889,14 @@ $root.proto = (function() {
                     if (!$util.isString(message.callReason))
                         return "callReason: string expected";
                 }
+                if (message.reasonForCalling != null && Object.hasOwnProperty.call(message, "reasonForCalling")) {
+                    properties._reasonForCalling = 1;
+                    {
+                        var error = $root.proto.Message.Call.ReasonForCalling.verify(message.reasonForCalling, long + 1);
+                        if (error)
+                            return "reasonForCalling." + error;
+                    }
+                }
                 return null;
             };
 
@@ -111472,6 +111957,11 @@ $root.proto = (function() {
                     message.callEntryPoint = object.callEntryPoint >>> 0;
                 if (object.callReason != null)
                     message.callReason = String(object.callReason);
+                if (object.reasonForCalling != null) {
+                    if (!$util.isObject(object.reasonForCalling))
+                        throw TypeError(".proto.Message.Call.reasonForCalling: object expected");
+                    message.reasonForCalling = $root.proto.Message.Call.ReasonForCalling.fromObject(object.reasonForCalling, long + 1);
+                }
                 return message;
             };
 
@@ -111552,6 +112042,11 @@ $root.proto = (function() {
                     if (options.oneofs)
                         object._callReason = "callReason";
                 }
+                if (message.reasonForCalling != null && Object.hasOwnProperty.call(message, "reasonForCalling")) {
+                    object.reasonForCalling = $root.proto.Message.Call.ReasonForCalling.toObject(message.reasonForCalling, options, q + 1);
+                    if (options.oneofs)
+                        object._reasonForCalling = "reasonForCalling";
+                }
                 return object;
             };
 
@@ -111580,6 +112075,327 @@ $root.proto = (function() {
                 }
                 return typeUrlPrefix + "/proto.Message.Call";
             };
+
+            Call.ReasonForCalling = (function() {
+
+                /**
+                 * Properties of a ReasonForCalling.
+                 * @memberof proto.Message.Call
+                 * @interface IReasonForCalling
+                 * @property {string|null} [callId] ReasonForCalling callId
+                 * @property {number|null} [revision] ReasonForCalling revision
+                 * @property {string|null} [reason] ReasonForCalling reason
+                 */
+
+                /**
+                 * Constructs a new ReasonForCalling.
+                 * @memberof proto.Message.Call
+                 * @classdesc Represents a ReasonForCalling.
+                 * @implements IReasonForCalling
+                 * @constructor
+                 * @param {proto.Message.Call.IReasonForCalling=} [properties] Properties to set
+                 */
+                function ReasonForCalling(properties) {
+                    if (properties)
+                        for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                /**
+                 * ReasonForCalling callId.
+                 * @member {string|null|undefined} callId
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @instance
+                 */
+                ReasonForCalling.prototype.callId = null;
+
+                /**
+                 * ReasonForCalling revision.
+                 * @member {number|null|undefined} revision
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @instance
+                 */
+                ReasonForCalling.prototype.revision = null;
+
+                /**
+                 * ReasonForCalling reason.
+                 * @member {string|null|undefined} reason
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @instance
+                 */
+                ReasonForCalling.prototype.reason = null;
+
+                // OneOf field names bound to virtual getters and setters
+                var $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(ReasonForCalling.prototype, "_callId", {
+                    get: $util.oneOfGetter($oneOfFields = ["callId"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(ReasonForCalling.prototype, "_revision", {
+                    get: $util.oneOfGetter($oneOfFields = ["revision"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(ReasonForCalling.prototype, "_reason", {
+                    get: $util.oneOfGetter($oneOfFields = ["reason"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                /**
+                 * Creates a new ReasonForCalling instance using the specified properties.
+                 * @function create
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {proto.Message.Call.IReasonForCalling=} [properties] Properties to set
+                 * @returns {proto.Message.Call.ReasonForCalling} ReasonForCalling instance
+                 */
+                ReasonForCalling.create = function create(properties) {
+                    return new ReasonForCalling(properties);
+                };
+
+                /**
+                 * Encodes the specified ReasonForCalling message. Does not implicitly {@link proto.Message.Call.ReasonForCalling.verify|verify} messages.
+                 * @function encode
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {proto.Message.Call.IReasonForCalling} message ReasonForCalling message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                ReasonForCalling.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.callId != null && Object.hasOwnProperty.call(message, "callId"))
+                        writer.uint32(/* id 1, wireType 2 =*/10).string(message.callId);
+                    if (message.revision != null && Object.hasOwnProperty.call(message, "revision"))
+                        writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.revision);
+                    if (message.reason != null && Object.hasOwnProperty.call(message, "reason"))
+                        writer.uint32(/* id 3, wireType 2 =*/26).string(message.reason);
+                    return writer;
+                };
+
+                /**
+                 * Encodes the specified ReasonForCalling message, length delimited. Does not implicitly {@link proto.Message.Call.ReasonForCalling.verify|verify} messages.
+                 * @function encodeDelimited
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {proto.Message.Call.IReasonForCalling} message ReasonForCalling message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                ReasonForCalling.encodeDelimited = function encodeDelimited(message, writer) {
+                    return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+                };
+
+                /**
+                 * Decodes a ReasonForCalling message from the specified reader or buffer.
+                 * @function decode
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @param {number} [length] Message length if known beforehand
+                 * @returns {proto.Message.Call.ReasonForCalling} ReasonForCalling
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                ReasonForCalling.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.proto.Message.Call.ReasonForCalling();
+                    while (reader.pos < end) {
+                        var tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.callId = reader.string();
+                                break;
+                            }
+                        case 2: {
+                                message.revision = reader.uint32();
+                                break;
+                            }
+                        case 3: {
+                                message.reason = reader.string();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                /**
+                 * Decodes a ReasonForCalling message from the specified reader or buffer, length delimited.
+                 * @function decodeDelimited
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @returns {proto.Message.Call.ReasonForCalling} ReasonForCalling
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                ReasonForCalling.decodeDelimited = function decodeDelimited(reader) {
+                    if (!(reader instanceof $Reader))
+                        reader = new $Reader(reader);
+                    return this.decode(reader, reader.uint32());
+                };
+
+                /**
+                 * Verifies a ReasonForCalling message.
+                 * @function verify
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {Object.<string,*>} message Plain object to verify
+                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                 */
+                ReasonForCalling.verify = function verify(message, long) {
+                    if (typeof message !== "object" || message === null)
+                        return "object expected";
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        return "maximum nesting depth exceeded";
+                    var properties = {};
+                    if (message.callId != null && Object.hasOwnProperty.call(message, "callId")) {
+                        properties._callId = 1;
+                        if (!$util.isString(message.callId))
+                            return "callId: string expected";
+                    }
+                    if (message.revision != null && Object.hasOwnProperty.call(message, "revision")) {
+                        properties._revision = 1;
+                        if (!$util.isInteger(message.revision))
+                            return "revision: integer expected";
+                    }
+                    if (message.reason != null && Object.hasOwnProperty.call(message, "reason")) {
+                        properties._reason = 1;
+                        if (!$util.isString(message.reason))
+                            return "reason: string expected";
+                    }
+                    return null;
+                };
+
+                /**
+                 * Creates a ReasonForCalling message from a plain object. Also converts values to their respective internal types.
+                 * @function fromObject
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {Object.<string,*>} object Plain object
+                 * @returns {proto.Message.Call.ReasonForCalling} ReasonForCalling
+                 */
+                ReasonForCalling.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.proto.Message.Call.ReasonForCalling)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".proto.Message.Call.ReasonForCalling: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var message = new $root.proto.Message.Call.ReasonForCalling();
+                    if (object.callId != null)
+                        message.callId = String(object.callId);
+                    if (object.revision != null)
+                        message.revision = object.revision >>> 0;
+                    if (object.reason != null)
+                        message.reason = String(object.reason);
+                    return message;
+                };
+
+                /**
+                 * Creates a plain object from a ReasonForCalling message. Also converts values to other types if specified.
+                 * @function toObject
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {proto.Message.Call.ReasonForCalling} message ReasonForCalling
+                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                 * @returns {Object.<string,*>} Plain object
+                 */
+                ReasonForCalling.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    var object = {};
+                    if (message.callId != null && Object.hasOwnProperty.call(message, "callId")) {
+                        object.callId = message.callId;
+                        if (options.oneofs)
+                            object._callId = "callId";
+                    }
+                    if (message.revision != null && Object.hasOwnProperty.call(message, "revision")) {
+                        object.revision = message.revision;
+                        if (options.oneofs)
+                            object._revision = "revision";
+                    }
+                    if (message.reason != null && Object.hasOwnProperty.call(message, "reason")) {
+                        object.reason = message.reason;
+                        if (options.oneofs)
+                            object._reason = "reason";
+                    }
+                    return object;
+                };
+
+                /**
+                 * Converts this ReasonForCalling to JSON.
+                 * @function toJSON
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @instance
+                 * @returns {Object.<string,*>} JSON object
+                 */
+                ReasonForCalling.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                /**
+                 * Gets the default type url for ReasonForCalling
+                 * @function getTypeUrl
+                 * @memberof proto.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns {string} The default type url
+                 */
+                ReasonForCalling.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                    if (typeUrlPrefix === undefined) {
+                        typeUrlPrefix = "type.googleapis.com";
+                    }
+                    return typeUrlPrefix + "/proto.Message.Call.ReasonForCalling";
+                };
+
+                return ReasonForCalling;
+            })();
 
             return Call;
         })();
@@ -170862,6 +171678,7 @@ $root.proto = (function() {
              * @property {proto.Message.RequestWelcomeMessageMetadata.LocalChatState|null} [localChatState] RequestWelcomeMessageMetadata localChatState
              * @property {proto.Message.RequestWelcomeMessageMetadata.WelcomeTrigger|null} [welcomeTrigger] RequestWelcomeMessageMetadata welcomeTrigger
              * @property {proto.IBotAgentMetadata|null} [botAgentMetadata] RequestWelcomeMessageMetadata botAgentMetadata
+             * @property {number|null} [activationVariant] RequestWelcomeMessageMetadata activationVariant
              */
 
             /**
@@ -170903,6 +171720,14 @@ $root.proto = (function() {
              */
             RequestWelcomeMessageMetadata.prototype.botAgentMetadata = null;
 
+            /**
+             * RequestWelcomeMessageMetadata activationVariant.
+             * @member {number|null|undefined} activationVariant
+             * @memberof proto.Message.RequestWelcomeMessageMetadata
+             * @instance
+             */
+            RequestWelcomeMessageMetadata.prototype.activationVariant = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -170921,6 +171746,12 @@ $root.proto = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(RequestWelcomeMessageMetadata.prototype, "_botAgentMetadata", {
                 get: $util.oneOfGetter($oneOfFields = ["botAgentMetadata"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(RequestWelcomeMessageMetadata.prototype, "_activationVariant", {
+                get: $util.oneOfGetter($oneOfFields = ["activationVariant"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -170958,6 +171789,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 2, wireType 0 =*/16).int32(message.welcomeTrigger);
                 if (message.botAgentMetadata != null && Object.hasOwnProperty.call(message, "botAgentMetadata"))
                     $root.proto.BotAgentMetadata.encode(message.botAgentMetadata, writer.uint32(/* id 3, wireType 2 =*/26).fork(), q + 1).ldelim();
+                if (message.activationVariant != null && Object.hasOwnProperty.call(message, "activationVariant"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.activationVariant);
                 return writer;
             };
 
@@ -171018,6 +171851,10 @@ $root.proto = (function() {
                         }
                     case 3: {
                             message.botAgentMetadata = $root.proto.BotAgentMetadata.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    case 4: {
+                            message.activationVariant = reader.uint32();
                             break;
                         }
                     default:
@@ -171094,6 +171931,11 @@ $root.proto = (function() {
                             return "botAgentMetadata." + error;
                     }
                 }
+                if (message.activationVariant != null && Object.hasOwnProperty.call(message, "activationVariant")) {
+                    properties._activationVariant = 1;
+                    if (!$util.isInteger(message.activationVariant))
+                        return "activationVariant: integer expected";
+                }
                 return null;
             };
 
@@ -171156,6 +171998,8 @@ $root.proto = (function() {
                         throw TypeError(".proto.Message.RequestWelcomeMessageMetadata.botAgentMetadata: object expected");
                     message.botAgentMetadata = $root.proto.BotAgentMetadata.fromObject(object.botAgentMetadata, long + 1);
                 }
+                if (object.activationVariant != null)
+                    message.activationVariant = object.activationVariant >>> 0;
                 return message;
             };
 
@@ -171190,6 +172034,11 @@ $root.proto = (function() {
                     object.botAgentMetadata = $root.proto.BotAgentMetadata.toObject(message.botAgentMetadata, options, q + 1);
                     if (options.oneofs)
                         object._botAgentMetadata = "botAgentMetadata";
+                }
+                if (message.activationVariant != null && Object.hasOwnProperty.call(message, "activationVariant")) {
+                    object.activationVariant = message.activationVariant;
+                    if (options.oneofs)
+                        object._activationVariant = "activationVariant";
                 }
                 return object;
             };
@@ -186021,6 +186870,7 @@ $root.proto = (function() {
                 case 23:
                 case 24:
                 case 25:
+                case 26:
                     break;
                 }
             }
@@ -186169,6 +187019,10 @@ $root.proto = (function() {
             case 25:
                 message.associationType = 25;
                 break;
+            case "AVIF_IMAGE_DUAL_UPLOAD":
+            case 26:
+                message.associationType = 26;
+                break;
             }
             if (object.parentMessageKey != null) {
                 if (!$util.isObject(object.parentMessageKey))
@@ -186271,6 +187125,7 @@ $root.proto = (function() {
          * @property {number} ORIGINAL_VIDEO_DUAL_UPLOAD=23 ORIGINAL_VIDEO_DUAL_UPLOAD value
          * @property {number} ORIGINAL_IMAGE_DUAL_UPLOAD=24 ORIGINAL_IMAGE_DUAL_UPLOAD value
          * @property {number} STREAMED_HEVC_VIDEO_DUAL_UPLOAD=25 STREAMED_HEVC_VIDEO_DUAL_UPLOAD value
+         * @property {number} AVIF_IMAGE_DUAL_UPLOAD=26 AVIF_IMAGE_DUAL_UPLOAD value
          */
         MessageAssociation.AssociationType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -186300,6 +187155,7 @@ $root.proto = (function() {
             values[valuesById[23] = "ORIGINAL_VIDEO_DUAL_UPLOAD"] = 23;
             values[valuesById[24] = "ORIGINAL_IMAGE_DUAL_UPLOAD"] = 24;
             values[valuesById[25] = "STREAMED_HEVC_VIDEO_DUAL_UPLOAD"] = 25;
+            values[valuesById[26] = "AVIF_IMAGE_DUAL_UPLOAD"] = 26;
             return values;
         })();
 
@@ -188466,6 +189322,7 @@ $root.proto = (function() {
          * @property {number|Long|null} [sharableEventInviteLastUpdatedTsUsec] MsgOpaqueData sharableEventInviteLastUpdatedTsUsec
          * @property {proto.MsgOpaqueData.IReportingTokenContentInfo|null} [reportingTokenContentInfo] MsgOpaqueData reportingTokenContentInfo
          * @property {boolean|null} [pollShuffleOptions] MsgOpaqueData pollShuffleOptions
+         * @property {proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null} [openingEncryptionNoticeOrigin] MsgOpaqueData openingEncryptionNoticeOrigin
          */
 
         /**
@@ -189004,6 +189861,14 @@ $root.proto = (function() {
          */
         MsgOpaqueData.prototype.pollShuffleOptions = null;
 
+        /**
+         * MsgOpaqueData openingEncryptionNoticeOrigin.
+         * @member {proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null|undefined} openingEncryptionNoticeOrigin
+         * @memberof proto.MsgOpaqueData
+         * @instance
+         */
+        MsgOpaqueData.prototype.openingEncryptionNoticeOrigin = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -189391,6 +190256,12 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_openingEncryptionNoticeOrigin", {
+            get: $util.oneOfGetter($oneOfFields = ["openingEncryptionNoticeOrigin"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @function create
@@ -189550,6 +190421,8 @@ $root.proto = (function() {
                 $root.proto.MsgOpaqueData.ReportingTokenContentInfo.encode(message.reportingTokenContentInfo, writer.uint32(/* id 69, wireType 2 =*/554).fork(), q + 1).ldelim();
             if (message.pollShuffleOptions != null && Object.hasOwnProperty.call(message, "pollShuffleOptions"))
                 writer.uint32(/* id 70, wireType 0 =*/560).bool(message.pollShuffleOptions);
+            if (message.openingEncryptionNoticeOrigin != null && Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin"))
+                writer.uint32(/* id 71, wireType 0 =*/568).int32(message.openingEncryptionNoticeOrigin);
             return writer;
         };
 
@@ -189860,6 +190733,10 @@ $root.proto = (function() {
                     }
                 case 70: {
                         message.pollShuffleOptions = reader.bool();
+                        break;
+                    }
+                case 71: {
+                        message.openingEncryptionNoticeOrigin = reader.int32();
                         break;
                     }
                 default:
@@ -190262,6 +191139,17 @@ $root.proto = (function() {
                 if (typeof message.pollShuffleOptions !== "boolean")
                     return "pollShuffleOptions: boolean expected";
             }
+            if (message.openingEncryptionNoticeOrigin != null && Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin")) {
+                properties._openingEncryptionNoticeOrigin = 1;
+                switch (message.openingEncryptionNoticeOrigin) {
+                default:
+                    return "openingEncryptionNoticeOrigin: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            }
             return null;
         };
 
@@ -190544,6 +191432,26 @@ $root.proto = (function() {
             }
             if (object.pollShuffleOptions != null)
                 message.pollShuffleOptions = Boolean(object.pollShuffleOptions);
+            switch (object.openingEncryptionNoticeOrigin) {
+            default:
+                if (typeof object.openingEncryptionNoticeOrigin === "number") {
+                    message.openingEncryptionNoticeOrigin = object.openingEncryptionNoticeOrigin;
+                    break;
+                }
+                break;
+            case "UNKNOWN":
+            case 0:
+                message.openingEncryptionNoticeOrigin = 0;
+                break;
+            case "WEB":
+            case 1:
+                message.openingEncryptionNoticeOrigin = 1;
+                break;
+            case "OMITTED_HISTORY":
+            case 2:
+                message.openingEncryptionNoticeOrigin = 2;
+                break;
+            }
             return message;
         };
 
@@ -190925,6 +191833,11 @@ $root.proto = (function() {
                 object.pollShuffleOptions = message.pollShuffleOptions;
                 if (options.oneofs)
                     object._pollShuffleOptions = "pollShuffleOptions";
+            }
+            if (message.openingEncryptionNoticeOrigin != null && Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin")) {
+                object.openingEncryptionNoticeOrigin = options.enums === String ? $root.proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin[message.openingEncryptionNoticeOrigin] === undefined ? message.openingEncryptionNoticeOrigin : $root.proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin[message.openingEncryptionNoticeOrigin] : message.openingEncryptionNoticeOrigin;
+                if (options.oneofs)
+                    object._openingEncryptionNoticeOrigin = "openingEncryptionNoticeOrigin";
             }
             return object;
         };
@@ -193029,6 +193942,22 @@ $root.proto = (function() {
         })();
 
         /**
+         * OpeningEncryptionNoticeOrigin enum.
+         * @name proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} WEB=1 WEB value
+         * @property {number} OMITTED_HISTORY=2 OMITTED_HISTORY value
+         */
+        MsgOpaqueData.OpeningEncryptionNoticeOrigin = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "WEB"] = 1;
+            values[valuesById[2] = "OMITTED_HISTORY"] = 2;
+            return values;
+        })();
+
+        /**
          * PollContentType enum.
          * @name proto.MsgOpaqueData.PollContentType
          * @enum {number}
@@ -194729,6 +195658,7 @@ $root.proto = (function() {
      * @property {number} SHARED_DEVICE_SECRET_ACTION=100 SHARED_DEVICE_SECRET_ACTION value
      * @property {number} HATCH_CVM_SECRET_ACTION=101 HATCH_CVM_SECRET_ACTION value
      * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION=102 BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION value
+     * @property {number} TEE_CLUSTER_ASSIGNMENT_ACTION=103 TEE_CLUSTER_ASSIGNMENT_ACTION value
      * @property {number} SHARE_OWN_PN=10001 SHARE_OWN_PN value
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
@@ -194831,6 +195761,7 @@ $root.proto = (function() {
         values[valuesById[100] = "SHARED_DEVICE_SECRET_ACTION"] = 100;
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
+        values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -206520,6 +207451,8 @@ $root.proto = (function() {
          * @interface IPrimaryEphemeralIdentity
          * @property {Uint8Array|null} [publicKey] PrimaryEphemeralIdentity publicKey
          * @property {Uint8Array|null} [nonce] PrimaryEphemeralIdentity nonce
+         * @property {proto.ShortcakeSuite|null} [selectedSuite] PrimaryEphemeralIdentity selectedSuite
+         * @property {boolean|null} [handoffSkip] PrimaryEphemeralIdentity handoffSkip
          */
 
         /**
@@ -206553,6 +207486,22 @@ $root.proto = (function() {
          */
         PrimaryEphemeralIdentity.prototype.nonce = null;
 
+        /**
+         * PrimaryEphemeralIdentity selectedSuite.
+         * @member {proto.ShortcakeSuite|null|undefined} selectedSuite
+         * @memberof proto.PrimaryEphemeralIdentity
+         * @instance
+         */
+        PrimaryEphemeralIdentity.prototype.selectedSuite = null;
+
+        /**
+         * PrimaryEphemeralIdentity handoffSkip.
+         * @member {boolean|null|undefined} handoffSkip
+         * @memberof proto.PrimaryEphemeralIdentity
+         * @instance
+         */
+        PrimaryEphemeralIdentity.prototype.handoffSkip = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -206565,6 +207514,18 @@ $root.proto = (function() {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_nonce", {
             get: $util.oneOfGetter($oneOfFields = ["nonce"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_selectedSuite", {
+            get: $util.oneOfGetter($oneOfFields = ["selectedSuite"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_handoffSkip", {
+            get: $util.oneOfGetter($oneOfFields = ["handoffSkip"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -206600,6 +207561,10 @@ $root.proto = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.publicKey);
             if (message.nonce != null && Object.hasOwnProperty.call(message, "nonce"))
                 writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.nonce);
+            if (message.selectedSuite != null && Object.hasOwnProperty.call(message, "selectedSuite"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.selectedSuite);
+            if (message.handoffSkip != null && Object.hasOwnProperty.call(message, "handoffSkip"))
+                writer.uint32(/* id 4, wireType 0 =*/32).bool(message.handoffSkip);
             return writer;
         };
 
@@ -206658,6 +207623,14 @@ $root.proto = (function() {
                         message.nonce = reader.bytes();
                         break;
                     }
+                case 3: {
+                        message.selectedSuite = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.handoffSkip = reader.bool();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7, long);
                     break;
@@ -206713,6 +207686,20 @@ $root.proto = (function() {
                 if (!(message.nonce && typeof message.nonce.length === "number" || $util.isString(message.nonce)))
                     return "nonce: buffer expected";
             }
+            if (message.selectedSuite != null && Object.hasOwnProperty.call(message, "selectedSuite")) {
+                properties._selectedSuite = 1;
+                switch (message.selectedSuite) {
+                default:
+                    return "selectedSuite: enum value expected";
+                case 1:
+                    break;
+                }
+            }
+            if (message.handoffSkip != null && Object.hasOwnProperty.call(message, "handoffSkip")) {
+                properties._handoffSkip = 1;
+                if (typeof message.handoffSkip !== "boolean")
+                    return "handoffSkip: boolean expected";
+            }
             return null;
         };
 
@@ -206744,6 +207731,20 @@ $root.proto = (function() {
                     $util.base64.decode(object.nonce, message.nonce = $util.newBuffer($util.base64.length(object.nonce)), 0);
                 else if (object.nonce.length >= 0)
                     message.nonce = object.nonce;
+            switch (object.selectedSuite) {
+            default:
+                if (typeof object.selectedSuite === "number") {
+                    message.selectedSuite = object.selectedSuite;
+                    break;
+                }
+                break;
+            case "XWING":
+            case 1:
+                message.selectedSuite = 1;
+                break;
+            }
+            if (object.handoffSkip != null)
+                message.handoffSkip = Boolean(object.handoffSkip);
             return message;
         };
 
@@ -206773,6 +207774,16 @@ $root.proto = (function() {
                 object.nonce = options.bytes === String ? $util.base64.encode(message.nonce, 0, message.nonce.length) : options.bytes === Array ? Array.prototype.slice.call(message.nonce) : message.nonce;
                 if (options.oneofs)
                     object._nonce = "nonce";
+            }
+            if (message.selectedSuite != null && Object.hasOwnProperty.call(message, "selectedSuite")) {
+                object.selectedSuite = options.enums === String ? $root.proto.ShortcakeSuite[message.selectedSuite] === undefined ? message.selectedSuite : $root.proto.ShortcakeSuite[message.selectedSuite] : message.selectedSuite;
+                if (options.oneofs)
+                    object._selectedSuite = "selectedSuite";
+            }
+            if (message.handoffSkip != null && Object.hasOwnProperty.call(message, "handoffSkip")) {
+                object.handoffSkip = message.handoffSkip;
+                if (options.oneofs)
+                    object._handoffSkip = "handoffSkip";
             }
             return object;
         };
@@ -206804,6 +207815,300 @@ $root.proto = (function() {
         };
 
         return PrimaryEphemeralIdentity;
+    })();
+
+    proto.PrimaryPayload = (function() {
+
+        /**
+         * Properties of a PrimaryPayload.
+         * @memberof proto
+         * @interface IPrimaryPayload
+         * @property {Uint8Array|null} [primaryEphemeralIdentity] PrimaryPayload primaryEphemeralIdentity
+         * @property {Uint8Array|null} [shortcakeMessage2] PrimaryPayload shortcakeMessage2
+         */
+
+        /**
+         * Constructs a new PrimaryPayload.
+         * @memberof proto
+         * @classdesc Represents a PrimaryPayload.
+         * @implements IPrimaryPayload
+         * @constructor
+         * @param {proto.IPrimaryPayload=} [properties] Properties to set
+         */
+        function PrimaryPayload(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * PrimaryPayload primaryEphemeralIdentity.
+         * @member {Uint8Array|null|undefined} primaryEphemeralIdentity
+         * @memberof proto.PrimaryPayload
+         * @instance
+         */
+        PrimaryPayload.prototype.primaryEphemeralIdentity = null;
+
+        /**
+         * PrimaryPayload shortcakeMessage2.
+         * @member {Uint8Array|null|undefined} shortcakeMessage2
+         * @memberof proto.PrimaryPayload
+         * @instance
+         */
+        PrimaryPayload.prototype.shortcakeMessage2 = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PrimaryPayload.prototype, "_primaryEphemeralIdentity", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryEphemeralIdentity"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PrimaryPayload.prototype, "_shortcakeMessage2", {
+            get: $util.oneOfGetter($oneOfFields = ["shortcakeMessage2"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new PrimaryPayload instance using the specified properties.
+         * @function create
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {proto.IPrimaryPayload=} [properties] Properties to set
+         * @returns {proto.PrimaryPayload} PrimaryPayload instance
+         */
+        PrimaryPayload.create = function create(properties) {
+            return new PrimaryPayload(properties);
+        };
+
+        /**
+         * Encodes the specified PrimaryPayload message. Does not implicitly {@link proto.PrimaryPayload.verify|verify} messages.
+         * @function encode
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {proto.IPrimaryPayload} message PrimaryPayload message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PrimaryPayload.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.primaryEphemeralIdentity != null && Object.hasOwnProperty.call(message, "primaryEphemeralIdentity"))
+                writer.uint32(/* id 16, wireType 2 =*/130).bytes(message.primaryEphemeralIdentity);
+            if (message.shortcakeMessage2 != null && Object.hasOwnProperty.call(message, "shortcakeMessage2"))
+                writer.uint32(/* id 17, wireType 2 =*/138).bytes(message.shortcakeMessage2);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PrimaryPayload message, length delimited. Does not implicitly {@link proto.PrimaryPayload.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {proto.IPrimaryPayload} message PrimaryPayload message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PrimaryPayload.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.PrimaryPayload} PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PrimaryPayload.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.PrimaryPayload();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 16: {
+                        message.primaryEphemeralIdentity = reader.bytes();
+                        break;
+                    }
+                case 17: {
+                        message.shortcakeMessage2 = reader.bytes();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.PrimaryPayload} PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PrimaryPayload.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a PrimaryPayload message.
+         * @function verify
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PrimaryPayload.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            var properties = {};
+            if (message.primaryEphemeralIdentity != null && Object.hasOwnProperty.call(message, "primaryEphemeralIdentity")) {
+                properties._primaryEphemeralIdentity = 1;
+                if (!(message.primaryEphemeralIdentity && typeof message.primaryEphemeralIdentity.length === "number" || $util.isString(message.primaryEphemeralIdentity)))
+                    return "primaryEphemeralIdentity: buffer expected";
+            }
+            if (message.shortcakeMessage2 != null && Object.hasOwnProperty.call(message, "shortcakeMessage2")) {
+                properties._shortcakeMessage2 = 1;
+                if (!(message.shortcakeMessage2 && typeof message.shortcakeMessage2.length === "number" || $util.isString(message.shortcakeMessage2)))
+                    return "shortcakeMessage2: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a PrimaryPayload message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.PrimaryPayload} PrimaryPayload
+         */
+        PrimaryPayload.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.PrimaryPayload)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.PrimaryPayload: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var message = new $root.proto.PrimaryPayload();
+            if (object.primaryEphemeralIdentity != null)
+                if (typeof object.primaryEphemeralIdentity === "string")
+                    $util.base64.decode(object.primaryEphemeralIdentity, message.primaryEphemeralIdentity = $util.newBuffer($util.base64.length(object.primaryEphemeralIdentity)), 0);
+                else if (object.primaryEphemeralIdentity.length >= 0)
+                    message.primaryEphemeralIdentity = object.primaryEphemeralIdentity;
+            if (object.shortcakeMessage2 != null)
+                if (typeof object.shortcakeMessage2 === "string")
+                    $util.base64.decode(object.shortcakeMessage2, message.shortcakeMessage2 = $util.newBuffer($util.base64.length(object.shortcakeMessage2)), 0);
+                else if (object.shortcakeMessage2.length >= 0)
+                    message.shortcakeMessage2 = object.shortcakeMessage2;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PrimaryPayload message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {proto.PrimaryPayload} message PrimaryPayload
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PrimaryPayload.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var object = {};
+            if (message.primaryEphemeralIdentity != null && Object.hasOwnProperty.call(message, "primaryEphemeralIdentity")) {
+                object.primaryEphemeralIdentity = options.bytes === String ? $util.base64.encode(message.primaryEphemeralIdentity, 0, message.primaryEphemeralIdentity.length) : options.bytes === Array ? Array.prototype.slice.call(message.primaryEphemeralIdentity) : message.primaryEphemeralIdentity;
+                if (options.oneofs)
+                    object._primaryEphemeralIdentity = "primaryEphemeralIdentity";
+            }
+            if (message.shortcakeMessage2 != null && Object.hasOwnProperty.call(message, "shortcakeMessage2")) {
+                object.shortcakeMessage2 = options.bytes === String ? $util.base64.encode(message.shortcakeMessage2, 0, message.shortcakeMessage2.length) : options.bytes === Array ? Array.prototype.slice.call(message.shortcakeMessage2) : message.shortcakeMessage2;
+                if (options.oneofs)
+                    object._shortcakeMessage2 = "shortcakeMessage2";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this PrimaryPayload to JSON.
+         * @function toJSON
+         * @memberof proto.PrimaryPayload
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PrimaryPayload.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for PrimaryPayload
+         * @function getTypeUrl
+         * @memberof proto.PrimaryPayload
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        PrimaryPayload.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.PrimaryPayload";
+        };
+
+        return PrimaryPayload;
     })();
 
     /**
@@ -207385,6 +208690,7 @@ $root.proto = (function() {
          * @interface IProloguePayload
          * @property {Uint8Array|null} [companionEphemeralIdentity] ProloguePayload companionEphemeralIdentity
          * @property {proto.ICompanionCommitment|null} [commitment] ProloguePayload commitment
+         * @property {Uint8Array|null} [shortcakeMessage1] ProloguePayload shortcakeMessage1
          */
 
         /**
@@ -207418,6 +208724,14 @@ $root.proto = (function() {
          */
         ProloguePayload.prototype.commitment = null;
 
+        /**
+         * ProloguePayload shortcakeMessage1.
+         * @member {Uint8Array|null|undefined} shortcakeMessage1
+         * @memberof proto.ProloguePayload
+         * @instance
+         */
+        ProloguePayload.prototype.shortcakeMessage1 = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -207430,6 +208744,12 @@ $root.proto = (function() {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(ProloguePayload.prototype, "_commitment", {
             get: $util.oneOfGetter($oneOfFields = ["commitment"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ProloguePayload.prototype, "_shortcakeMessage1", {
+            get: $util.oneOfGetter($oneOfFields = ["shortcakeMessage1"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -207465,6 +208785,8 @@ $root.proto = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.companionEphemeralIdentity);
             if (message.commitment != null && Object.hasOwnProperty.call(message, "commitment"))
                 $root.proto.CompanionCommitment.encode(message.commitment, writer.uint32(/* id 2, wireType 2 =*/18).fork(), q + 1).ldelim();
+            if (message.shortcakeMessage1 != null && Object.hasOwnProperty.call(message, "shortcakeMessage1"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.shortcakeMessage1);
             return writer;
         };
 
@@ -207521,6 +208843,10 @@ $root.proto = (function() {
                     }
                 case 2: {
                         message.commitment = $root.proto.CompanionCommitment.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 3: {
+                        message.shortcakeMessage1 = reader.bytes();
                         break;
                     }
                 default:
@@ -207581,6 +208907,11 @@ $root.proto = (function() {
                         return "commitment." + error;
                 }
             }
+            if (message.shortcakeMessage1 != null && Object.hasOwnProperty.call(message, "shortcakeMessage1")) {
+                properties._shortcakeMessage1 = 1;
+                if (!(message.shortcakeMessage1 && typeof message.shortcakeMessage1.length === "number" || $util.isString(message.shortcakeMessage1)))
+                    return "shortcakeMessage1: buffer expected";
+            }
             return null;
         };
 
@@ -207612,6 +208943,11 @@ $root.proto = (function() {
                     throw TypeError(".proto.ProloguePayload.commitment: object expected");
                 message.commitment = $root.proto.CompanionCommitment.fromObject(object.commitment, long + 1);
             }
+            if (object.shortcakeMessage1 != null)
+                if (typeof object.shortcakeMessage1 === "string")
+                    $util.base64.decode(object.shortcakeMessage1, message.shortcakeMessage1 = $util.newBuffer($util.base64.length(object.shortcakeMessage1)), 0);
+                else if (object.shortcakeMessage1.length >= 0)
+                    message.shortcakeMessage1 = object.shortcakeMessage1;
             return message;
         };
 
@@ -207641,6 +208977,11 @@ $root.proto = (function() {
                 object.commitment = $root.proto.CompanionCommitment.toObject(message.commitment, options, q + 1);
                 if (options.oneofs)
                     object._commitment = "commitment";
+            }
+            if (message.shortcakeMessage1 != null && Object.hasOwnProperty.call(message, "shortcakeMessage1")) {
+                object.shortcakeMessage1 = options.bytes === String ? $util.base64.encode(message.shortcakeMessage1, 0, message.shortcakeMessage1.length) : options.bytes === Array ? Array.prototype.slice.call(message.shortcakeMessage1) : message.shortcakeMessage1;
+                if (options.oneofs)
+                    object._shortcakeMessage1 = "shortcakeMessage1";
             }
             return object;
         };
@@ -215323,6 +216664,18 @@ $root.proto = (function() {
         return values;
     })();
 
+    /**
+     * ShortcakeSuite enum.
+     * @name proto.ShortcakeSuite
+     * @enum {number}
+     * @property {number} XWING=1 XWING value
+     */
+    proto.ShortcakeSuite = (function() {
+        var valuesById = {}, values = Object.create(valuesById);
+        values[valuesById[1] = "XWING"] = 1;
+        return values;
+    })();
+
     proto.SignalMessage = (function() {
 
         /**
@@ -222346,6 +223699,7 @@ $root.proto = (function() {
          * @property {proto.SyncActionValue.ISharedDeviceSecretAction|null} [sharedDeviceSecretAction] SyncActionValue sharedDeviceSecretAction
          * @property {proto.SyncActionValue.IHatchCVMSecretAction|null} [hatchCvmSecretAction] SyncActionValue hatchCvmSecretAction
          * @property {proto.SyncActionValue.IBusinessFolderChatPreferenceAction|null} [businessFolderChatPreferenceAction] SyncActionValue businessFolderChatPreferenceAction
+         * @property {proto.SyncActionValue.ITeeClusterAssignmentAction|null} [teeClusterAssignmentAction] SyncActionValue teeClusterAssignmentAction
          */
 
         /**
@@ -223107,6 +224461,14 @@ $root.proto = (function() {
          */
         SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
 
+        /**
+         * SyncActionValue teeClusterAssignmentAction.
+         * @member {proto.SyncActionValue.ITeeClusterAssignmentAction|null|undefined} teeClusterAssignmentAction
+         * @memberof proto.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.teeClusterAssignmentAction = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -223668,6 +225030,12 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_teeClusterAssignmentAction", {
+            get: $util.oneOfGetter($oneOfFields = ["teeClusterAssignmentAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @function create
@@ -223882,6 +225250,8 @@ $root.proto = (function() {
                 $root.proto.SyncActionValue.HatchCVMSecretAction.encode(message.hatchCvmSecretAction, writer.uint32(/* id 101, wireType 2 =*/810).fork(), q + 1).ldelim();
             if (message.businessFolderChatPreferenceAction != null && Object.hasOwnProperty.call(message, "businessFolderChatPreferenceAction"))
                 $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.encode(message.businessFolderChatPreferenceAction, writer.uint32(/* id 102, wireType 2 =*/818).fork(), q + 1).ldelim();
+            if (message.teeClusterAssignmentAction != null && Object.hasOwnProperty.call(message, "teeClusterAssignmentAction"))
+                $root.proto.SyncActionValue.TeeClusterAssignmentAction.encode(message.teeClusterAssignmentAction, writer.uint32(/* id 103, wireType 2 =*/826).fork(), q + 1).ldelim();
             return writer;
         };
 
@@ -224302,6 +225672,10 @@ $root.proto = (function() {
                     }
                 case 102: {
                         message.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 103: {
+                        message.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.decode(reader, reader.uint32(), undefined, long + 1);
                         break;
                     }
                 default:
@@ -225090,6 +226464,14 @@ $root.proto = (function() {
                         return "businessFolderChatPreferenceAction." + error;
                 }
             }
+            if (message.teeClusterAssignmentAction != null && Object.hasOwnProperty.call(message, "teeClusterAssignmentAction")) {
+                properties._teeClusterAssignmentAction = 1;
+                {
+                    var error = $root.proto.SyncActionValue.TeeClusterAssignmentAction.verify(message.teeClusterAssignmentAction, long + 1);
+                    if (error)
+                        return "teeClusterAssignmentAction." + error;
+                }
+            }
             return null;
         };
 
@@ -225580,6 +226962,11 @@ $root.proto = (function() {
                     throw TypeError(".proto.SyncActionValue.businessFolderChatPreferenceAction: object expected");
                 message.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.fromObject(object.businessFolderChatPreferenceAction, long + 1);
             }
+            if (object.teeClusterAssignmentAction != null) {
+                if (!$util.isObject(object.teeClusterAssignmentAction))
+                    throw TypeError(".proto.SyncActionValue.teeClusterAssignmentAction: object expected");
+                message.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.fromObject(object.teeClusterAssignmentAction, long + 1);
+            }
             return message;
         };
 
@@ -226069,6 +227456,11 @@ $root.proto = (function() {
                 object.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(message.businessFolderChatPreferenceAction, options, q + 1);
                 if (options.oneofs)
                     object._businessFolderChatPreferenceAction = "businessFolderChatPreferenceAction";
+            }
+            if (message.teeClusterAssignmentAction != null && Object.hasOwnProperty.call(message, "teeClusterAssignmentAction")) {
+                object.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.toObject(message.teeClusterAssignmentAction, options, q + 1);
+                if (options.oneofs)
+                    object._teeClusterAssignmentAction = "teeClusterAssignmentAction";
             }
             return object;
         };
@@ -231587,7 +232979,7 @@ $root.proto = (function() {
                 case 0:
                     message.preference = 0;
                     break;
-                case "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC":
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE":
                 case 1:
                     message.preference = 1;
                     break;
@@ -231659,14 +233051,14 @@ $root.proto = (function() {
              * @name proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
              * @enum {number}
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
-             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC=1 BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_NONE=1 BUSINESS_FOLDER_CHAT_PREFERENCE_NONE value
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX=2 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX value
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS=3 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS value
              */
             BusinessFolderChatPreferenceAction.BusinessFolderChatPreference = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
                 values[valuesById[0] = "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
-                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC"] = 1;
+                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE"] = 1;
                 values[valuesById[2] = "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX"] = 2;
                 values[valuesById[3] = "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS"] = 3;
                 return values;
@@ -256246,6 +257638,333 @@ $root.proto = (function() {
             };
 
             return SyncActionMessageRange;
+        })();
+
+        SyncActionValue.TeeClusterAssignmentAction = (function() {
+
+            /**
+             * Properties of a TeeClusterAssignmentAction.
+             * @memberof proto.SyncActionValue
+             * @interface ITeeClusterAssignmentAction
+             * @property {Uint8Array|null} [clusterId] TeeClusterAssignmentAction clusterId
+             * @property {Uint8Array|null} [membershipPublicKey] TeeClusterAssignmentAction membershipPublicKey
+             * @property {string|null} [tier] TeeClusterAssignmentAction tier
+             */
+
+            /**
+             * Constructs a new TeeClusterAssignmentAction.
+             * @memberof proto.SyncActionValue
+             * @classdesc Represents a TeeClusterAssignmentAction.
+             * @implements ITeeClusterAssignmentAction
+             * @constructor
+             * @param {proto.SyncActionValue.ITeeClusterAssignmentAction=} [properties] Properties to set
+             */
+            function TeeClusterAssignmentAction(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * TeeClusterAssignmentAction clusterId.
+             * @member {Uint8Array|null|undefined} clusterId
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.clusterId = null;
+
+            /**
+             * TeeClusterAssignmentAction membershipPublicKey.
+             * @member {Uint8Array|null|undefined} membershipPublicKey
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.membershipPublicKey = null;
+
+            /**
+             * TeeClusterAssignmentAction tier.
+             * @member {string|null|undefined} tier
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.tier = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_clusterId", {
+                get: $util.oneOfGetter($oneOfFields = ["clusterId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_membershipPublicKey", {
+                get: $util.oneOfGetter($oneOfFields = ["membershipPublicKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_tier", {
+                get: $util.oneOfGetter($oneOfFields = ["tier"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new TeeClusterAssignmentAction instance using the specified properties.
+             * @function create
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {proto.SyncActionValue.ITeeClusterAssignmentAction=} [properties] Properties to set
+             * @returns {proto.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction instance
+             */
+            TeeClusterAssignmentAction.create = function create(properties) {
+                return new TeeClusterAssignmentAction(properties);
+            };
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message. Does not implicitly {@link proto.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @function encode
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {proto.SyncActionValue.ITeeClusterAssignmentAction} message TeeClusterAssignmentAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            TeeClusterAssignmentAction.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.clusterId != null && Object.hasOwnProperty.call(message, "clusterId"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.clusterId);
+                if (message.membershipPublicKey != null && Object.hasOwnProperty.call(message, "membershipPublicKey"))
+                    writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.membershipPublicKey);
+                if (message.tier != null && Object.hasOwnProperty.call(message, "tier"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.tier);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {proto.SyncActionValue.ITeeClusterAssignmentAction} message TeeClusterAssignmentAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            TeeClusterAssignmentAction.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+            };
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            TeeClusterAssignmentAction.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.proto.SyncActionValue.TeeClusterAssignmentAction();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.clusterId = reader.bytes();
+                            break;
+                        }
+                    case 2: {
+                            message.membershipPublicKey = reader.bytes();
+                            break;
+                        }
+                    case 3: {
+                            message.tier = reader.string();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            TeeClusterAssignmentAction.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a TeeClusterAssignmentAction message.
+             * @function verify
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            TeeClusterAssignmentAction.verify = function verify(message, long) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    return "maximum nesting depth exceeded";
+                var properties = {};
+                if (message.clusterId != null && Object.hasOwnProperty.call(message, "clusterId")) {
+                    properties._clusterId = 1;
+                    if (!(message.clusterId && typeof message.clusterId.length === "number" || $util.isString(message.clusterId)))
+                        return "clusterId: buffer expected";
+                }
+                if (message.membershipPublicKey != null && Object.hasOwnProperty.call(message, "membershipPublicKey")) {
+                    properties._membershipPublicKey = 1;
+                    if (!(message.membershipPublicKey && typeof message.membershipPublicKey.length === "number" || $util.isString(message.membershipPublicKey)))
+                        return "membershipPublicKey: buffer expected";
+                }
+                if (message.tier != null && Object.hasOwnProperty.call(message, "tier")) {
+                    properties._tier = 1;
+                    if (!$util.isString(message.tier))
+                        return "tier: string expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a TeeClusterAssignmentAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction
+             */
+            TeeClusterAssignmentAction.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.proto.SyncActionValue.TeeClusterAssignmentAction)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".proto.SyncActionValue.TeeClusterAssignmentAction: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var message = new $root.proto.SyncActionValue.TeeClusterAssignmentAction();
+                if (object.clusterId != null)
+                    if (typeof object.clusterId === "string")
+                        $util.base64.decode(object.clusterId, message.clusterId = $util.newBuffer($util.base64.length(object.clusterId)), 0);
+                    else if (object.clusterId.length >= 0)
+                        message.clusterId = object.clusterId;
+                if (object.membershipPublicKey != null)
+                    if (typeof object.membershipPublicKey === "string")
+                        $util.base64.decode(object.membershipPublicKey, message.membershipPublicKey = $util.newBuffer($util.base64.length(object.membershipPublicKey)), 0);
+                    else if (object.membershipPublicKey.length >= 0)
+                        message.membershipPublicKey = object.membershipPublicKey;
+                if (object.tier != null)
+                    message.tier = String(object.tier);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a TeeClusterAssignmentAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {proto.SyncActionValue.TeeClusterAssignmentAction} message TeeClusterAssignmentAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            TeeClusterAssignmentAction.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var object = {};
+                if (message.clusterId != null && Object.hasOwnProperty.call(message, "clusterId")) {
+                    object.clusterId = options.bytes === String ? $util.base64.encode(message.clusterId, 0, message.clusterId.length) : options.bytes === Array ? Array.prototype.slice.call(message.clusterId) : message.clusterId;
+                    if (options.oneofs)
+                        object._clusterId = "clusterId";
+                }
+                if (message.membershipPublicKey != null && Object.hasOwnProperty.call(message, "membershipPublicKey")) {
+                    object.membershipPublicKey = options.bytes === String ? $util.base64.encode(message.membershipPublicKey, 0, message.membershipPublicKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.membershipPublicKey) : message.membershipPublicKey;
+                    if (options.oneofs)
+                        object._membershipPublicKey = "membershipPublicKey";
+                }
+                if (message.tier != null && Object.hasOwnProperty.call(message, "tier")) {
+                    object.tier = message.tier;
+                    if (options.oneofs)
+                        object._tier = "tier";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this TeeClusterAssignmentAction to JSON.
+             * @function toJSON
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            TeeClusterAssignmentAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for TeeClusterAssignmentAction
+             * @function getTypeUrl
+             * @memberof proto.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            TeeClusterAssignmentAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.TeeClusterAssignmentAction";
+            };
+
+            return TeeClusterAssignmentAction;
         })();
 
         SyncActionValue.ThreadPinAction = (function() {

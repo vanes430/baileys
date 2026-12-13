@@ -5925,7 +5925,9 @@ export namespace proto {
             AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
             AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
             AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96,
-            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97
+            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97,
+            AI_MUSE_WALLET_SETUP_UR_ENABLED = 98,
+            AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99
         }
     }
 
@@ -8959,6 +8961,9 @@ export namespace proto {
         /** BotMetadata interjectionMetadata */
         interjectionMetadata?: (proto.IBotInterjectionMetadata|null);
 
+        /** BotMetadata responsePartMetadata */
+        responsePartMetadata?: (proto.IBotResponsePartMetadata|null);
+
         /** BotMetadata internalMetadata */
         internalMetadata?: (Uint8Array|null);
     }
@@ -9103,6 +9108,9 @@ export namespace proto {
 
         /** BotMetadata interjectionMetadata. */
         public interjectionMetadata?: (proto.IBotInterjectionMetadata|null);
+
+        /** BotMetadata responsePartMetadata. */
+        public responsePartMetadata?: (proto.IBotResponsePartMetadata|null);
 
         /** BotMetadata internalMetadata. */
         public internalMetadata?: (Uint8Array|null);
@@ -11558,6 +11566,103 @@ export namespace proto {
 
         /**
          * Gets the default type url for BotResolvedToolCallMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a BotResponsePartMetadata. */
+    interface IBotResponsePartMetadata {
+
+        /** BotResponsePartMetadata morePartsExpected */
+        morePartsExpected?: (boolean|null);
+    }
+
+    /** Represents a BotResponsePartMetadata. */
+    class BotResponsePartMetadata implements IBotResponsePartMetadata {
+
+        /**
+         * Constructs a new BotResponsePartMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IBotResponsePartMetadata);
+
+        /** BotResponsePartMetadata morePartsExpected. */
+        public morePartsExpected?: (boolean|null);
+
+        /**
+         * Creates a new BotResponsePartMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotResponsePartMetadata instance
+         */
+        public static create(properties?: proto.IBotResponsePartMetadata): proto.BotResponsePartMetadata;
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message. Does not implicitly {@link proto.BotResponsePartMetadata.verify|verify} messages.
+         * @param message BotResponsePartMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IBotResponsePartMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message, length delimited. Does not implicitly {@link proto.BotResponsePartMetadata.verify|verify} messages.
+         * @param message BotResponsePartMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IBotResponsePartMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.BotResponsePartMetadata;
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.BotResponsePartMetadata;
+
+        /**
+         * Verifies a BotResponsePartMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotResponsePartMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotResponsePartMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): proto.BotResponsePartMetadata;
+
+        /**
+         * Creates a plain object from a BotResponsePartMetadata message. Also converts values to other types if specified.
+         * @param message BotResponsePartMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.BotResponsePartMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotResponsePartMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BotResponsePartMetadata
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -15546,7 +15651,10 @@ export namespace proto {
                 WAIL = 38,
                 WORK_ANDROID = 39,
                 WORK_IOS = 40,
-                AUTOMOTIVE = 41
+                AUTOMOTIVE = 41,
+                WAIL_ALEXA = 42,
+                WAIL_WAI = 43,
+                WAIL_WINDOWS = 44
             }
 
             /** ReleaseChannel enum. */
@@ -16395,6 +16503,9 @@ export namespace proto {
 
         /** CompanionEphemeralIdentity ref */
         ref?: (string|null);
+
+        /** CompanionEphemeralIdentity offeredSuite */
+        offeredSuite?: (proto.ShortcakeSuite|null);
     }
 
     /** Represents a CompanionEphemeralIdentity. */
@@ -16414,6 +16525,9 @@ export namespace proto {
 
         /** CompanionEphemeralIdentity ref. */
         public ref?: (string|null);
+
+        /** CompanionEphemeralIdentity offeredSuite. */
+        public offeredSuite?: (proto.ShortcakeSuite|null);
 
         /**
          * Creates a new CompanionEphemeralIdentity instance using the specified properties.
@@ -19062,7 +19176,8 @@ export namespace proto {
             STREAMED_VIDEO_CHILD = 12,
             ORIGINAL_VIDEO_CHILD = 13,
             ORIGINAL_IMAGE_CHILD = 14,
-            STREAMED_HEVC_VIDEO_CHILD = 15
+            STREAMED_HEVC_VIDEO_CHILD = 15,
+            AVIF_IMAGE_CHILD = 16
         }
 
         /** Properties of a PartiallySelectedContent. */
@@ -25033,6 +25148,12 @@ export namespace proto {
 
         /** GroupRootKey isCurrent */
         isCurrent?: (boolean|null);
+
+        /** GroupRootKey createdTimestampMs */
+        createdTimestampMs?: (number|Long|null);
+
+        /** GroupRootKey keySource */
+        keySource?: (proto.GroupRootKey.KeySource|null);
     }
 
     /** Represents a GroupRootKey. */
@@ -25052,6 +25173,12 @@ export namespace proto {
 
         /** GroupRootKey isCurrent. */
         public isCurrent?: (boolean|null);
+
+        /** GroupRootKey createdTimestampMs. */
+        public createdTimestampMs?: (number|Long|null);
+
+        /** GroupRootKey keySource. */
+        public keySource?: (proto.GroupRootKey.KeySource|null);
 
         /**
          * Creates a new GroupRootKey instance using the specified properties.
@@ -25129,6 +25256,16 @@ export namespace proto {
          * @returns The default type url
          */
         public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace GroupRootKey {
+
+        /** KeySource enum. */
+        enum KeySource {
+            UNKNOWN = 0,
+            TRUSTED = 1,
+            MEMBER = 2
+        }
     }
 
     /** Properties of a GroupRootKeyRequest. */
@@ -25334,9 +25471,6 @@ export namespace proto {
         /** GroupRootKeyShareEntry keyId */
         keyId?: (string|null);
 
-        /** GroupRootKeyShareEntry expiryTimestampMs */
-        expiryTimestampMs?: (number|Long|null);
-
         /** GroupRootKeyShareEntry createdTimestampMs */
         createdTimestampMs?: (number|Long|null);
     }
@@ -25355,9 +25489,6 @@ export namespace proto {
 
         /** GroupRootKeyShareEntry keyId. */
         public keyId?: (string|null);
-
-        /** GroupRootKeyShareEntry expiryTimestampMs. */
-        public expiryTimestampMs?: (number|Long|null);
 
         /** GroupRootKeyShareEntry createdTimestampMs. */
         public createdTimestampMs?: (number|Long|null);
@@ -32287,6 +32418,9 @@ export namespace proto {
 
             /** Call callReason */
             callReason?: (string|null);
+
+            /** Call reasonForCalling */
+            reasonForCalling?: (proto.Message.Call.IReasonForCalling|null);
         }
 
         /** Represents a Call. */
@@ -32333,6 +32467,9 @@ export namespace proto {
 
             /** Call callReason. */
             public callReason?: (string|null);
+
+            /** Call reasonForCalling. */
+            public reasonForCalling?: (proto.Message.Call.IReasonForCalling|null);
 
             /**
              * Creates a new Call instance using the specified properties.
@@ -32410,6 +32547,118 @@ export namespace proto {
              * @returns The default type url
              */
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace Call {
+
+            /** Properties of a ReasonForCalling. */
+            interface IReasonForCalling {
+
+                /** ReasonForCalling callId */
+                callId?: (string|null);
+
+                /** ReasonForCalling revision */
+                revision?: (number|null);
+
+                /** ReasonForCalling reason */
+                reason?: (string|null);
+            }
+
+            /** Represents a ReasonForCalling. */
+            class ReasonForCalling implements IReasonForCalling {
+
+                /**
+                 * Constructs a new ReasonForCalling.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: proto.Message.Call.IReasonForCalling);
+
+                /** ReasonForCalling callId. */
+                public callId?: (string|null);
+
+                /** ReasonForCalling revision. */
+                public revision?: (number|null);
+
+                /** ReasonForCalling reason. */
+                public reason?: (string|null);
+
+                /**
+                 * Creates a new ReasonForCalling instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns ReasonForCalling instance
+                 */
+                public static create(properties?: proto.Message.Call.IReasonForCalling): proto.Message.Call.ReasonForCalling;
+
+                /**
+                 * Encodes the specified ReasonForCalling message. Does not implicitly {@link proto.Message.Call.ReasonForCalling.verify|verify} messages.
+                 * @param message ReasonForCalling message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: proto.Message.Call.IReasonForCalling, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified ReasonForCalling message, length delimited. Does not implicitly {@link proto.Message.Call.ReasonForCalling.verify|verify} messages.
+                 * @param message ReasonForCalling message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: proto.Message.Call.IReasonForCalling, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a ReasonForCalling message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns ReasonForCalling
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Message.Call.ReasonForCalling;
+
+                /**
+                 * Decodes a ReasonForCalling message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns ReasonForCalling
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Message.Call.ReasonForCalling;
+
+                /**
+                 * Verifies a ReasonForCalling message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a ReasonForCalling message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns ReasonForCalling
+                 */
+                public static fromObject(object: { [k: string]: any }): proto.Message.Call.ReasonForCalling;
+
+                /**
+                 * Creates a plain object from a ReasonForCalling message. Also converts values to other types if specified.
+                 * @param message ReasonForCalling
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: proto.Message.Call.ReasonForCalling, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this ReasonForCalling to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for ReasonForCalling
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
         }
 
         /** Properties of a CallLogMessage. */
@@ -49992,6 +50241,9 @@ export namespace proto {
 
             /** RequestWelcomeMessageMetadata botAgentMetadata */
             botAgentMetadata?: (proto.IBotAgentMetadata|null);
+
+            /** RequestWelcomeMessageMetadata activationVariant */
+            activationVariant?: (number|null);
         }
 
         /** Represents a RequestWelcomeMessageMetadata. */
@@ -50011,6 +50263,9 @@ export namespace proto {
 
             /** RequestWelcomeMessageMetadata botAgentMetadata. */
             public botAgentMetadata?: (proto.IBotAgentMetadata|null);
+
+            /** RequestWelcomeMessageMetadata activationVariant. */
+            public activationVariant?: (number|null);
 
             /**
              * Creates a new RequestWelcomeMessageMetadata instance using the specified properties.
@@ -54441,7 +54696,8 @@ export namespace proto {
             STREAMED_HD_VIDEO_DUAL_UPLOAD = 22,
             ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
             ORIGINAL_IMAGE_DUAL_UPLOAD = 24,
-            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25
+            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25,
+            AVIF_IMAGE_DUAL_UPLOAD = 26
         }
     }
 
@@ -55207,6 +55463,9 @@ export namespace proto {
 
         /** MsgOpaqueData pollShuffleOptions */
         pollShuffleOptions?: (boolean|null);
+
+        /** MsgOpaqueData openingEncryptionNoticeOrigin */
+        openingEncryptionNoticeOrigin?: (proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null);
     }
 
     /** Represents a MsgOpaqueData. */
@@ -55412,6 +55671,9 @@ export namespace proto {
 
         /** MsgOpaqueData pollShuffleOptions. */
         public pollShuffleOptions?: (boolean|null);
+
+        /** MsgOpaqueData openingEncryptionNoticeOrigin. */
+        public openingEncryptionNoticeOrigin?: (proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null);
 
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
@@ -56067,6 +56329,13 @@ export namespace proto {
             }
         }
 
+        /** OpeningEncryptionNoticeOrigin enum. */
+        enum OpeningEncryptionNoticeOrigin {
+            UNKNOWN = 0,
+            WEB = 1,
+            OMITTED_HISTORY = 2
+        }
+
         /** PollContentType enum. */
         enum PollContentType {
             UNKNOWN = 0,
@@ -56712,6 +56981,7 @@ export namespace proto {
         SHARED_DEVICE_SECRET_ACTION = 100,
         HATCH_CVM_SECRET_ACTION = 101,
         BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102,
+        TEE_CLUSTER_ASSIGNMENT_ACTION = 103,
         SHARE_OWN_PN = 10001,
         BUSINESS_BROADCAST_ACTION = 10002,
         AI_THREAD_DELETE_ACTION = 10003
@@ -60196,6 +60466,12 @@ export namespace proto {
 
         /** PrimaryEphemeralIdentity nonce */
         nonce?: (Uint8Array|null);
+
+        /** PrimaryEphemeralIdentity selectedSuite */
+        selectedSuite?: (proto.ShortcakeSuite|null);
+
+        /** PrimaryEphemeralIdentity handoffSkip */
+        handoffSkip?: (boolean|null);
     }
 
     /** Represents a PrimaryEphemeralIdentity. */
@@ -60212,6 +60488,12 @@ export namespace proto {
 
         /** PrimaryEphemeralIdentity nonce. */
         public nonce?: (Uint8Array|null);
+
+        /** PrimaryEphemeralIdentity selectedSuite. */
+        public selectedSuite?: (proto.ShortcakeSuite|null);
+
+        /** PrimaryEphemeralIdentity handoffSkip. */
+        public handoffSkip?: (boolean|null);
 
         /**
          * Creates a new PrimaryEphemeralIdentity instance using the specified properties.
@@ -60285,6 +60567,109 @@ export namespace proto {
 
         /**
          * Gets the default type url for PrimaryEphemeralIdentity
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PrimaryPayload. */
+    interface IPrimaryPayload {
+
+        /** PrimaryPayload primaryEphemeralIdentity */
+        primaryEphemeralIdentity?: (Uint8Array|null);
+
+        /** PrimaryPayload shortcakeMessage2 */
+        shortcakeMessage2?: (Uint8Array|null);
+    }
+
+    /** Represents a PrimaryPayload. */
+    class PrimaryPayload implements IPrimaryPayload {
+
+        /**
+         * Constructs a new PrimaryPayload.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPrimaryPayload);
+
+        /** PrimaryPayload primaryEphemeralIdentity. */
+        public primaryEphemeralIdentity?: (Uint8Array|null);
+
+        /** PrimaryPayload shortcakeMessage2. */
+        public shortcakeMessage2?: (Uint8Array|null);
+
+        /**
+         * Creates a new PrimaryPayload instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PrimaryPayload instance
+         */
+        public static create(properties?: proto.IPrimaryPayload): proto.PrimaryPayload;
+
+        /**
+         * Encodes the specified PrimaryPayload message. Does not implicitly {@link proto.PrimaryPayload.verify|verify} messages.
+         * @param message PrimaryPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPrimaryPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PrimaryPayload message, length delimited. Does not implicitly {@link proto.PrimaryPayload.verify|verify} messages.
+         * @param message PrimaryPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPrimaryPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PrimaryPayload;
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PrimaryPayload;
+
+        /**
+         * Verifies a PrimaryPayload message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PrimaryPayload message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PrimaryPayload
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PrimaryPayload;
+
+        /**
+         * Creates a plain object from a PrimaryPayload message. Also converts values to other types if specified.
+         * @param message PrimaryPayload
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PrimaryPayload, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PrimaryPayload to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PrimaryPayload
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -60456,6 +60841,9 @@ export namespace proto {
 
         /** ProloguePayload commitment */
         commitment?: (proto.ICompanionCommitment|null);
+
+        /** ProloguePayload shortcakeMessage1 */
+        shortcakeMessage1?: (Uint8Array|null);
     }
 
     /** Represents a ProloguePayload. */
@@ -60472,6 +60860,9 @@ export namespace proto {
 
         /** ProloguePayload commitment. */
         public commitment?: (proto.ICompanionCommitment|null);
+
+        /** ProloguePayload shortcakeMessage1. */
+        public shortcakeMessage1?: (Uint8Array|null);
 
         /**
          * Creates a new ProloguePayload instance using the specified properties.
@@ -63024,6 +63415,11 @@ export namespace proto {
         NY_AI_SAFETY_DISCLAIMER = 1
     }
 
+    /** ShortcakeSuite enum. */
+    enum ShortcakeSuite {
+        XWING = 1
+    }
+
     /** Properties of a SignalMessage. */
     interface ISignalMessage {
 
@@ -65405,6 +65801,9 @@ export namespace proto {
 
         /** SyncActionValue businessFolderChatPreferenceAction */
         businessFolderChatPreferenceAction?: (proto.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
+
+        /** SyncActionValue teeClusterAssignmentAction */
+        teeClusterAssignmentAction?: (proto.SyncActionValue.ITeeClusterAssignmentAction|null);
     }
 
     /** Represents a SyncActionValue. */
@@ -65694,6 +66093,9 @@ export namespace proto {
 
         /** SyncActionValue businessFolderChatPreferenceAction. */
         public businessFolderChatPreferenceAction?: (proto.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
+
+        /** SyncActionValue teeClusterAssignmentAction. */
+        public teeClusterAssignmentAction?: (proto.SyncActionValue.ITeeClusterAssignmentAction|null);
 
         /**
          * Creates a new SyncActionValue instance using the specified properties.
@@ -67632,7 +68034,7 @@ export namespace proto {
             /** BusinessFolderChatPreference enum. */
             enum BusinessFolderChatPreference {
                 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
-                BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC = 1,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_NONE = 1,
                 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2,
                 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3
             }
@@ -75756,6 +76158,115 @@ export namespace proto {
 
             /**
              * Gets the default type url for SyncActionMessageRange
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a TeeClusterAssignmentAction. */
+        interface ITeeClusterAssignmentAction {
+
+            /** TeeClusterAssignmentAction clusterId */
+            clusterId?: (Uint8Array|null);
+
+            /** TeeClusterAssignmentAction membershipPublicKey */
+            membershipPublicKey?: (Uint8Array|null);
+
+            /** TeeClusterAssignmentAction tier */
+            tier?: (string|null);
+        }
+
+        /** Represents a TeeClusterAssignmentAction. */
+        class TeeClusterAssignmentAction implements ITeeClusterAssignmentAction {
+
+            /**
+             * Constructs a new TeeClusterAssignmentAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.SyncActionValue.ITeeClusterAssignmentAction);
+
+            /** TeeClusterAssignmentAction clusterId. */
+            public clusterId?: (Uint8Array|null);
+
+            /** TeeClusterAssignmentAction membershipPublicKey. */
+            public membershipPublicKey?: (Uint8Array|null);
+
+            /** TeeClusterAssignmentAction tier. */
+            public tier?: (string|null);
+
+            /**
+             * Creates a new TeeClusterAssignmentAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns TeeClusterAssignmentAction instance
+             */
+            public static create(properties?: proto.SyncActionValue.ITeeClusterAssignmentAction): proto.SyncActionValue.TeeClusterAssignmentAction;
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message. Does not implicitly {@link proto.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @param message TeeClusterAssignmentAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.SyncActionValue.ITeeClusterAssignmentAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @param message TeeClusterAssignmentAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.SyncActionValue.ITeeClusterAssignmentAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SyncActionValue.TeeClusterAssignmentAction;
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SyncActionValue.TeeClusterAssignmentAction;
+
+            /**
+             * Verifies a TeeClusterAssignmentAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a TeeClusterAssignmentAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns TeeClusterAssignmentAction
+             */
+            public static fromObject(object: { [k: string]: any }): proto.SyncActionValue.TeeClusterAssignmentAction;
+
+            /**
+             * Creates a plain object from a TeeClusterAssignmentAction message. Also converts values to other types if specified.
+             * @param message TeeClusterAssignmentAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.SyncActionValue.TeeClusterAssignmentAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this TeeClusterAssignmentAction to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for TeeClusterAssignmentAction
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
